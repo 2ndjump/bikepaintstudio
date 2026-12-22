@@ -203,6 +203,20 @@ canvas {
 }
 .menu-item:hover { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); }
 
+/* Menu entry with a tick box in front. */
+.menu-check { justify-content: flex-start; gap: 0.6rem; }
+.menu-check-box {
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1.5px solid var(--md-outline);
+  border-radius: var(--md-radius-xs);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+.menu-check[aria-checked='true'] .menu-check-box { background: var(--md-primary); border-color: var(--md-primary); color: var(--md-on-primary); }
+
 .menu-title { padding: 0.4rem 0.65rem; font-size: 0.75rem; color: var(--md-on-surface-variant); white-space: nowrap; }
 @media (min-width: 1024px) {
   .start-menu { right: auto; left: 0; }

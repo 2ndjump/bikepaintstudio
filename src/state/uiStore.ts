@@ -25,14 +25,19 @@ function readGalleryCategory(): string {
   }
 }
 
-/** Cockpit + saddle shown on the bike, remembered too (off by default). */
-const PARTS_KEY = 'bps.partsShown';
-function readPartsShown(): boolean {
+/** Add-on parts of the bike that can be shown (Viewport/BikeParts). */
+export type BikePart = 'saddle' | 'cockpit' | 'drivetrain';
+
+/** Which of them are shown, remembered too (none by default). */
+const PARTS_KEY = 'bps.parts';
+function readParts(): Record<BikePart, boolean> {
+  let on: string[] = [];
   try {
-    return localStorage.getItem(PARTS_KEY) === '1';
+    on = (localStorage.getItem(PARTS_KEY) ?? '').split(',');
   } catch {
-    return false;
+    // storage blocked: start without parts
   }
+  return { saddle: on.includes('saddle'), cockpit: on.includes('cockpit'), drivetrain: on.includes('drivetrain') };
 }
 
 interface UIState {
@@ -52,8 +57,8 @@ interface UIState {
   galleryOpen: boolean;
   /** Template strip filter: 'all' or a template category id. */
   galleryCategory: string;
-  /** One-piece cockpit and carbon saddle shown on the bike. */
-  partsShown: boolean;
+  /** Add-on parts shown on the bike. */
+  parts: Record<BikePart, boolean>;
   /** Holds the wheel still while the pointer is on a layer handle or a layer
    *  is being dragged, so a moving target can be grabbed. */
   spinHold: boolean;
@@ -73,7 +78,7 @@ interface UIState {
   setWheelKmh(kmh: number): void;
   setGalleryOpen(open: boolean): void;
   setGalleryCategory(category: string): void;
-  setPartsShown(on: boolean): void;
+  togglePart(part: BikePart): void;
   setSpinHold(on: boolean): void;
   setCapturing(on: boolean): void;
   setModelLoading(on: boolean): void;
@@ -89,7 +94,7 @@ export const useUIStore = create<UIState>((set) => ({
   wheelKmh: 1,
   galleryOpen: readGalleryOpen(),
   galleryCategory: readGalleryCategory(),
-  partsShown: readPartsShown(),
+  parts: readParts(),
   spinHold: false,
   capturing: false,
   modelLoading: false,
@@ -115,14 +120,16 @@ export const useUIStore = create<UIState>((set) => ({
     }
     set({ galleryCategory });
   },
-  setPartsShown: (partsShown) => {
-    try {
-      localStorage.setItem(PARTS_KEY, partsShown ? '1' : '0');
-    } catch {
-      // storage blocked: the choice just isn't remembered
-    }
-    set({ partsShown });
-  },
+  togglePart: (part) =>
+    set((s) => {
+      const parts = { ...s.parts, [part]: !s.parts[part] };
+      try {
+        localStorage.setItem(PARTS_KEY, Object.keys(parts).filter((p) => parts[p as BikePart]).join(','));
+      } catch {
+        // storage blocked: the choice just isn't remembered
+      }
+      return { parts };
+    }),
   setSpinHold: (spinHold) => set({ spinHold }),
   setCapturing: (capturing) => set({ capturing }),
   setModelLoading: (modelLoading) => set({ modelLoading }),

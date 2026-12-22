@@ -87,9 +87,12 @@ function remapLatheUVToSidewalls(geo: THREE.BufferGeometry, side: THREE.Vector2[
   }
 }
 
+/** Middle of the hub flanges, from the hub centre (m). */
+const HUB_FLANGE = 0.037;
+
 /** Disc-brake era hub: flanges, center barrel, axle ends reaching ±half
- *  (the dropout inner faces). */
-export function buildHubGeometry(half: number): THREE.BufferGeometry {
+ *  (the dropout inner faces). `drive`: middle of the drive-side (+y) flange. */
+export function buildHubGeometry(half: number, drive = HUB_FLANGE): THREE.BufferGeometry {
   const profile: THREE.Vector2[] = [
     new THREE.Vector2(0.0, -half),
     new THREE.Vector2(0.0065, -half),
@@ -99,12 +102,12 @@ export function buildHubGeometry(half: number): THREE.BufferGeometry {
     new THREE.Vector2(0.0235, -0.0335),
     new THREE.Vector2(0.0150, -0.031),
     new THREE.Vector2(0.0125, -0.015),
-    new THREE.Vector2(0.0125, 0.015),
-    new THREE.Vector2(0.0150, 0.031),
-    new THREE.Vector2(0.0235, 0.0335),
-    new THREE.Vector2(0.0235, 0.040),
-    new THREE.Vector2(0.0155, 0.042),
-    new THREE.Vector2(0.0065, 0.046),
+    new THREE.Vector2(0.0125, Math.min(0.015, drive - 0.022)),
+    new THREE.Vector2(0.0150, drive - 0.006),
+    new THREE.Vector2(0.0235, drive - 0.0035),
+    new THREE.Vector2(0.0235, drive + 0.003),
+    new THREE.Vector2(0.0155, drive + 0.005),
+    new THREE.Vector2(0.0065, drive + 0.009),
     new THREE.Vector2(0.0065, half),
     new THREE.Vector2(0.0, half),
   ];
@@ -125,6 +128,7 @@ export function buildValveGeometry(): THREE.BufferGeometry {
 /** Bladed aero spokes, alternating hub flange sides. */
 export function buildSpokeGeometry(
   params: RimParams,
+  drive = HUB_FLANGE,
   rimOuter: number = RIM_OUTER_RADIUS,
 ): THREE.BufferGeometry[] {
   const depthM = params.depth / 1000;
@@ -132,7 +136,6 @@ export function buildSpokeGeometry(
 
   const geos: THREE.BufferGeometry[] = [];
   const count = params.spokeCount;
-  const flangeY = 0.036;
   const flangeR = 0.020;
 
   const SPOKE_WIDTH = 0.0021;
@@ -145,7 +148,7 @@ export function buildSpokeGeometry(
     const sin = Math.sin(theta);
 
     const rimPoint = new THREE.Vector3(cos * rInner, 0, sin * rInner);
-    const hubPoint = new THREE.Vector3(cos * flangeR, side * flangeY, sin * flangeR);
+    const hubPoint = new THREE.Vector3(cos * flangeR, side > 0 ? drive - 0.001 : 0.001 - HUB_FLANGE, sin * flangeR);
 
     const dir = new THREE.Vector3().subVectors(rimPoint, hubPoint);
     const length = dir.length();

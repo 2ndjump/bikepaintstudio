@@ -1,12 +1,11 @@
-"""Build the optional add-on parts, a one-piece carbon cockpit and a carbon saddle on
-its seatpost, fitted to each frame variant: public/assets/parts_<discipline>_<style>.glb.
+"""Build the optional add-on parts, a one-piece carbon cockpit, a carbon saddle on its
+seatpost and the drivetrain (build_drivetrain.py), fitted to each frame variant: public/assets/parts_<discipline>_<style>.glb.
     blender --background --python blender/export_parts.py
 Set VARIANTS in the exec globals to export a subset. Clears the scene; never saves the .blend.
 
-Per GLB (same bike space as export_variants.py):
-  carbon    cockpit, saddle shell + rails, seatpost: plain satin black, no visible weave
-  hw_black  headset cover, spacer, saddle clamp
-  hw_alu    bolts
+Per GLB (same bike space as export_variants.py), one mesh per part and
+material, <part>_<material>, with <part> = cockpit, saddle, drivetrain (the app shows
+them separately) and <material> = a key of LOOKS.
 """
 import bpy, bmesh, math, os
 from mathutils import Vector
@@ -16,6 +15,15 @@ HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in dir() else r"
 OUT = os.path.normpath(os.path.join(HERE, "..", "public", "assets"))
 PART_VARIANTS = globals().get("VARIANTS", ("gravel_classic", "gravel_aero", "road_classic", "road_aero"))
 COCKPIT_TRIS, SADDLE_TRIS = 26000, 24000
+# material: base colour, metallic, roughness
+LOOKS = {
+    "carbon": ((0.012, 0.012, 0.013), 0.0, 0.34),     # plain satin black, no visible weave
+    "black": ((0.045, 0.045, 0.048), 0.6, 0.38),
+    "alu": ((0.66, 0.67, 0.69), 1.0, 0.32),
+    "steel": ((0.62, 0.62, 0.63), 1.0, 0.30),         # chain and cassette
+    "darkSteel": ((0.20, 0.20, 0.21), 1.0, 0.34),     # every other cog
+    "tape": ((0.016, 0.016, 0.017), 0.0, 0.85),
+}
 
 
 def load(name, **extra):
@@ -25,6 +33,7 @@ def load(name, **extra):
 
 
 X = load("export_variants.py", VARIANTS=())      # helpers only, exports nothing
+D = load("build_drivetrain.py")
 
 
 def solid(name, rings):
@@ -44,12 +53,13 @@ def solid(name, rings):
     return bpy.data.objects.new(name, me)
 
 
-def bar(F, pts, a_keys, b_keys, n=260, ring=48):
+def bar(F, pts, a_keys, b_keys, n=260, ring=48, tape=None):
     """Handlebar half from the centre (tangent +-Y) to the drop end. The section frame
     is carried along without twist: a = fore-aft half chord of the tops, b = half
-    thickness; both turn into the round drops."""
+    thickness; both turn into the round drops. tape = (start, side): instead the bar tape
+    from that fraction on, overlapping in a helix."""
     c = F["catmull"](pts, n)
-    chord, rings, prev = Vector((1, 0, 0)), [], None
+    chord, rings, prev, s = Vector((1, 0, 0)), [], None, 0.0
     for i, p in enumerate(c):
         t = (c[min(i + 1, n - 1)] - c[max(i - 1, 0)]).normalized()
         if prev is not None:
@@ -57,8 +67,16 @@ def bar(F, pts, a_keys, b_keys, n=260, ring=48):
         chord = (chord - t * chord.dot(t)).normalized()
         up, prev = t.cross(chord), t
         a, b = (F["lerp_key"](k, i / (n - 1)) for k in (a_keys, b_keys))
-        rings.append([p + chord * x + up * y
-                      for x, y in (F["superellipse"](2 * math.pi * j / ring, a, b, 2.0) for j in range(ring))])
+        s += (p - c[max(i - 1, 0)]).length
+        if tape and i / (n - 1) < tape[0]:
+            continue
+        ps = []
+        for j in range(ring):
+            th = 2 * math.pi * j / ring
+            g = 0.0 if not tape else (0.0022 + 0.0011 * ((s / 0.021 + tape[1] * j / ring) % 1)) * min(1, 0.4 + 0.2 * len(rings))
+            x, y = F["superellipse"](th, a + g, b + g, 2.0)
+            ps.append(p + chord * x + up * y)
+        rings.append(ps)
     return solid("bar", rings), c
 
 
@@ -90,11 +108,14 @@ def cockpit(F, gravel):
             (reach + 0.014, w + 0.22 * flare, -0.048), (reach + 0.004, w + 0.55 * flare, -0.80 * drop),
             (reach - 0.032, w + 0.82 * flare, -0.97 * drop), (0.0, w + 0.93 * flare, -1.03 * drop),
             (-0.042, w + flare, -1.07 * drop)]
-    parts, cuts, ends = [], [], []
+    parts, cuts, ends, tapes = [], [], [], []
     for s in (1, -1):
         pts = [clamp + Vector((x, s * y, z)) for x, y, z in half]
-        ob, c = bar(F, pts, ((0, 0.0225), (0.22, 0.0215), (0.36, 0.0125), (1, 0.0119)),
-                    ((0, 0.0115), (0.22, 0.0095), (0.36, 0.0125), (1, 0.0119)))
+        section = (((0, 0.0225), (0.22, 0.0215), (0.36, 0.0125), (1, 0.0119)),
+                   ((0, 0.0115), (0.22, 0.0095), (0.36, 0.0125), (1, 0.0119)))
+        ob, c = bar(F, pts, *section)
+        tapes.append(bar(F, pts, *section, n=420, ring=28, tape=(0.31, s))[0])
+        F["shade"](tapes[-1])
         parts.append(ob)
         d = (c[-1] - c[-3]).normalized()
         ends.append((c[-1], d))
@@ -120,20 +141,22 @@ def cockpit(F, gravel):
              turned("topCap", cap, up, [(0.0133, -0.003), (0.0133, -0.0010), (0.0128, -0.0004), (0.0058, -0.0004), (0.0052, -0.0009)])]
     alu = [turned("topBolt", cap, up, [(0.0052, -0.0012), (0.0048, -0.0004), (0.0036, -0.0004), (0.0029, -0.0008), (0.0029, -0.0026)], hex_from=4)]
     for p, d in ends:
-        black.append(turned("plug", p, d, [(0.0099, -0.002), (0.0098, 0.0006), (0.0090, 0.0012), (0.0005, 0.0013)]))
-    return [carbon], black, alu
+        black.append(turned("plug", p, d, [(0.0148, -0.001), (0.0150, 0.0010), (0.0140, 0.0024), (0.0110, 0.0030), (0.0005, 0.0032)]))
+    return {"carbon": [carbon], "black": black, "alu": alu, "tape": tapes}
 
 
 # ---------------------------------------------------------------- saddle
 RAIL_L = 0.690          # BB -> rail clamp along the seat tube
 NOSE, TAIL = 0.128, -0.118
+SADDLE_SCALE = 0.88     # about the rail clamp: 216 x 126 mm
 
 
 def saddle(F):
     """Short-nose shell with a relief channel on carbon rails, and the seatpost."""
     st, key = F["st_dir"], F["lerp_key"]
     o = F["BB"] + st * RAIL_L
-    AT = lambda x, y, z: o + Vector((x, y, z))
+    K = SADDLE_SCALE
+    AT = lambda x, y, z: o + Vector((x, y, z)) * K
     W = ((0, 0.0185), (0.32, 0.0230), (0.52, 0.0370), (0.74, 0.0650), (0.88, 0.0715), (1, 0.0670))
     Z = ((0, 0.0385), (0.18, 0.0415), (0.55, 0.0400), (1, 0.0475))
     DROP = ((0, 0.0200), (0.35, 0.0220), (0.7, 0.0210), (1, 0.0130))
@@ -161,7 +184,7 @@ def saddle(F):
     for s in (1, -1):
         rail = [(0.098, 0.009, 0.031), (0.076, 0.014, 0.017), (0.050, 0.0205, 0.002), (0.025, 0.022, 0),
                 (-0.045, 0.022, 0), (-0.070, 0.026, 0.004), (-0.090, 0.034, 0.022), (-0.102, 0.038, 0.037)]
-        parts.append(F["sweep"]("rail", None, [AT(x, s * y, z) for x, y, z in rail], ((0, 0.0040),),
+        parts.append(F["sweep"]("rail", None, [AT(x, s * y, z) for x, y, z in rail], ((0, 0.0040 * K),),
                                 wz_keys=((0, 1.15),), n=90, ring=32))
     # relief channel: a slot through the shell, wider in the middle
     slot = []
@@ -185,33 +208,32 @@ def saddle(F):
     F["shade"](post)
     # slim side clamp: a thin cross tube between the rails, one small disc outside each
     side = Vector((0, 1, 0))
-    head = F["cylinder_y"]("head", None, o, 0.0074, 0.0184, ring=64, edge=0.0006)
+    head = F["cylinder_y"]("head", None, o, 0.0074 * K, 0.0184 * K, ring=64, edge=0.0006)
     F["shade"](head)
-    black, alu = [F["cylinder_y"]("axle", None, o, 0.0028, 0.0275, ring=32)], []
+    black, alu = [F["cylinder_y"]("axle", None, o, 0.0028, 0.0275 * K, ring=32)], []
     for s in (1, -1):
-        black.append(F["cylinder_y"]("clampDisc", None, o + side * (s * 0.0269), 0.0070, 0.0015, ring=64, edge=0.0006))
-        alu.append(F["turned"]("clampBolt", o + side * (s * 0.0284), side * s,
+        black.append(F["cylinder_y"]("clampDisc", None, o + side * (s * 0.0269 * K), 0.0070 * K, 0.0015, ring=64, edge=0.0006))
+        alu.append(F["turned"]("clampBolt", o + side * (s * (0.0269 * K + 0.0015)), side * s,
                                [(0.0040, -0.0005), (0.0040, 0.0008), (0.0036, 0.0012), (0.0024, 0.0012), (0.0020, 0.0009), (0.0020, -0.0004)],
                                hex_from=4))
-    return [shell, post, head], black, alu
+    return {"carbon": [shell, post, head], "black": black, "alu": alu}
 
 
 # ---------------------------------------------------------------- export
 def export_parts(variant):
     X["clear_scene"]()
     F = load("build_frame.py", VARIANT=variant)      # geometry and builders, no frame
-    groups = zip(cockpit(F, variant.startswith("gravel")), saddle(F))
-    looks = (("carbon", (0.012, 0.012, 0.013), 0.0, 0.34), ("hw_black", (0.045, 0.045, 0.048), 0.6, 0.38),
-             ("hw_alu", (0.66, 0.67, 0.69), 1.0, 0.32))
+    gravel = variant.startswith("gravel")
     out = []
-    for (name, *look), (a, b) in zip(looks, groups):
-        for ob in a + b:
-            if not ob.users_scene:
-                bpy.context.scene.collection.objects.link(ob)
-            if name == "hw_black":
-                F["shade"](ob)
-                ob.data.set_sharp_from_angle(angle=35 * math.pi / 180)
-        out.append(X["join"](a + b, name, X["principled"](name, *look)))
+    for part, groups in (("cockpit", cockpit(F, gravel)), ("saddle", saddle(F)), ("drivetrain", D["build"](F, fuse, solid, gravel))):
+        for name, obs in groups.items():
+            for ob in obs:
+                if not ob.users_scene:
+                    bpy.context.scene.collection.objects.link(ob)
+                if name == "black" and part != "drivetrain":
+                    F["shade"](ob)
+                    ob.data.set_sharp_from_angle(angle=35 * math.pi / 180)
+            out.append(X["join"](obs, f"{part}_{name}", X["principled"](name, *LOOKS[name])))
     bpy.ops.object.select_all(action='DESELECT')
     for ob in out:
         ob.select_set(True)

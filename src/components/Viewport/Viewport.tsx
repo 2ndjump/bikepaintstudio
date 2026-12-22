@@ -136,7 +136,7 @@ function Bike() {
   }, [wanted, variant]);
   const activeZone = useDesignStore((s) => s.activeZone);
   const model = useBikeModel(variant);
-  const partsShown = useUIStore((s) => s.partsShown);
+  const parts = useUIStore((s) => s.parts);
   // Wheel designer: the bike is hidden (keeping its turntable angle) and the
   // selected wheel is shown alone.
   const wheelMode = isRimZone(activeZone);
@@ -157,7 +157,7 @@ function Bike() {
               width={0.42}
             />
             <BikeFrame model={model} />
-            {partsShown && (
+            {Object.values(parts).includes(true) && (
               // Own boundary: the bike stays up while the parts load.
               <Suspense fallback={null}>
                 <BikeParts variant={variant} />
@@ -177,6 +177,7 @@ function Bike() {
               tireWidth={model.tireWidth / 2}
               wheelRadius={model.wheelRadius}
               hubHalf={model.hubHalfRear}
+              cassette={parts.drivetrain}
             />
           </group>
         </Turntable>
