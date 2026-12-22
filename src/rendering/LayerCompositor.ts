@@ -247,24 +247,29 @@ export class ZoneCompositor {
       offCtx.filter = 'none';
       offCtx.clearRect(0, 0, w, h);
       const placed = layer.type !== 'pattern' && layer.type !== 'solid';
-      // Rims: the canvas wraps around the wheel, so a layer over the seam is
+      // The canvas wraps around the tube / wheel, so a layer over the seam is
       // drawn again one canvas width over to continue on the other end.
-      const rim = isRimZone(this.zoneId) && placed;
-      for (const shift of rim ? [-1, 0, 1] : [0]) {
-        const at = shift === 0 ? layer : ({ ...layer, x: (layer as { x: number }).x + shift } as Layer);
+      const x0 = placed ? layer.x - Math.floor(layer.x) : 0;
+      for (const shift of placed ? [-1, 0, 1] : [0]) {
         offCtx.setTransform(1, 0, 0, 1, 0, 0);
         offCtx.filter = 'none';
-        await this.drawLayerContent(at);
-        if (at.fill && placed) {
-          // The fill pattern only where the layer itself is painted.
+        await this.drawLayerContent(placed ? { ...layer, x: x0 + shift } : layer);
+      }
+      // The fill pattern only where the layer itself is painted; each copy
+      // fills the half turn to either side of its own centre.
+      if (placed && layer.fill) {
+        for (const shift of [-1, 0, 1]) {
+          const cx = w * (x0 + shift);
           offCtx.save();
           offCtx.setTransform(1, 0, 0, 1, 0, 0);
           offCtx.filter = 'none';
+          offCtx.beginPath();
+          offCtx.rect(Math.round(cx - w / 2), 0, w, h);
+          offCtx.clip();
           offCtx.globalCompositeOperation = 'source-atop';
-          const { x, y } = at as { x: number; y: number };
           await this.drawPattern(
-            { ...at.fill, scaleX: 1, scaleY: 1, rotationX: 0, rotationY: 0 } as PatternLayer,
-            [w * x, h * y],
+            { ...layer.fill, scaleX: 1, scaleY: 1, rotationX: 0, rotationY: 0 } as PatternLayer,
+            [cx, h * layer.y],
           );
           offCtx.restore();
         }
@@ -277,7 +282,7 @@ export class ZoneCompositor {
 
       // `repeat`: copies evenly around the rim (the wrapped drawing above is
       // periodic, so each shifted copy is drawn at s and s − one width).
-      const n = rim ? Math.max(1, Math.round(layer.repeat ?? 1)) : 1;
+      const n = placed && isRimZone(this.zoneId) ? Math.max(1, Math.round(layer.repeat ?? 1)) : 1;
       if (n > 1) {
         const snap = this.snapshot(off.canvas);
         offCtx.setTransform(1, 0, 0, 1, 0, 0);

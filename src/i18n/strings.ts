@@ -95,7 +95,6 @@ export type I18nKey =
   | 'textStrikethrough'
   | 'outline'
   | 'size'
-  | 'outlineWidth'
   | 'letterRotation'
   | 'letterSpacing'
   | 'backgroundLabel'
@@ -304,7 +303,6 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   textStrikethrough: { de: 'Durchgestrichen', en: 'Strikethrough' },
   outline: { de: 'Outline', en: 'Outline' },
   size: { de: 'Größe', en: 'Size' },
-  outlineWidth: { de: 'Outline Breite', en: 'Outline Width' },
   letterRotation: { de: 'Buchstaben-Rotation', en: 'Letter rotation' },
   letterSpacing: { de: 'Zeichenabstand', en: 'Letter spacing' },
   backgroundLabel: { de: 'Hintergrund', en: 'Background' },
@@ -369,7 +367,7 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   handleStretch: { de: 'Strecken', en: 'Stretch' },
   shape: { de: 'Form', en: 'Shape' },
   image: { de: 'Bild', en: 'Image' },
-  layerEditHint: { de: 'Auf dem Modell ziehen zum Verschieben, Griffe zum Skalieren und Drehen.', en: 'Drag it on the model to move; use the handles to scale and rotate.' },
+  layerEditHint: { de: 'Auf dem Modell ziehen zum Verschieben, Griffe zum Skalieren und Drehen. Pfeiltasten: fein verschieben, Strg + ←/→: fein drehen (Shift: größere Schritte).', en: 'Drag it on the model to move; use the handles to scale and rotate. Arrow keys: nudge, Ctrl + ←/→: rotate finely (Shift: bigger steps).' },
   layerName: { de: 'Name', en: 'Name' },
   zoneClickHint: { de: 'Tipp: Klicke ein Rahmenteil im Bild an, um es auszuwählen.', en: 'Tip: click a part of the frame to select it.' },
   handleRotate: { de: 'Drehen (Shift: 15°-Schritte)', en: 'Rotate (Shift: 15° steps)' },

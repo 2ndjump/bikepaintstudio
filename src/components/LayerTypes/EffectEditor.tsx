@@ -15,7 +15,8 @@ const KINDS: { value: EffectKind; labelKey: I18nKey }[] = [
   { value: 'motion', labelKey: 'distortionMotion' },
 ];
 
-/** Per-layer effect controls (blur/smear), shown inside every layer card. */
+/** Per-layer effect controls (blur/smear), shown inside every layer card; just
+ *  an add button until there is an effect. */
 export function EffectEditor({ layer, zoneId }: Props) {
   const updateLayer = useDesignStore((s) => s.updateLayer);
   const t = useT();
@@ -35,12 +36,24 @@ export function EffectEditor({ layer, zoneId }: Props) {
     }
   }
 
+  if (!effect) {
+    return (
+      <button
+        type="button"
+        className="m3-btn m3-btn-tonal m3-btn-sm flex-1"
+        onClick={() => setKind('gaussian')}
+      >
+        {t('addDistortion')}
+      </button>
+    );
+  }
+
   return (
-    <div className="space-y-2">
+    <div className="w-full pt-2 border-t border-[var(--md-outline-variant)] space-y-2">
       <label className="m3-label flex flex-col gap-1">
         {t('distortionKind')}
         <select
-          value={effect?.kind ?? 'none'}
+          value={effect.kind}
           onChange={(e) => setKind(e.target.value)}
           className="m3-field"
         >
@@ -53,29 +66,25 @@ export function EffectEditor({ layer, zoneId }: Props) {
         </select>
       </label>
 
-      {effect && (
-        <>
-          <Slider
-            label={t('amount')}
-            unit="px"
-            min={0}
-            max={40}
-            step={0.5}
-            value={effect.amount}
-            onChange={(v) => updateLayer(zoneId, layer.id, { effect: { ...effect, amount: v } })}
-          />
-          {effect.kind !== 'gaussian' && (
-            <Slider
-              label={t('angle')}
-              unit="°"
-              min={0}
-              max={360}
-              step={15}
-              value={effect.angle}
-              onChange={(v) => updateLayer(zoneId, layer.id, { effect: { ...effect, angle: v } })}
-            />
-          )}
-        </>
+      <Slider
+        label={t('amount')}
+        unit="px"
+        min={0}
+        max={40}
+        step={0.5}
+        value={effect.amount}
+        onChange={(v) => updateLayer(zoneId, layer.id, { effect: { ...effect, amount: v } })}
+      />
+      {effect.kind !== 'gaussian' && (
+        <Slider
+          label={t('angle')}
+          unit="°"
+          min={0}
+          max={360}
+          step={15}
+          value={effect.angle}
+          onChange={(v) => updateLayer(zoneId, layer.id, { effect: { ...effect, angle: v } })}
+        />
       )}
     </div>
   );

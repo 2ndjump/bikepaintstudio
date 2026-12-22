@@ -294,7 +294,7 @@ canvas {
 /* On-model transform handles for the selected layer (LayerGizmo). */
 .gizmo { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .gizmo-box {
-  fill: color-mix(in srgb, var(--md-primary) 6%, transparent);
+  fill: none;
   stroke: var(--md-primary);
   stroke-width: 1.5;
   stroke-dasharray: 5 3;
@@ -314,7 +314,7 @@ canvas {
   touch-action: none;
 }
 .gizmo-handle:hover { background: var(--md-primary-container); }
-.gizmo-handle-edge { left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; cursor: move; }
+.gizmo-handle-edge { left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; }
 .gizmo-handle-rot {
   left: -8px;
   top: -8px;
