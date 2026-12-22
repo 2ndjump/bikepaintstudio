@@ -5,9 +5,16 @@ import type { RimParams } from '../state/types';
 export const RIM_OUTER_RADIUS = 0.3115;
 export const HUB_LENGTH = 0.1;
 
+/** Half the opening between the rim's hooks, where the tyre's sidewalls run in. */
+export const rimBeadHalf = (params: RimParams) => params.width / 2000 - 0.0024;
+
+/** Points per sidewall: spoke bed → bulge, then up to and over the hook. */
+const FLANK = 20;
+
 /**
- * Modern carbon aero rim profile: widest just below the bead (~29mm), pulling
- * in to a rounded V at the spoke bed. Lathe profile in (radius, lateral).
+ * Modern carbon rim as one molded shape: a rounded spoke bed that flows into
+ * flat flanks, widest just below the tyre, closing in to a rounded hook.
+ * Lathe profile in (radius, lateral).
  */
 export function buildRimProfileGeometry(
   params: RimParams,
@@ -17,102 +24,67 @@ export function buildRimProfileGeometry(
   const halfW = params.width / 2000; // external half-width
   const maxHalfW = halfW * 1.04; // bulge below the bead
 
-  const rOuter = rimOuter;
-  const rInner = Math.max(0.12, rOuter - depthM);
-  const bulgeR = rOuter - depthM * 0.30;
+  const rInner = Math.max(0.12, rimOuter - depthM);
+  const bulgeR = rimOuter - depthM * 0.30;
 
-  const points: THREE.Vector2[] = [
-    // spoke bed (rounded)
-    new THREE.Vector2(rInner, -halfW * 0.30),
-    new THREE.Vector2(rInner + 0.003, -halfW * 0.52),
-    // V-section flank out to the bulge
-    new THREE.Vector2(bulgeR, -maxHalfW),
-    // brake-track-less sidewall up to the bead
-    new THREE.Vector2(rOuter - 0.003, -halfW * 0.96),
-    new THREE.Vector2(rOuter, -halfW * 0.82),
-    // bead channel
-    new THREE.Vector2(rOuter, halfW * 0.82),
-    new THREE.Vector2(rOuter - 0.003, halfW * 0.96),
-    new THREE.Vector2(bulgeR, maxHalfW),
-    new THREE.Vector2(rInner + 0.003, halfW * 0.52),
-    new THREE.Vector2(rInner, halfW * 0.30),
-    new THREE.Vector2(rInner, -halfW * 0.30),
-  ];
-  const geo = new THREE.LatheGeometry(points, 128);
+  const side: THREE.Vector2[] = [];
+  for (let k = 0; k <= FLANK; k++) {
+    const s = (k / FLANK) ** 1.8; // denser around the spoke bed
+    side.push(new THREE.Vector2(rInner + (bulgeR - rInner) * s, maxHalfW * (1 - (1 - s) ** 1.7) ** 0.6));
+  }
+  const hook = 0.0012; // hook radius
+  for (let k = 1; k <= 4; k++) {
+    const s = k / 4;
+    side.push(new THREE.Vector2(bulgeR + (rimOuter - hook - bulgeR) * s, maxHalfW + (halfW * 0.98 - maxHalfW) * s * s));
+  }
+  for (let k = 1; k <= 5; k++) {
+    const t = (k / 5) * Math.PI;
+    side.push(new THREE.Vector2(rimOuter - hook + hook * Math.sin(t), halfW * 0.98 - hook + hook * Math.cos(t)));
+  }
+  side.push(new THREE.Vector2(rimOuter - 0.004, halfW * 0.98 - 2 * hook)); // down into the tyre bed
+  const points = [...side.map((p) => new THREE.Vector2(p.x, -p.y)), ...side.slice().reverse()];
+
+  const SEGMENTS = 160;
+  const geo = new THREE.LatheGeometry(points, SEGMENTS);
   geo.computeVertexNormals();
   // The first and last column coincide but only saw one side each: share their
   // normals, or the lathe seam shows as a line in glossy and chameleon paint.
   const nor = geo.attributes.normal;
-  const last = 128 * points.length;
+  const last = SEGMENTS * points.length;
   const v = new THREE.Vector3();
   for (let j = 0; j < points.length; j++) {
     v.fromBufferAttribute(nor, j).add(new THREE.Vector3().fromBufferAttribute(nor, last + j)).normalize();
     nor.setXYZ(j, v.x, v.y, v.z);
     nor.setXYZ(last + j, v.x, v.y, v.z);
   }
-  remapLatheUVToSidewalls(geo, points);
+  // Same for the profile's two ends, which meet in the middle of the spoke bed.
+  for (let i = 0; i < nor.count; i++) {
+    const j = i % points.length;
+    if (j !== 0 && j !== points.length - 1) continue;
+    v.fromBufferAttribute(nor, i).setY(0).normalize();
+    nor.setXYZ(i, v.x, v.y, v.z);
+  }
+  remapLatheUVToSidewalls(geo, side);
   return geo;
 }
 
 /**
  * Remap the lathe UV so a decal reads the same on both sidewalls AND without
- * morphing. The original lathe V is the profile-point INDEX (unevenly spaced),
- * which — folded with a flat band at the bead — smeared text across the horn.
- * Instead map V by ARC LENGTH along each sidewall (spoke bed = 0 → bead = 1),
- * so the wrap is even (mirrors the frame's arc-length fix). Both sidewalls span
- * the full 0..1, with U flipped on the +lateral half so they read the same way;
- * the seam sits in the bead channel (hidden under the tire).
+ * morphing: V runs by ARC LENGTH along each sidewall (spoke bed = 0 → bead = 1),
+ * U is flipped on the +lateral half. The seam sits in the tyre bed (hidden).
  */
-function remapLatheUVToSidewalls(geo: THREE.BufferGeometry, points: THREE.Vector2[]): void {
+function remapLatheUVToSidewalls(geo: THREE.BufferGeometry, side: THREE.Vector2[]): void {
   const uv = geo.attributes.uv;
-  if (!uv) return;
-  const n = points.length;
-
-  // Profile indices: 0 = −lateral spoke bed, 4/5 = bead (−/+lateral), 9 = +lateral
-  // spoke bed, n−1 closes back onto point 0.
-  const BEAD_MINUS = 4;
-  const BEAD_PLUS = 5;
-  const SPOKE_PLUS = 9;
-
-  const seg = new Array(n).fill(0);
-  for (let j = 1; j < n; j++) seg[j] = points[j].distanceTo(points[j - 1]);
-
-  // Arc-length position along each sidewall, normalised so spoke bed = 0, bead = 1.
-  const nv = new Array<number>(n).fill(0);
-  const tMinus = seg[1] + seg[2] + seg[3] + seg[4];
-  let acc = 0;
-  for (let j = 1; j <= BEAD_MINUS; j++) {
-    acc += seg[j];
-    nv[j] = acc / tMinus;
-  }
-  const tPlus = seg[6] + seg[7] + seg[8] + seg[9];
-  nv[BEAD_PLUS] = 1;
-  acc = 0;
-  for (let j = BEAD_PLUS + 1; j <= SPOKE_PLUS; j++) {
-    acc += seg[j];
-    nv[j] = 1 - acc / tPlus;
-  }
-  // n−1 (closing point) coincides with point 0 (spoke bed) → nv 0.
-
+  const bead = side.length - 4; // top of the hook: what lies beyond is under the tyre
+  const arc = [0];
+  for (let j = 1; j < side.length; j++) arc.push(arc[j - 1] + side[j].distanceTo(side[j - 1]));
+  const n = side.length * 2;
   for (let i = 0; i < uv.count; i++) {
-    const j = Math.round(uv.getY(i) * (n - 1));
-    if (j >= BEAD_PLUS) uv.setX(i, 1 - uv.getX(i)); // +lateral: flip U to match
-    uv.setY(i, nv[j] ?? 0);
+    const j = i % n;
+    const plus = j >= side.length;
+    if (plus) uv.setX(i, 1 - uv.getX(i));
+    uv.setY(i, Math.min(1, arc[plus ? n - 1 - j : j] / arc[bead]));
   }
-  uv.needsUpdate = true;
-}
-
-/**
- * Tire: torus seated on the bead with a slight bulge past the rim sidewalls.
- * @param tireMinor — tire cross-section radius (half the tire width)
- * @param wheelRadius — outer wheel radius (tire contact patch)
- */
-export function buildTireGeometry(
-  tireMinor: number,
-  wheelRadius: number,
-): THREE.BufferGeometry {
-  const centerR = wheelRadius - tireMinor;
-  return new THREE.TorusGeometry(centerR, tireMinor, 28, 140);
 }
 
 /** Disc-brake era hub: flanges, center barrel, axle ends reaching ±half
@@ -139,6 +111,15 @@ export function buildHubGeometry(half: number): THREE.BufferGeometry {
   const geo = new THREE.LatheGeometry(profile, 36);
   geo.computeVertexNormals();
   return geo;
+}
+
+/** Tubeless valve standing on the spoke bed (y = 0) along +y: nut, stem, core. */
+export function buildValveGeometry(): THREE.BufferGeometry {
+  const p = (r: number, y: number) => new THREE.Vector2(r, y);
+  return new THREE.LatheGeometry([
+    p(0.0046, -0.002), p(0.0046, 0.0022), p(0.0042, 0.0028), p(0.0027, 0.0028), p(0.0027, 0.022),
+    p(0.0024, 0.0226), p(0.0016, 0.0226), p(0.0016, 0.027), p(0.0021, 0.0274), p(0.0021, 0.0302), p(0, 0.0306),
+  ], 16);
 }
 
 /** Bladed aero spokes, alternating hub flange sides. */
@@ -179,6 +160,11 @@ export function buildSpokeGeometry(
     m.compose(mid, q, new THREE.Vector3(1, 1, 1));
     geo.applyMatrix4(m);
     geos.push(geo);
+
+    // Nipple: a slim collar where the spoke enters the rim.
+    const nipple = new THREE.CylinderGeometry(0.0016, 0.0021, 0.009, 10);
+    nipple.applyMatrix4(m.compose(rimPoint.clone().addScaledVector(dir.normalize(), -0.003), q, new THREE.Vector3(1, 1, 1)));
+    geos.push(nipple);
   }
 
   return geos;

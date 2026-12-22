@@ -24,11 +24,11 @@ GEO = {
     # 700x40c gravel: slack front, long stays, roomy clearances
     "gravel": dict(WHEEL_R=0.350, TIRE_W=0.040, BB_DROP=0.072, STA=73.5, HTA=71.5, ST_LEN=0.540,
                    REACH=0.385, HT_LEN=0.165, CS_LEN=0.425, RAKE=0.050, FORK_A2C=0.403,
-                   CROWN_D=0.032, STAY_W=1.0, CLEAR=0.012, DT_TOP=0.18),
+                   CROWN_D=0.032, STAY_W=1.0, CLEAR=0.012, DT_TOP=0.13),
     # 700x28c road race: steep front, short stays, tight clearances
     "road": dict(WHEEL_R=0.3385, TIRE_W=0.028, BB_DROP=0.070, STA=73.5, HTA=73.0, ST_LEN=0.540,
                  REACH=0.390, HT_LEN=0.150, CS_LEN=0.408, RAKE=0.045, FORK_A2C=0.372,
-                 CROWN_D=0.024, STAY_W=0.86, CLEAR=0.007, DT_TOP=0.40),
+                 CROWN_D=0.024, STAY_W=0.86, CLEAR=0.007, DT_TOP=0.24),
 }[DISCIPLINE]
 WHEEL_R = GEO["WHEEL_R"]          # outer tire radius
 TIRE_W = GEO["TIRE_W"]
@@ -198,6 +198,8 @@ def cylinder_y(name, zone, center, r, half_w, ring=64, edge=0.0):
                  keys, n=8 if edge == 0 else 40, ring=ring, side=Vector((0, 0, 1)))
 
 # ---------------------------------------------------------------- frame tubes
+# Every tube flares into its neighbours like a molded carbon frame: the sections
+# grow over the last stretch before a joint, the fillet pass rounds what is left.
 def S(classic, aero):
     """Pick the tube parameter for the build style."""
     return aero if AERO else classic
@@ -208,8 +210,23 @@ FWD = Vector((1, 0, 0))
 ST_R = S(((0, 0.021), (0.35, 0.0175), (0.975, 0.0175), (1, 0.0158)),
          ((0, 0.021), (0.35, 0.0165), (0.975, 0.0160), (1, 0.0145)))
 ST_WY = S(((0, 1.55), (0.35, 1.05), (1, 1.0)), ((0, 1.55), (0.3, 0.9), (1, 0.85)))
-ST_WZ = S(((0, 1.0),), ((0, 1.0), (0.25, 1.7), (1, 1.6)))
+ST_WZ = S(((0, 1.45), (0.2, 1.0)), ((0, 1.15), (0.25, 1.7), (1, 1.6)))
 ST_KAMM = S(((0, 0.0),), ((0, 0.0), (0.25, 0.9), (1, 0.9)))
+
+# Head tube section: tapered 1.5" -> 1 1/8", slight waist. Aero: deep fore-aft.
+HT_R = ((0, 0.0285), (0.45, 0.0235), (1, 0.0215))
+HT_WZ = S(((0, 1.0),), ((0, 1.3), (0.45, 1.4), (1, 1.3)))
+HT_KAMM = S(((0, 0.0),), ((0, 0.6),))
+
+def head_split(p):
+    """Signed distance of p behind the colour split between the head tube and the
+    tubes running into it: a straight line along the head tube's rear face, like masked
+    paint. By distance to the tube axes alone the deep down tube would reach
+    into the head tube as a lobe."""
+    d = p - ht_bot
+    f = d.dot(ht_up) / HT_LEN
+    bottom, top = (lerp_key(HT_R, e) * lerp_key(HT_WZ, e) * (1 - 0.32 * lerp_key(HT_KAMM, e)) for e in (0, 1))
+    return -d.dot(fwd_n) - (bottom + (top - bottom) * f) - 0.0015
 
 def st_rear(f):
     """How far the seat tube's rear face sits behind its centreline at f."""
@@ -225,26 +242,25 @@ def frame_parts():
     # Head tube: tapered 1.5" -> 1 1/8", slight waist, extends a few mm past bearings.
     # Aero: deep fore-aft with a Kamm tail the top/down tubes melt into.
     parts.append(sweep("headTube", "headTube", [ht_at(-0.04), ht_at(0.5), ht_at(1.0)],
-                       ((0, 0.0285), (0.45, 0.0235), (1, 0.0215)),
-                       wy_keys=S(((0, 1.0),), ((0, 0.95), (1, 0.9))),
-                       wz_keys=S(((0, 1.0),), ((0, 1.3), (0.45, 1.4), (1, 1.3))),
-                       kamm_keys=S(((0, 0.0),), ((0, 0.6),)), expo=S(2.0, 2.3),
+                       HT_R, wy_keys=S(((0, 1.0),), ((0, 0.95), (1, 0.9))),
+                       wz_keys=HT_WZ, kamm_keys=HT_KAMM, expo=S(2.0, 2.3),
                        n=40, ring=64, side=Vector((0, 1, 0)), lead=FWD))
-    # Top tube: slim, slightly taller than wide, flares only right at the head tube.
-    # Aero: tall and narrow, sloping down to a lower seat tube junction.
-    tt_rear = st_on(S(0.885, 0.80))
-    tt_front = ht_at(0.80)
+    # Top tube: a straight tube of constant section, slightly taller than wide; only
+    # the last few centimetres open into the seat and head tube. Aero: tall and narrow.
+    tt_rear = st_on(S(0.915, 0.89))
+    tt_front = ht_at(0.82)
     parts.append(sweep("topTube", "topTube",
-                       [tt_rear, tt_rear.lerp(tt_front, 0.5) + Vector((0, 0, 0.004)), tt_front],
-                       S(((0, 0.0122), (0.55, 0.0122), (0.85, 0.0132), (1, 0.0158)),
-                         ((0, 0.0115), (0.55, 0.0115), (0.85, 0.0128), (1, 0.0158))),
-                       wy_keys=S(((0, 1.0), (0.8, 1.02), (1, 1.2)), ((0, 0.85), (0.8, 0.9), (1, 1.15))),
-                       wz_keys=S(((0, 1.12), (1, 1.05)), ((0, 1.4), (1, 1.3))),
+                       [tt_rear, tt_front], S(((0, 0.0122),), ((0, 0.0115),)),
+                       wy_keys=S(((0, 1.25), (0.08, 1.05), (0.9, 1.05), (1, 1.3)),
+                                 ((0, 1.1), (0.08, 0.88), (0.9, 0.88), (1, 1.2))),
+                       wz_keys=S(((0, 1.45), (0.08, 1.12), (0.9, 1.12), (1, 1.5)),
+                                 ((0, 1.75), (0.08, 1.4), (0.9, 1.4), (1, 1.8))),
                        expo=S(2.2, 2.4)))
     # Down tube: straight-sided in the side view. The underside runs straight from just
     # inside the BB shell to the head tube; the depth is constant, so the upper edge is
     # a parallel straight line that meets the seat tube well above the shell (the last
-    # 5% only thins inside the seat tube so the end stays hidden). The section is
+    # 5% only thins inside the seat tube so the end stays hidden) and opens up just
+    # before the head tube. The section is
     # widest towards the triangle and narrows downwards, flaring wide into the BB.
     # Aero: deeper, narrower, stronger taper.
     dt_front = ht_at(DT_TOP)
@@ -253,7 +269,8 @@ def frame_parts():
                        ((0, 0.0265),),
                        wy_keys=S(((0, 1.55), (0.18, 1.25), (0.4, 0.98), (1, 0.98)),
                                  ((0, 1.55), (0.18, 1.1), (0.4, 0.82), (1, 0.85))),
-                       wz_keys=S(((0, 1.0), (0.05, 1.15)), ((0, 1.15), (0.05, 1.3))),
+                       wz_keys=S(((0, 1.0), (0.05, 1.15), (0.92, 1.15), (1, 1.3)),
+                                 ((0, 1.15), (0.05, 1.3), (0.92, 1.3), (1, 1.45))),
                        taper_keys=S(((0, 0.0), (0.25, 0.15), (0.85, 0.15), (1, 0.05)),
                                     ((0, 0.0), (0.25, 0.4), (0.85, 0.4), (1, 0.15))),
                        flat_bottom=(0.0265 * 0.92, 0.0265 * S(1.15, 1.2)), expo=2.3, n=80, ring=64))
@@ -272,29 +289,31 @@ def frame_parts():
     # into the seat tube base (no pinched crease in close-ups)
     parts.append(sweep("bbJunction", "seatTube", [BB + Vector((-0.012, 0, -0.002)), st_on(0.06), st_on(0.13)],
                        ((0, 0.0215), (0.55, 0.0200), (1, 0.0180)),
-                       wy_keys=((0, 1.95), (0.5, 1.6), (1, 1.2)), wz_keys=((0, 1.05), (1, 1.0)),
+                       wy_keys=((0, 1.95), (0.5, 1.6), (1, 1.2)),
+                       wz_keys=S(((0, 1.3), (1, 1.05)), ((0, 1.6), (0.5, 1.5), (1, 1.05))),
                        expo=2.4, n=30, ring=64))
     # Chainstays + seatstays + dropouts, both sides
     for s, tag in ((1, "R"), (-1, "L")):
         hub = rear_hub + Vector((0, s * HALF_REAR, 0))
         parts.append(sweep(f"chainStay{tag}", "chainStays",
-                           [BB + Vector((-0.004, s * 0.031, -0.003)),
+                           [BB + Vector((-0.004, s * 0.031, 0)),
                             P(-0.090, s * 0.047 * STAY_W, 0.010),
                             P(-0.240, s * 0.060 * STAY_W, 0.040),
                             hub + Vector((0.012, 0, -0.003))],
                            ((0, 0.0170), (0.12, 0.0145), (0.4, 0.0115), (1, 0.0085)),
                            wy_keys=((0, 0.8), (0.4, 0.75), (1, 0.85)),
-                           wz_keys=((0, 1.35), (1, 1.15)), expo=2.4, n=70, ring=40,
+                           wz_keys=((0, 1.62), (0.3, 1.35), (0.85, 1.15), (1, 1.6)), expo=2.4, n=70, ring=40,
                            side=Vector((0, 1, 0))))
         # classic: joins just under the top tube; aero: dropped low, thin flat blades
-        ss_top = st_on(S(0.79, 0.60)) + Vector((S(-0.004, -0.010), s * 0.011, 0))
+        ss_top = st_on(S(0.75, 0.62)) + Vector((S(-0.007, -0.014), s * 0.0075, 0))
         mid = hub.lerp(ss_top, 0.82)
         mid.y = s * 0.036 * STAY_W
         parts.append(sweep(f"seatStay{tag}", "seatStays",
                            [hub + Vector((0.004, 0, 0.012)), hub.lerp(ss_top, 0.45) + Vector((0, s * 0.002, 0)), mid, ss_top],
                            S(((0, 0.0085), (0.6, 0.0080), (1, 0.0095)), ((0, 0.0080), (0.6, 0.0072), (1, 0.0088))),
-                           wy_keys=S(((0, 0.75), (1, 0.85)), ((0, 0.62), (1, 0.65))),
-                           wz_keys=S(((0, 1.15), (1, 1.25)), ((0, 1.5), (1, 1.75))),
+                           wy_keys=S(((0, 0.75), (0.8, 0.8), (1, 1.05)), ((0, 0.62), (0.8, 0.65), (1, 0.85))),
+                           wz_keys=S(((0, 1.5), (0.15, 1.15), (0.7, 1.25), (1, 2.0)),
+                                     ((0, 1.7), (0.15, 1.5), (0.65, 1.6), (1, 2.3))),
                            expo=2.2, n=70, ring=40, side=Vector((0, 1, 0))))
         # dropout boss: as thick as the stays, rounded faces, wraps the axle
         parts.append(cylinder_y(f"dropout{tag}", "chainStays", hub, 0.0175, DROP_HALF_REAR, edge=0.0025))
@@ -306,20 +325,20 @@ def fork_parts():
     for s, tag in ((1, "R"), (-1, "L")):
         tip = front_hub + Vector((0, s * HALF_FRONT, 0))
         # blades grow out of the crown centre: wide at the top, splitting into a "Y"
-        top = ht_at(-0.04) - ht_up * 0.012 * cd + Vector((0, s * 0.013, 0))
-        sh = top - ht_up * 0.050 * cd + Vector((0, s * 0.040, 0))
+        top = ht_at(-0.04) - ht_up * 0.015 + Vector((0, s * 0.010, 0))
+        sh = top - ht_up * (0.025 + 0.036 * cd) + Vector((0, s * 0.042, 0))
         mid = sh.lerp(tip, 0.5)
         mid.y = s * 0.0565
         # aero blade: deep, narrow Kamm-tail section that relaxes to an oval at the tip
         parts.append(sweep(f"forkBlade{tag}", "fork",
                            [top, sh, mid, tip],
-                           ((0, 0.0205), (0.18, 0.0165), (0.45, 0.0150), (0.92, 0.0118), (1, 0.0112)),
-                           wy_keys=S(((0, 0.92), (0.2, 0.66), (0.85, 0.68), (1, 0.66)),
-                                     ((0, 0.92), (0.2, 0.58), (0.85, 0.6), (1, 0.64))),
-                           wz_keys=S(((0, 1.3), (0.2, 1.75), (0.8, 1.65), (1, 1.3)),
-                                     ((0, 1.3), (0.2, 2.15), (0.8, 2.05), (1, 1.35))),
-                           kamm_keys=S(((0, 0.0), (0.2, 0.75), (0.8, 0.75), (0.97, 0.0)),
-                                       ((0, 0.0), (0.2, 0.95), (0.8, 0.95), (0.97, 0.0))),
+                           ((0, 0.0215), (0.3, 0.0165), (0.5, 0.0150), (0.92, 0.0118), (1, 0.0112)),
+                           wy_keys=S(((0, 0.92), (0.33, 0.66), (0.85, 0.68), (1, 0.66)),
+                                     ((0, 0.92), (0.33, 0.58), (0.85, 0.6), (1, 0.64))),
+                           wz_keys=S(((0, 1.35), (0.33, 1.7), (0.8, 1.65), (1, 1.3)),
+                                     ((0, 1.75), (0.33, 2.1), (0.8, 2.05), (1, 1.35))),
+                           kamm_keys=S(((0, 0.0), (0.33, 0.75), (0.8, 0.75), (0.97, 0.0)),
+                                       ((0, 0.0), (0.33, 0.95), (0.8, 0.95), (0.97, 0.0))),
                            expo=2.2, n=80, ring=48, side=Vector((0, 1, 0))))
         # dropout boss centred on the axle, same width as the blade tip
         parts.append(cylinder_y(f"forkDropout{tag}", "fork", tip, 0.0160, DROP_HALF_FRONT, edge=0.0030))
@@ -328,9 +347,9 @@ def fork_parts():
     gap_top = ht_at(-0.04) - ht_up * 0.001
     parts.append(sweep("forkCrown", "fork",
                        [gap_top, gap_top - ht_up * CROWN_D / 2, gap_top - ht_up * CROWN_D],
-                       ((0, 0.0285), (0.5, 0.0280), (1, 0.0245)),
+                       ((0, 0.0285), (0.5, 0.0280), (1, 0.0205)),
                        wy_keys=S(((0, 1.0), (0.5, 1.2), (1, 1.6)), ((0, 0.95), (0.5, 1.2), (1, 1.6))),
-                       wz_keys=S(((0, 1.0), (1, 1.12)), ((0, 1.3), (1, 1.3))),
+                       wz_keys=S(((0, 1.0), (1, 1.1)), ((0, 1.3), (1, 1.25))),
                        kamm_keys=S(((0, 0.0),), ((0, 0.6), (1, 0.4))),
                        expo=S(2.2, 2.3), n=24, ring=64, side=Vector((0, 1, 0)), lead=FWD))
     return parts
@@ -440,7 +459,7 @@ def fittings():
     return out
 
 # ---------------------------------------------------------------- fuse via SDF + fillet
-def fuse(name, parts, cuts, voxel, fillet_iters, band, smooth_iters=0):
+def fuse(name, parts, cuts, voxel, fillet_iters, band, smooth_iters=0, melt_iters=0):
     coll = bpy.data.collections.get("_build") or bpy.data.collections.new("_build")
     for p in parts:
         coll.objects.link(p)
@@ -478,7 +497,14 @@ def fuse(name, parts, cuts, voxel, fillet_iters, band, smooth_iters=0):
     # curvature pass below then breaks their edges like a machined chamfer.
     diff = N.new("GeometryNodeSDFGridBoolean")
     diff.operation = 'DIFFERENCE'
-    L.new(fil.outputs[0], diff.inputs["Grid 1"])
+    shell = fil
+    if melt_iters:
+        # lets the tubes melt into each other before the seats are machined, so
+        # reflections run through the junctions without a ripple
+        shell = N.new("GeometryNodeSDFGridMeanCurvature")
+        shell.inputs["Iterations"].default_value = melt_iters
+        L.new(fil.outputs[0], shell.inputs["Grid"])
+    L.new(shell.outputs[0], diff.inputs["Grid 1"])
     L.new(sdf_of(cut_coll).outputs[0], diff.inputs["Grid 2"])
     last = diff
     if smooth_iters:
@@ -524,12 +550,16 @@ def assign_zones(ob, zones, tubes):
         kd.insert(p, i)
     kd.balance()
     idx = [0] * len(me.polygons)
+    head = zi.get("headTube")
     for poly in me.polygons:
         best, bz = 1e9, 0
+        if head is not None and head_split(poly.center) < 0:
+            idx[poly.index] = head
+            continue
         for co, i, d in kd.find_n(poly.center, 24):
             _, rmin, rmax, z = pts[i]
             score = d - 0.5 * (rmin + rmax)
-            if score < best:
+            if score < best and z != head:
                 best, bz = score, z
         idx[poly.index] = bz
     me.polygons.foreach_set("material_index", idx)
@@ -540,12 +570,12 @@ def shade(ob):
     me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
     me.update()
 
-def build(voxel=0.0008, fillet=12, band=14, smooth=0):
+def build(voxel=0.0008, fillet=12, band=14, smooth=0, melt=0):
     TUBES.clear()
-    frame = fuse("Frame", frame_parts(), frame_cuts(), voxel, fillet, band, smooth)
+    frame = fuse("Frame", frame_parts(), frame_cuts(), voxel, fillet, band, smooth, melt)
     frame_tubes = list(TUBES)
     TUBES.clear()
-    fork = fuse("Fork", fork_parts(), fork_cuts(), voxel, fillet, band, smooth)
+    fork = fuse("Fork", fork_parts(), fork_cuts(), voxel, fillet, band, smooth, melt)
     fork_tubes = list(TUBES)
     assign_zones(frame, ["headTube", "topTube", "downTube", "seatTube", "seatStays", "chainStays"], frame_tubes)
     assign_zones(fork, ["fork"], fork_tubes)

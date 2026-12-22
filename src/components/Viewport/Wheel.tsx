@@ -5,9 +5,10 @@ import {
   buildHubGeometry,
   buildRimProfileGeometry,
   buildSpokeGeometry,
-  buildTireGeometry,
+  buildValveGeometry,
   RIM_OUTER_RADIUS,
 } from '../../geometry/rim';
+import { buildTireGeometry } from '../../geometry/tire';
 import type { ZoneId } from '../../state/types';
 import { ZonePaintedMaterial } from './ZoneMaterial';
 import { getTireMaps } from '../../rendering/tire';
@@ -28,8 +29,15 @@ export function Wheel({ position, zone, tireWidth = 0.014, wheelRadius = 0.339, 
   const rim = useDesignStore((s) => s.rim);
 
   const rimGeo = useMemo(() => buildRimProfileGeometry(rim), [rim]);
-  const tireGeo = useMemo(() => buildTireGeometry(tireWidth, wheelRadius), [tireWidth, wheelRadius]);
+  // The gravel bikes roll on wide knobbly tyres, the road bikes on narrow slicks.
+  const kind = tireWidth > 0.017 ? 'gravel' : 'road';
+  const tireGeo = useMemo(
+    () => buildTireGeometry(tireWidth, wheelRadius, rim, kind === 'gravel'),
+    [tireWidth, wheelRadius, rim, kind],
+  );
   const hubGeo = useMemo(() => buildHubGeometry(hubHalf), [hubHalf]);
+
+  const valveGeo = useMemo(() => buildValveGeometry(), []);
 
   const mergedSpokes = useMemo(() => {
     const spokeGeos = buildSpokeGeometry(rim);
@@ -58,7 +66,7 @@ export function Wheel({ position, zone, tireWidth = 0.014, wheelRadius = 0.339, 
     return g;
   }, [rim]);
 
-  const tireMaps = getTireMaps(wheelRadius);
+  const tireMaps = getTireMaps(kind, wheelRadius);
   // Black anodised hub shell, turned: brushed about its own axle (lathe y).
   const hubMat = useMemo(
     () =>
@@ -74,12 +82,12 @@ export function Wheel({ position, zone, tireWidth = 0.014, wheelRadius = 0.339, 
   useEffect(() => () => rimGeo.dispose(), [rimGeo]);
   useEffect(() => () => tireGeo.dispose(), [tireGeo]);
   useEffect(() => () => hubGeo.dispose(), [hubGeo]);
+  useEffect(() => () => valveGeo.dispose(), [valveGeo]);
   useEffect(() => () => mergedSpokes.dispose(), [mergedSpokes]);
 
   // Valve stem: at the rim bed pointing toward the hub. Instantly reads
   // "real wheel" for one cylinder's worth of geometry.
   const rimInner = Math.max(0.12, RIM_OUTER_RADIUS - rim.depth / 1000);
-  const valveLen = 0.030;
 
   return (
     <group position={position} rotation={[Math.PI / 2, 0, 0]}>
@@ -88,10 +96,10 @@ export function Wheel({ position, zone, tireWidth = 0.014, wheelRadius = 0.339, 
         <ZonePaintedMaterial zone={zone} side={THREE.DoubleSide} />
       </mesh>
 
-      <mesh geometry={tireGeo} rotation={[Math.PI / 2, 0, 0]} castShadow receiveShadow>
-        {/* Matte rubber: file tread on the crown, ribbed casing on the sidewalls. */}
+      <mesh geometry={tireGeo} castShadow receiveShadow>
+        {/* Matte rubber, a warm dark grey against the rim's lacquer. */}
         <meshStandardMaterial
-          color="#1c1c1c"
+          vertexColors
           roughness={1}
           roughnessMap={tireMaps.roughnessMap}
           normalMap={tireMaps.normalMap}
@@ -107,13 +115,7 @@ export function Wheel({ position, zone, tireWidth = 0.014, wheelRadius = 0.339, 
 
       {/* Valve stem, half a spoke pitch on from spoke 0: between two spokes. */}
       <group rotation={[0, Math.PI / rim.spokeCount, 0]}>
-        <mesh
-          position={[rimInner - valveLen / 2, 0, 0]}
-          rotation={[0, 0, Math.PI / 2]}
-          castShadow
-          receiveShadow
-        >
-          <cylinderGeometry args={[0.0022, 0.0022, valveLen, 12]} />
+        <mesh geometry={valveGeo} position={[rimInner, 0, 0]} rotation={[0, 0, Math.PI / 2]} castShadow receiveShadow>
           <meshStandardMaterial color="#9a9a9a" roughness={0.35} metalness={0.9} />
         </mesh>
       </group>

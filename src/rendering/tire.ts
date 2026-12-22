@@ -1,49 +1,54 @@
 import * as THREE from 'three';
+import { TIRE_ARC } from '../geometry/tire';
 
 /**
- * Procedural tyre surface for the torus tyre (rim.ts buildTireGeometry): u runs
- * around the wheel, v around the tyre's cross-section with v = 0 / 1 on the
- * tread centre. One tile is TILE_M of tread along u; across v it covers the
- * whole cross-section once.
+ * Procedural rubber relief for the tyres (geometry/tire.ts): u runs along the
+ * tread in tiles of TILE metres, v across the tyre by arc length from bead to
+ * bead, the tread centre at v = 0.5. The gravel tyre's knobs are real geometry;
+ * this adds what is too fine to model.
  *
- * - tread band (|cross-section angle| < TREAD_HALF): a staggered file tread of
- *   small rounded studs, very rough rubber
- * - sidewalls: smooth casing with fine concentric ribs, a little less rough
+ * - road: slick crown, hatched shoulders of fine diagonal grooves
+ * - gravel: fine file texture on the casing between the knobs
+ * - both: woven casing threads on the sidewalls, a rim strip above the bead
  *
  * Returns a tangent-space normal map and a roughness map (G channel).
  */
-const TILE_M = 0.016;
-const TREAD_HALF = 0.2; // share of the cross-section (v) either side of the tread centre
-const W = 64; // px per tile along u
-const H = 512; // px around the cross-section
+const TILE = 0.024;
+const W = 160; // px per tile along u (0.15 mm)
+const H = 512; // px across the tyre
 
-let cached: { normalMap: THREE.CanvasTexture; roughnessMap: THREE.CanvasTexture } | null = null;
+export type TireKind = 'road' | 'gravel';
+export interface TireMaps { normalMap: THREE.CanvasTexture; roughnessMap: THREE.CanvasTexture }
 
-function height(x: number, y: number): number {
-  // v distance from the tread centre (0 … 0.5).
-  const v = y / H;
-  const dv = Math.min(v, 1 - v);
-  if (dv < TREAD_HALF) {
-    // Studs on a staggered grid: 4 columns per tile along u, rows every 1/64 of v.
-    const rows = 64;
-    const row = Math.floor(v * rows);
-    const fu = (x / W) * 4 + (row % 2) * 0.5;
-    const cu = fu - Math.floor(fu) - 0.5;
-    const cv = v * rows - row - 0.5;
-    const r = Math.hypot(cu * 1.2, cv);
-    const stud = Math.max(0, 1 - r / 0.42);
-    // Studs fade out towards the shoulder.
-    const edge = Math.min(1, (TREAD_HALF - dv) / 0.04);
-    return Math.sqrt(stud) * edge;
+/** Relief (0 … 1) and roughness at x mm along and y mm off the tread centre. */
+function surface(kind: TireKind, x: number, y: number, half: number): [number, number] {
+  const d = Math.abs(y);
+  const tread = kind === 'road' ? 13.5 : 21;
+  if (d < tread) {
+    if (kind === 'gravel') return [0.12 * (Math.cos((x * Math.PI * 2) / 1.5) * Math.cos((d * Math.PI * 2) / 1.5)), 0.95];
+    // Grooves every 3 mm, swept back from the slick crown to the shoulder.
+    if (d < 5 || d > 12.5) return [1, d < 5 ? 0.7 : 0.8];
+    const g = (((x + d) % 3) + 3) % 3;
+    const depth = Math.min(1, (d - 5) * 2, (12.5 - d) * 2) * Math.max(0, 1 - Math.abs(g - 1.5) / 0.5);
+    return [1 - depth, 0.78 + 0.17 * depth];
   }
-  // Sidewall: fine concentric ribs (they run along u).
-  return 0.3 * (0.5 + 0.5 * Math.cos(dv * Math.PI * 2 * 60));
+  const toBead = half - d;
+  if (toBead < 4.5 && toBead > 3) return [0.9, 0.7]; // rim strip
+  // Casing threads, crossing at 45°.
+  const t = Math.cos(((x + d) * Math.PI * 2) / 0.8) + Math.cos(((x - d) * Math.PI * 2) / 0.8);
+  return [0.35 + 0.05 * t, 0.86];
 }
 
-function build() {
+function build(kind: TireKind): TireMaps {
+  const half = TIRE_ARC[kind] * 500; // half the bead-to-bead arc, mm
+  const mmX = (TILE * 1000) / W;
+  const mmY = (2 * half) / H;
   const hgt = new Float32Array(W * H);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) hgt[y * W + x] = height(x, y);
-  const h = (x: number, y: number) => hgt[((y + H) % H) * W + ((x + W) % W)];
+  const rgh = new Float32Array(W * H);
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) [hgt[y * W + x], rgh[y * W + x]] = surface(kind, x * mmX, (y + 0.5) * mmY - half, half);
+  // Clamped across the tyre, wrapped along it.
+  const h = (x: number, y: number) => hgt[Math.min(H - 1, Math.max(0, y)) * W + ((x + W) % W)];
 
   const nCanvas = document.createElement('canvas');
   const rCanvas = document.createElement('canvas');
@@ -51,21 +56,18 @@ function build() {
   nCanvas.height = rCanvas.height = H;
   const nImg = nCanvas.getContext('2d')!.createImageData(W, H);
   const rImg = rCanvas.getContext('2d')!.createImageData(W, H);
-  const strength = 4;
+  const RELIEF = 0.35; // mm
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
-      const dx = (h(x + 1, y) - h(x - 1, y)) * strength;
-      const dy = (h(x, y + 1) - h(x, y - 1)) * strength;
+      const dx = ((h(x + 1, y) - h(x - 1, y)) * RELIEF) / (2 * mmX);
+      const dy = ((h(x, y + 1) - h(x, y - 1)) * RELIEF) / (2 * mmY);
       const len = Math.hypot(dx, dy, 1);
-      const i = (y * W + x) * 4;
-      // Canvas rows run top-down while texture v runs bottom-up: flip y.
-      nImg.data[i] = Math.round((-dx / len * 0.5 + 0.5) * 255);
-      nImg.data[i + 1] = Math.round((dy / len * 0.5 + 0.5) * 255);
-      nImg.data[i + 2] = Math.round((1 / len * 0.5 + 0.5) * 255);
+      const i = ((H - 1 - y) * W + x) * 4; // canvas rows run top-down, v bottom-up
+      nImg.data[i] = Math.round(((-dx / len) * 0.5 + 0.5) * 255);
+      nImg.data[i + 1] = Math.round(((-dy / len) * 0.5 + 0.5) * 255);
+      nImg.data[i + 2] = Math.round(((1 / len) * 0.5 + 0.5) * 255);
       nImg.data[i + 3] = 255;
-      const dv = Math.min(y / H, 1 - y / H);
-      const rough = dv < TREAD_HALF ? 0.9 - 0.1 * h(x, y) : 0.62;
-      rImg.data[i] = rImg.data[i + 1] = rImg.data[i + 2] = Math.round(rough * 255);
+      rImg.data[i] = rImg.data[i + 1] = rImg.data[i + 2] = Math.round(rgh[y * W + x] * 255);
       rImg.data[i + 3] = 255;
     }
   }
@@ -74,7 +76,6 @@ function build() {
   const tex = (c: HTMLCanvasElement) => {
     const t = new THREE.CanvasTexture(c);
     t.wrapS = THREE.RepeatWrapping;
-    t.wrapT = THREE.RepeatWrapping;
     t.colorSpace = THREE.NoColorSpace;
     t.anisotropy = 8;
     return t;
@@ -82,13 +83,12 @@ function build() {
   return { normalMap: tex(nCanvas), roughnessMap: tex(rCanvas) };
 }
 
-/** Tyre maps tiled for a tyre of the given outer radius (shared per radius). */
-export function getTireMaps(wheelRadius: number) {
-  if (!cached) cached = build();
-  const repeat = Math.round((2 * Math.PI * wheelRadius) / TILE_M);
-  if (cached.normalMap.repeat.x !== repeat) {
-    cached.normalMap.repeat.set(repeat, 1);
-    cached.roughnessMap.repeat.set(repeat, 1);
-  }
-  return cached;
+const cache: Partial<Record<TireKind, TireMaps>> = {};
+
+/** Tyre maps of a kind, tiled for the given outer radius (one radius per kind). */
+export function getTireMaps(kind: TireKind, wheelRadius: number): TireMaps {
+  const maps = (cache[kind] ??= build(kind));
+  const repeat = Math.round((2 * Math.PI * wheelRadius) / TILE);
+  maps.normalMap.repeat.x = maps.roughnessMap.repeat.x = repeat;
+  return maps;
 }

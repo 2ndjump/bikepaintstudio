@@ -21,7 +21,7 @@ for c in list(bpy.data.collections):
     bpy.data.collections.remove(c)
 
 frame_ns = load("build_frame.py", VARIANT=VARIANT)
-frame, fork = frame_ns["build"](voxel=0.0008, fillet=20, band=16, smooth=4)
+frame, fork = frame_ns["build"](voxel=0.0008, fillet=56, band=20, smooth=4, melt=20)
 bike = bpy.data.collections.new("Bike")
 bpy.context.scene.collection.children.link(bike)
 for o in (frame, fork):

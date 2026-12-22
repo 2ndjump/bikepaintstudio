@@ -20,6 +20,7 @@ space inside the material shader. The zone's finish
 | `src/geometry/frameModel.ts` | Procedural gravel frameset in millimetre space; builds per-zone tube lofts (`zones`), base-colour-only junction pieces (`zonesPlain`), and `alu`/`dark` hardware buckets. |
 | `src/geometry/loft.ts` | Lofts a tapered, superelliptic tube along a Catmull-Rom curve. |
 | `src/geometry/rim.ts` | Aero rim lathe profile + UV remap so decals read the same on both sidewalls. |
+| `src/geometry/tire.ts` | Tyre seated between the rim hooks: slick for road, modelled knobs for gravel (picked by tyre width in `Wheel.tsx`). Fine relief (shoulder grooves, casing threads) comes from `src/rendering/tire.ts`. |
 | `src/components/Viewport/BikeFrame.tsx` | Renders the frame model with `ZonePaintedMaterial`. |
 | `src/components/Viewport/ZoneMaterial.tsx` | The painted material per zone (compositor texture + finish), shared by frame and rims. |
 | `src/components/Viewport/StudioEnvironment.tsx` | Procedural studio env (grey gradient + 3 softboxes → PMREM), reflection source only. |

@@ -38,7 +38,7 @@ OUT = os.path.normpath(os.path.join(HERE, "..", "public", "assets"))
 VARIANTS = globals().get("VARIANTS", ("gravel_classic", "gravel_aero", "road_classic", "road_aero"))
 
 # Frame SDF resolution as in run_all.py; the shell is decimated for the web.
-VOXEL, FILLET, BAND, SMOOTH = 0.0008, 20, 16, 4
+VOXEL, FILLET, BAND, SMOOTH, MELT = 0.0008, 56, 20, 4, 20
 FRAME_TRIS, FORK_TRIS = 300000, 58000
 
 # Lateral axis of the app's old tube frames (web +Z = Blender -Y).
@@ -223,7 +223,7 @@ class ZoneField:
         return out
 
 
-def cut_zones(ob, tubes):
+def cut_zones(ob, tubes, head_split):
     """Re-tag the faces by zone, splitting every triangle the boundary crosses
     along the zero line of the two zones' score difference (linear along the
     edges): the boundary becomes a smooth polyline across the triangles."""
@@ -231,6 +231,10 @@ def cut_zones(ob, tubes):
     field = ZoneField([m.name for m in me.materials], tubes)
     co = [v.co.copy() for v in me.vertices]
     sc = field.scores(np.array([tuple(c) for c in co]))
+    # the head tube ends at its split line, whatever the scores say
+    head = me.materials.find("headTube")
+    rest = np.delete(sc, head, axis=1).min(axis=1)
+    sc[:, head] = rest + np.array([head_split(c) for c in co])
     lab = [int(z) for z in sc.argmin(axis=1)]
     cuts = {}
 
@@ -352,10 +356,10 @@ def export_variant(variant):
     clear_scene()
     fns = load("build_frame.py", VARIANT=variant)
     K = fns["KEY"]
-    frame, fork = fns["build"](voxel=VOXEL, fillet=FILLET, band=BAND, smooth=SMOOTH)
+    frame, fork = fns["build"](voxel=VOXEL, fillet=FILLET, band=BAND, smooth=SMOOTH, melt=MELT)
     decimate(frame, FRAME_TRIS)
     decimate(fork, FORK_TRIS)
-    cut_zones(frame, fns["TUBES"])
+    cut_zones(frame, fns["TUBES"], fns["head_split"])
     normals = {ob.name: SurfaceNormals(ob.data) for ob in (frame, fork)}
     paint_uvs(frame, fns["SECTIONS"])
     paint_uvs(fork, fns["SECTIONS"])
