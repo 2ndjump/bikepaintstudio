@@ -158,8 +158,8 @@
           "outlineColor": "#000000",
           "outlineWidth": 0,
           "letterSpacing": 10,
-          "x": 0.1667,
-          "y": 0.55,
+          "x": 0.25,
+          "y": 0.5,
           "rotation": 0,
           "glyphRotation": 0,
           "bold": true,
@@ -168,7 +168,7 @@
           "strikethrough": false,
           "text": "MN",
           "finish": "satin",
-          "repeat": 3
+          "repeat": 2
         }
       ]
     },
@@ -210,8 +210,8 @@
           "outlineColor": "#000000",
           "outlineWidth": 0,
           "letterSpacing": 10,
-          "x": 0.1667,
-          "y": 0.55,
+          "x": 0.25,
+          "y": 0.5,
           "rotation": 0,
           "glyphRotation": 0,
           "bold": true,
@@ -220,7 +220,7 @@
           "strikethrough": false,
           "text": "MN",
           "finish": "satin",
-          "repeat": 3
+          "repeat": 2
         }
       ]
     }

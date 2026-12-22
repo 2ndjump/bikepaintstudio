@@ -128,27 +128,20 @@
       ],
       "layers": [
         {
-          "id": "rimfx-1",
-          "name": "Block",
+          "id": "rim-diagonal-f0",
+          "name": "Rim accent",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "shape",
+          "rotation": 20,
           "shape": "rectangle",
           "color": "#ff6b4a",
-          "x": 0,
+          "x": 0.335,
           "y": 0.5,
-          "width": 0.15,
-          "height": 1,
-          "rotation": 0,
-          "fill": {
-            "pattern": "stripes",
-            "color": "#141414",
-            "scale": 14,
-            "rotation": 45,
-            "intensity": 1
-          },
-          "repeat": 3
+          "width": 0.02,
+          "height": 0.5,
+          "repeat": 2
         },
         {
           "letterSpacing": 8,
@@ -165,14 +158,14 @@
           "color": "#ffffff",
           "outlineColor": "#000000",
           "outlineWidth": 0,
-          "x": 0.1667,
+          "x": 0.25,
           "y": 0.5,
           "rotation": 0,
           "bold": true,
           "italic": false,
           "underline": false,
           "strikethrough": false,
-          "repeat": 3
+          "repeat": 2
         }
       ]
     },
@@ -186,27 +179,20 @@
       ],
       "layers": [
         {
-          "id": "rimfx-501",
-          "name": "Block",
+          "id": "rim-diagonal-r0",
+          "name": "Rim accent",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "shape",
+          "rotation": 20,
           "shape": "rectangle",
           "color": "#ff6b4a",
-          "x": 0,
+          "x": 0.335,
           "y": 0.5,
-          "width": 0.15,
-          "height": 1,
-          "rotation": 0,
-          "fill": {
-            "pattern": "stripes",
-            "color": "#141414",
-            "scale": 14,
-            "rotation": 45,
-            "intensity": 1
-          },
-          "repeat": 3
+          "width": 0.02,
+          "height": 0.5,
+          "repeat": 2
         },
         {
           "letterSpacing": 8,
@@ -223,14 +209,14 @@
           "color": "#ffffff",
           "outlineColor": "#000000",
           "outlineWidth": 0,
-          "x": 0.1667,
+          "x": 0.25,
           "y": 0.5,
           "rotation": 0,
           "bold": true,
           "italic": false,
           "underline": false,
           "strikethrough": false,
-          "repeat": 3
+          "repeat": 2
         }
       ]
     }

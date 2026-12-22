@@ -128,23 +128,24 @@
       ],
       "layers": [
         {
-          "id": "rimfx-1",
-          "name": "Ring",
+          "id": "rim-hazard-f0",
+          "name": "Rim accent",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "shape",
+          "rotation": 0,
           "shape": "rectangle",
           "color": "#e5ff00",
-          "x": 0.5,
-          "y": 0.8,
-          "width": 1,
-          "height": 0.34,
-          "rotation": 0,
+          "x": 0,
+          "y": 0.5,
+          "width": 0.09,
+          "height": 0.5,
+          "repeat": 2,
           "fill": {
             "pattern": "stripes",
             "color": "#151515",
-            "scale": 16,
+            "scale": 14,
             "rotation": 45,
             "intensity": 1
           }
@@ -164,14 +165,14 @@
           "color": "#e5ff00",
           "outlineColor": "#000000",
           "outlineWidth": 0,
-          "x": 0.1667,
+          "x": 0.25,
           "y": 0.45,
           "rotation": 0,
           "bold": false,
           "italic": false,
           "underline": false,
           "strikethrough": false,
-          "repeat": 3
+          "repeat": 2
         }
       ]
     },
@@ -185,23 +186,24 @@
       ],
       "layers": [
         {
-          "id": "rimfx-501",
-          "name": "Ring",
+          "id": "rim-hazard-r0",
+          "name": "Rim accent",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "shape",
+          "rotation": 0,
           "shape": "rectangle",
           "color": "#e5ff00",
-          "x": 0.5,
-          "y": 0.8,
-          "width": 1,
-          "height": 0.34,
-          "rotation": 0,
+          "x": 0,
+          "y": 0.5,
+          "width": 0.09,
+          "height": 0.5,
+          "repeat": 2,
           "fill": {
             "pattern": "stripes",
             "color": "#151515",
-            "scale": 16,
+            "scale": 14,
             "rotation": 45,
             "intensity": 1
           }
@@ -221,14 +223,14 @@
           "color": "#e5ff00",
           "outlineColor": "#000000",
           "outlineWidth": 0,
-          "x": 0.1667,
+          "x": 0.25,
           "y": 0.45,
           "rotation": 0,
           "bold": false,
           "italic": false,
           "underline": false,
           "strikethrough": false,
-          "repeat": 3
+          "repeat": 2
         }
       ]
     }
@@ -252,28 +254,7 @@
       "cy": 0.5,
       "w": 0.09,
       "h": 0.6,
-      "rotation": 35,
-      "pattern": "stripes",
-      "patternColor": "#151515",
-      "patternScale": 40
-    },
-    {
-      "id": "div-t22e",
-      "kind": "shape",
-      "color": "#e5ff00",
-      "ax": 0,
-      "ay": 0,
-      "bx": 0,
-      "by": 0,
-      "shape": "rectangle",
-      "cx": -0.2,
-      "cy": 0.3,
-      "w": 0.09,
-      "h": 0.75,
-      "rotation": 35,
-      "pattern": "stripes",
-      "patternColor": "#151515",
-      "patternScale": 40
+      "rotation": 35
     }
   ],
   "variant": {
