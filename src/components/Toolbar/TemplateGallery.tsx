@@ -151,6 +151,14 @@ export function TemplateGallery({ floating = false }: { floating?: boolean }) {
       aria-label={t('templates')}
       className={`glass template-strip ${floating ? 'template-strip-floating' : ''} ${open ? '' : 'hidden'}`}
     >
+      {/* Full logo; only on wide windows, where the tiles can spare the room. */}
+      <img
+        src={`${import.meta.env.BASE_URL}logo.svg`}
+        alt=""
+        width={120}
+        height={108}
+        className="hidden xl:block shrink-0"
+      />
       {/* Category dial: the chips stacked on a drum, the active one in the middle. */}
       <div className="template-cats" ref={catsRef} role="radiogroup" aria-label={t('templates')}>
         <div className="template-dial" style={{ '--active': active } as CSSProperties}>

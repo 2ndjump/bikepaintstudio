@@ -126,11 +126,11 @@ export function Toolbar({ floating = false }: { floating?: boolean }) {
           sits in the middle whenever there is room (never overlapping). */}
       <div className="flex-1 flex items-center gap-2 min-w-max">
         <img
-          src={`${import.meta.env.BASE_URL}logo.svg`}
+          src={`${import.meta.env.BASE_URL}logo-bps.svg`}
           alt="Bike Paint Studio"
           title="Bike Paint Studio"
-          width={191}
-          height={28}
+          width={69}
+          height={42}
           className="mr-1 shrink-0"
         />
         <ModeTabs />

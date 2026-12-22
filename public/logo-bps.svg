@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-104 -194 640 388" role="img" aria-label="Bike Paint Studio">
+  <!-- Short form of logo.svg: "bps" in one row; the bowls of b and p are the wheels of a bike -->
+  <g fill="#24292C">
+    <path d="M-100-190H-56V-102.8C-74.1-92.9-89.3-78.3-100-60.8Z"/>
+    <path d="M150 60.8C160.7 78.3 175.9 92.9 194 102.8V190H150Z"/>
+    <path transform="translate(415.2 -358.2) scale(1.328)" d="M81.9 227.5H19.4Q14.1 227.5 10.4 231.3Q6.6 235 6.6 240.3Q6.6 245.6 10.4 249.4Q14.1 253.1 19.4 253.1H42Q61 253.1 74.5 266.6Q87.9 280 87.9 299.1Q87.9 318.1 74.5 331.5Q61 345 42 345H-22V311.9H42Q47.3 311.9 51.1 308.1Q54.8 304.4 54.8 299.1Q54.8 293.8 51.1 290Q47.3 286.3 42 286.3H19.4Q0.4 286.3 -13 272.8Q-26.5 259.4 -26.5 240.3Q-26.5 221.3 -13 207.9Q0.4 194.4 19.4 194.4H81.9Z"/>
+  </g>
+  <g fill="none" stroke="#24292C" stroke-width="30">
+    <circle r="85"/>
+    <circle cx="250" r="85"/>
+  </g>
+  <g fill="none" stroke="#3F7078" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 0L72-92L104 12ZM72-92H204L104 12M250 0L196-122H222M64-116L72-92M44-118H86"/>
+  </g>
+</svg>
