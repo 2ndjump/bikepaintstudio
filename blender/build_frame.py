@@ -23,12 +23,12 @@ AERO = STYLE == "aero"
 GEO = {
     # 700x40c gravel: slack front, long stays, roomy clearances
     "gravel": dict(WHEEL_R=0.350, TIRE_W=0.040, BB_DROP=0.072, STA=73.5, HTA=71.5, ST_LEN=0.540,
-                   REACH=0.385, HT_LEN=0.165, CS_LEN=0.425, RAKE=0.050, FORK_A2C=0.403,
-                   CROWN_D=0.032, STAY_W=1.0, CLEAR=0.012, DT_TOP=0.13),
+                   REACH=0.385, HT_LEN=0.130, CS_LEN=0.425, RAKE=0.050, FORK_A2C=0.403,
+                   CROWN_D=0.032, STAY_W=1.0, CLEAR=0.012, DT_TOP=0.25),
     # 700x28c road race: steep front, short stays, tight clearances
     "road": dict(WHEEL_R=0.3385, TIRE_W=0.028, BB_DROP=0.070, STA=73.5, HTA=73.0, ST_LEN=0.540,
                  REACH=0.390, HT_LEN=0.150, CS_LEN=0.408, RAKE=0.045, FORK_A2C=0.372,
-                 CROWN_D=0.024, STAY_W=0.86, CLEAR=0.007, DT_TOP=0.24),
+                 CROWN_D=0.024, STAY_W=0.86, CLEAR=0.007, DT_TOP=0.40),
 }[DISCIPLINE]
 WHEEL_R = GEO["WHEEL_R"]          # outer tire radius
 TIRE_W = GEO["TIRE_W"]
@@ -248,7 +248,7 @@ def frame_parts():
     # Top tube: a straight tube of constant section, slightly taller than wide; only
     # the last few centimetres open into the seat and head tube. Aero: tall and narrow.
     tt_rear = st_on(S(0.915, 0.89))
-    tt_front = ht_at(0.82)
+    tt_front = ht_at(0.80)
     parts.append(sweep("topTube", "topTube",
                        [tt_rear, tt_front], S(((0, 0.0122),), ((0, 0.0115),)),
                        wy_keys=S(((0, 1.25), (0.08, 1.05), (0.9, 1.05), (1, 1.3)),
@@ -342,12 +342,12 @@ def fork_parts():
                            expo=2.2, n=80, ring=48, side=Vector((0, 1, 0))))
         # dropout boss centred on the axle, same width as the blade tip
         parts.append(cylinder_y(f"forkDropout{tag}", "fork", tip, 0.0160, DROP_HALF_FRONT, edge=0.0030))
-    # integrated crown: starts with exactly the head tube's bottom section (1mm
-    # headset gap) and widens laterally to swallow the blade tops
+    # integrated crown: comes out of the head tube a touch slimmer than its bottom section,
+    # so the seam is a closed line, and widens laterally to swallow the blade tops
     gap_top = ht_at(-0.04) - ht_up * 0.001
     parts.append(sweep("forkCrown", "fork",
-                       [gap_top, gap_top - ht_up * CROWN_D / 2, gap_top - ht_up * CROWN_D],
-                       ((0, 0.0285), (0.5, 0.0280), (1, 0.0205)),
+                       [gap_top + ht_up * 0.005, gap_top - ht_up * CROWN_D / 2, gap_top - ht_up * CROWN_D],
+                       ((0, 0.0268), (0.12, 0.0279), (0.5, 0.0280), (1, 0.0205)),
                        wy_keys=S(((0, 1.0), (0.5, 1.2), (1, 1.6)), ((0, 0.95), (0.5, 1.2), (1, 1.6))),
                        wz_keys=S(((0, 1.0), (1, 1.1)), ((0, 1.3), (1, 1.25))),
                        kamm_keys=S(((0, 0.0),), ((0, 0.6), (1, 0.4))),
