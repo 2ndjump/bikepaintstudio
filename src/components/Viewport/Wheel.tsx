@@ -23,10 +23,13 @@ interface WheelProps {
   wheelRadius?: number;
   /** Hub half-length up to the dropout inner faces. */
   hubHalf: number;
+  /** Room for a cassette: the drive-side hub flange moves inwards. */
+  cassette?: boolean;
 }
 
-export function Wheel({ position, zone, tireWidth = 0.014, wheelRadius = 0.339, hubHalf }: WheelProps) {
+export function Wheel({ position, zone, tireWidth = 0.014, wheelRadius = 0.339, hubHalf, cassette = false }: WheelProps) {
   const rim = useDesignStore((s) => s.rim);
+  const driveFlange = cassette ? 0.0155 : undefined;
 
   const rimGeo = useMemo(() => buildRimProfileGeometry(rim), [rim]);
   // The gravel bikes roll on wide knobbly tyres, the road bikes on narrow slicks.
@@ -35,12 +38,12 @@ export function Wheel({ position, zone, tireWidth = 0.014, wheelRadius = 0.339, 
     () => buildTireGeometry(tireWidth, wheelRadius, rim, kind === 'gravel'),
     [tireWidth, wheelRadius, rim, kind],
   );
-  const hubGeo = useMemo(() => buildHubGeometry(hubHalf), [hubHalf]);
+  const hubGeo = useMemo(() => buildHubGeometry(hubHalf, driveFlange), [hubHalf, driveFlange]);
 
   const valveGeo = useMemo(() => buildValveGeometry(), []);
 
   const mergedSpokes = useMemo(() => {
-    const spokeGeos = buildSpokeGeometry(rim);
+    const spokeGeos = buildSpokeGeometry(rim, driveFlange);
     const g = new THREE.BufferGeometry();
     let vertexCount = 0;
     for (const sg of spokeGeos) vertexCount += sg.attributes.position.count;
@@ -64,7 +67,7 @@ export function Wheel({ position, zone, tireWidth = 0.014, wheelRadius = 0.339, 
     if (indices.length > 0) g.setIndex(indices);
     for (const sg of spokeGeos) sg.dispose();
     return g;
-  }, [rim]);
+  }, [rim, driveFlange]);
 
   const tireMaps = getTireMaps(kind, wheelRadius);
   // Black anodised hub shell, turned: brushed about its own axle (lathe y).

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { loadDesignFile, startOver, useDesignStore, type DesignFile } from '../../state/designStore';
 import { isRimZone, type DesignState } from '../../state/types';
-import { useUIStore, type Lang } from '../../state/uiStore';
+import { useUIStore, type BikePart, type Lang } from '../../state/uiStore';
 import { useT } from '../../i18n/useT';
 import { ModeTabs } from './ModeTabs';
 
@@ -153,7 +153,7 @@ export function Toolbar({ floating = false }: { floating?: boolean }) {
       </div>
 
       <div className="flex-1 flex items-center justify-end gap-2 min-w-max">
-        <PartsToggle />
+        <PartsMenu />
         <SegmentedControl>
           {langOptions.map((l) => (
             <SegmentButton key={l} active={lang === l} onClick={() => setLang(l)}>
@@ -239,22 +239,37 @@ function StartOver() {
   );
 }
 
-/** Shows / hides the cockpit and saddle; not in the wheel designer, where the bike is hidden. */
-function PartsToggle() {
+/** Tick the add-on parts to show; not in the wheel designer, where the bike is hidden. */
+function PartsMenu() {
   const t = useT();
-  const shown = useUIStore((s) => s.partsShown);
-  const setShown = useUIStore((s) => s.setPartsShown);
+  const parts = useUIStore((s) => s.parts);
+  const togglePart = useUIStore((s) => s.togglePart);
   const wheels = useDesignStore((s) => isRimZone(s.activeZone));
   if (wheels) return null;
+  const items: BikePart[] = ['saddle', 'cockpit', 'drivetrain'];
   return (
-    <button
-      className={`m3-btn m3-btn-sm ${shown ? 'm3-btn-filled' : 'm3-btn-tonal'}`}
-      aria-pressed={shown}
-      title={t(shown ? 'partsHide' : 'partsShow')}
-      onClick={() => setShown(!shown)}
+    <DropMenu
+      title={t('partsHint')}
+      label={t('parts')}
+      className="m3-btn-tonal"
+      icon={
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      }
     >
-      {t('parts')}
-    </button>
+      {/* Stays open on a pick, so several can be ticked in one go. */}
+      {() =>
+        items.map((p) => (
+          <button key={p} role="menuitemcheckbox" aria-checked={parts[p]} className="menu-item menu-check" onClick={() => togglePart(p)}>
+            <span className="menu-check-box" aria-hidden="true">
+              {parts[p] && '✓'}
+            </span>
+            {t(p)}
+          </button>
+        ))
+      }
+    </DropMenu>
   );
 }
 

@@ -4,8 +4,10 @@ export type I18nKey =
   | 'active'
   | 'save'
   | 'parts'
-  | 'partsShow'
-  | 'partsHide'
+  | 'partsHint'
+  | 'saddle'
+  | 'cockpit'
+  | 'drivetrain'
   | 'load'
   | 'pngExport'
   | 'zones'
@@ -214,9 +216,11 @@ export type I18nKey =
 const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   active: { de: 'Aktiv', en: 'Active' },
   save: { de: 'Speichern', en: 'Save' },
-  parts: { de: 'Cockpit & Sattel', en: 'Cockpit & Saddle' },
-  partsShow: { de: 'Cockpit und Sattel einblenden', en: 'Show cockpit and saddle' },
-  partsHide: { de: 'Cockpit und Sattel ausblenden', en: 'Hide cockpit and saddle' },
+  parts: { de: 'Anbauteile', en: 'Add-on parts' },
+  partsHint: { de: 'Anbauteile ein- und ausblenden', en: 'Show or hide add-on parts' },
+  saddle: { de: 'Sattel', en: 'Saddle' },
+  cockpit: { de: 'Lenker', en: 'Handlebar' },
+  drivetrain: { de: 'Antrieb', en: 'Drivetrain' },
   load: { de: 'Laden', en: 'Load' },
   pngExport: { de: 'PNG Export', en: 'Export PNG' },
   zones: { de: 'Zonen', en: 'Zones' },
