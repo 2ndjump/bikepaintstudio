@@ -80,6 +80,8 @@ export function EditControls() {
       // turn from also starting on this press.
       e.stopImmediatePropagation();
       e.preventDefault();
+      // preventDefault keeps the focus where it was: free the keys from a field.
+      (document.activeElement as HTMLElement | null)?.blur();
       press = null;
       if (useDesignStore.getState().activeZone !== zone) useDesignStore.getState().setActiveZone(zone);
       const ui = useUIStore.getState();
@@ -114,7 +116,10 @@ export function EditControls() {
         du -= Math.round(du);
         const dv = hit.uv.y - drag.startV; // canvas y = 1 - v
         const patches: Record<string, { x: number; y: number }> = {};
-        for (const [id, p] of Object.entries(drag.starts)) patches[id] = { x: p.x + du, y: p.y - dv };
+        for (const [id, p] of Object.entries(drag.starts)) {
+          const x = p.x + du;
+          patches[id] = { x: x - Math.floor(x), y: p.y - dv };
+        }
         useDesignStore.getState().updateLayers(drag.zone, patches);
         return;
       }

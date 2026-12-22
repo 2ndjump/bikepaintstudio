@@ -63,13 +63,21 @@ function grid(geo: THREE.BufferGeometry): UVGrid {
 const _a = new THREE.Vector3();
 const _b = new THREE.Vector3();
 const _c = new THREE.Vector3();
+const _p = new THREE.Vector3();
 
 /**
  * World point at paint coordinate (u, v) of `mesh` (u wraps around). Where
  * (u, v) occurs more than once (e.g. on both rim sidewalls), the one nearest
  * `eye` (world) wins. Null when the coordinate isn't on the surface.
+ * `normal`, if given, receives the surface's world normal there.
  */
-export function uvToSurface(mesh: THREE.Mesh, u: number, v: number, eye: THREE.Vector3): THREE.Vector3 | null {
+export function uvToSurface(
+  mesh: THREE.Mesh,
+  u: number,
+  v: number,
+  eye: THREE.Vector3,
+  normal?: THREE.Vector3,
+): THREE.Vector3 | null {
   const geo = mesh.geometry;
   const g = grid(geo);
   const uv = geo.getAttribute('uv');
@@ -101,6 +109,7 @@ export function uvToSurface(mesh: THREE.Mesh, u: number, v: number, eye: THREE.V
       _a.fromBufferAttribute(pos, a);
       _b.fromBufferAttribute(pos, b);
       _c.fromBufferAttribute(pos, c);
+      _p.copy(_a);
       const point = _a
         .clone()
         .multiplyScalar(1 - s - r)
@@ -111,6 +120,7 @@ export function uvToSurface(mesh: THREE.Mesh, u: number, v: number, eye: THREE.V
       if (dist < bestDist) {
         bestDist = dist;
         best = point;
+        normal?.crossVectors(_b.sub(_p), _c.sub(_p)).transformDirection(mesh.matrixWorld);
       }
     }
   }

@@ -3,6 +3,7 @@ import { useDesignStore, newLayerId } from '../../state/designStore';
 import { ZONE_LABELS, isRimZone, type BlendMode, type FinishType, type Layer } from '../../state/types';
 import { useUIStore } from '../../state/uiStore';
 import { visibleSpot } from '../Viewport/viewportBridge';
+import { ColorPicker } from '../ui/ColorPicker';
 import { Slider } from '../ui/Slider';
 import type { I18nKey } from '../../i18n/strings';
 import { PatternLayerEditor } from '../LayerTypes/PatternLayer';
@@ -426,27 +427,36 @@ export function LayerStack() {
                         value={layer.opacity}
                         onChange={(v) => updateLayer(activeZone, layer.id, { opacity: v })}
                       />
+                      {'color' in layer && (
+                        // As tall as the select next to it.
+                        <div className="[&_button]:h-9">
+                          <ColorPicker
+                            value={layer.color}
+                            label={t('color')}
+                            onChange={(color) => updateLayer(activeZone, layer.id, { color })}
+                          />
+                        </div>
+                      )}
+                      <label className={`m3-label flex flex-col gap-1 ${'color' in layer ? '' : 'col-span-2'}`}>
+                        {t('layerFinish')}
+                        <select
+                          value={layer.finish ?? ''}
+                          onChange={(e) =>
+                            updateLayer(activeZone, layer.id, {
+                              finish: (e.target.value || undefined) as FinishType | undefined,
+                            })
+                          }
+                          className="m3-field"
+                        >
+                          <option value="">{t('finishInherit')}</option>
+                          {FINISHES.map((f) => (
+                            <option key={f.value} value={f.value}>
+                              {t(f.labelKey)}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
                     </div>
-
-                    <label className="m3-label flex flex-col gap-1">
-                      {t('layerFinish')}
-                      <select
-                        value={layer.finish ?? ''}
-                        onChange={(e) =>
-                          updateLayer(activeZone, layer.id, {
-                            finish: (e.target.value || undefined) as FinishType | undefined,
-                          })
-                        }
-                        className="m3-field"
-                      >
-                        <option value="">{t('finishInherit')}</option>
-                        {FINISHES.map((f) => (
-                          <option key={f.value} value={f.value}>
-                            {t(f.labelKey)}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
 
                     {isRimZone(activeZone) && placeable && (
                       <div className="space-y-1">
@@ -472,14 +482,21 @@ export function LayerStack() {
                     {layer.type === 'decal' && <DecalLayerEditor layer={layer} zoneId={activeZone} />}
                     {layer.type === 'shape' && <ShapeLayerEditor layer={layer} zoneId={activeZone} />}
 
-                    {placeable && (
-                      <div className="pt-2 border-t border-[var(--md-outline-variant)] space-y-2">
-                        <div className="m3-label">{t('layerFill')}</div>
-                        <FillEditor layer={layer} zoneId={activeZone} />
+                    {/* Read-only: placed with the handles or the arrow keys (LayerGizmo). */}
+                    {'x' in layer && (
+                      <div className="m3-label opacity-70 tabular-nums" title={t('layerEditHint')}>
+                        X {(layer.x * 100).toFixed(1)} % · Y {(layer.y * 100).toFixed(1)} % · {Math.round(layer.rotation)}°
+                        {layer.type === 'shape' && (
+                          <div>
+                            {t('width')} {(layer.width * 100).toFixed(1)} % · {t('height')} {(layer.height * 100).toFixed(1)} %
+                          </div>
+                        )}
                       </div>
                     )}
 
-                    <div className="pt-2 border-t border-[var(--md-outline-variant)]">
+                    {/* Each is an add button, side by side, or a full-width section once added. */}
+                    <div className="flex flex-wrap gap-x-1.5 gap-y-3">
+                      {placeable && <FillEditor layer={layer} zoneId={activeZone} />}
                       <EffectEditor layer={layer} zoneId={activeZone} />
                     </div>
 

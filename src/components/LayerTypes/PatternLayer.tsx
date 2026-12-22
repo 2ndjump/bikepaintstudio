@@ -1,7 +1,6 @@
 import { useDesignStore } from '../../state/designStore';
 import type { PatternLayer, ZoneId } from '../../state/types';
 import { useT } from '../../i18n/useT';
-import { ColorPicker } from '../ui/ColorPicker';
 import { Slider } from '../ui/Slider';
 import { PatternPicker } from '../ui/PatternPicker';
 
@@ -21,11 +20,6 @@ export function PatternLayerEditor({ layer, zoneId }: Props) {
         onChange={(pattern) => pattern && updateLayer(zoneId, layer.id, { pattern })}
         color={layer.color}
         background={baseColor}
-      />
-      <ColorPicker
-        value={layer.color}
-        label={t('color')}
-        onChange={(color) => updateLayer(zoneId, layer.id, { color })}
       />
       <Slider
         label={t('scale')}

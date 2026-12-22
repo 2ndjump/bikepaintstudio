@@ -21,26 +21,6 @@ export function ImageLayerEditor({ layer, zoneId }: Props) {
       />
       <div className="grid grid-cols-2 gap-x-3 gap-y-2">
         <Slider
-          label="X"
-          unit="%"
-          scale={100}
-          min={-1}
-          max={2}
-          step={0.01}
-          value={layer.x}
-          onChange={(v) => updateLayer(zoneId, layer.id, { x: v })}
-        />
-        <Slider
-          label="Y"
-          unit="%"
-          scale={100}
-          min={-1}
-          max={2}
-          step={0.01}
-          value={layer.y}
-          onChange={(v) => updateLayer(zoneId, layer.id, { y: v })}
-        />
-        <Slider
           label={t('scaleX')}
           min={0.05}
           max={3}
@@ -55,15 +35,6 @@ export function ImageLayerEditor({ layer, zoneId }: Props) {
           step={0.01}
           value={layer.scaleY}
           onChange={(v) => updateLayer(zoneId, layer.id, { scaleY: v })}
-        />
-        <Slider
-          label={t('rotation')}
-          unit="°"
-          min={0}
-          max={360}
-          step={15}
-          value={layer.rotation}
-          onChange={(v) => updateLayer(zoneId, layer.id, { rotation: v })}
         />
       </div>
       <div className="grid grid-cols-2 gap-x-3 gap-y-2">

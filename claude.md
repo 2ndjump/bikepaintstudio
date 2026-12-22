@@ -60,8 +60,9 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ---
 
-## 5. Git Workflow — Never Change Main Directly
+## 5. Git Workflow — Feature Branch → dev → Main
 
-- **Never commit on `Main`.** Before the first change of a task, create or switch to a feature branch (e.g. `git switch -c <topic>`).
-- `Main` only changes by merging a feature branch — and only when the user explicitly says so ("merge & push", "push merge", "do it").
-- If you find yourself on `Main` with uncommitted changes, move them to a new branch (`git switch -c <topic>`) before committing.
+- **Never commit directly on `Main` or `dev`.** Before the first change of a task, create a feature branch from `dev` (`git switch -c <topic> dev`).
+- When the task is finished and verified, merge the feature branch into `dev`.
+- **Deploy = merge `dev` into `Main` and push.** Pushing `Main` publishes the site, so do this only when the user explicitly says so ("deploy", "merge & push", "push merge"). Never merge a feature branch straight into `Main`.
+- If you find yourself on `Main` or `dev` with uncommitted changes, move them to a new branch (`git switch -c <topic>`) before committing.
