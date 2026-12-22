@@ -1,30 +1,14 @@
 import { useDesignStore } from '../../state/designStore';
 import type { ShapeKind, ShapeLayer, ZoneId } from '../../state/types';
 import { useT } from '../../i18n/useT';
-import type { I18nKey } from '../../i18n/strings';
 import { ColorPicker } from '../ui/ColorPicker';
 import { Slider } from '../ui/Slider';
+import { SHAPES } from './layerKinds';
 
 interface Props {
   layer: ShapeLayer;
   zoneId: ZoneId;
 }
-
-const SHAPES: { value: ShapeKind; labelKey: I18nKey }[] = [
-  { value: 'rectangle', labelKey: 'shapeRectangle' },
-  { value: 'circle', labelKey: 'shapeCircle' },
-  { value: 'triangle', labelKey: 'shapeTriangle' },
-  { value: 'diamond', labelKey: 'shapeDiamond' },
-  { value: 'pentagon', labelKey: 'shapePentagon' },
-  { value: 'hexagon', labelKey: 'shapeHexagon' },
-  { value: 'star', labelKey: 'shapeStar' },
-  { value: 'heart', labelKey: 'shapeHeart' },
-  { value: 'ring', labelKey: 'shapeRing' },
-  { value: 'cross', labelKey: 'shapeCross' },
-  { value: 'arrow', labelKey: 'shapeArrow' },
-  { value: 'lightning', labelKey: 'shapeLightning' },
-  { value: 'chevron', labelKey: 'shapeChevron' },
-];
 
 /** Dropdown of all shape outlines (shared with the global shapes in DividerPanel). */
 export function ShapeKindSelect({
@@ -50,19 +34,9 @@ export function ShapeLayerEditor({ layer, zoneId }: Props) {
   const updateLayer = useDesignStore((s) => s.updateLayer);
   const t = useT();
 
-  function changeShape(shape: ShapeKind) {
-    // Keep the layer name in sync with the shape unless the user renamed it.
-    const defaultLabels = SHAPES.map((s) => t(s.labelKey));
-    const patch: Partial<ShapeLayer> = { shape };
-    if (defaultLabels.includes(layer.name)) {
-      patch.name = t(SHAPES.find((s) => s.value === shape)!.labelKey);
-    }
-    updateLayer(zoneId, layer.id, patch);
-  }
-
   return (
     <div className="space-y-2">
-      <ShapeKindSelect value={layer.shape} onChange={changeShape} />
+      <ShapeKindSelect value={layer.shape} onChange={(shape) => updateLayer(zoneId, layer.id, { shape })} />
 
       <ColorPicker
         value={layer.color}

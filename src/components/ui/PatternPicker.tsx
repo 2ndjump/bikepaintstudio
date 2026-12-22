@@ -2,24 +2,7 @@ import { useEffect, useState } from 'react';
 import type { PatternKind } from '../../state/types';
 import { patternThumbnail } from '../../rendering/patterns';
 import { useT } from '../../i18n/useT';
-import type { I18nKey } from '../../i18n/strings';
-
-const PATTERNS: { value: PatternKind; labelKey: I18nKey }[] = [
-  { value: 'hexagons', labelKey: 'patternHexagons' },
-  { value: 'stripes', labelKey: 'patternStripes' },
-  { value: 'carbon', labelKey: 'patternCarbon' },
-  { value: 'smoke', labelKey: 'patternSmoke' },
-  { value: 'thread', labelKey: 'patternThread' },
-  { value: 'splashes', labelKey: 'patternSplashes' },
-  { value: 'topo', labelKey: 'patternTopo' },
-  { value: 'marble', labelKey: 'patternMarble' },
-  { value: 'voronoi', labelKey: 'patternVoronoi' },
-  { value: 'camo', labelKey: 'patternCamo' },
-  { value: 'digicamo', labelKey: 'patternDigiCamo' },
-  { value: 'circuit', labelKey: 'patternCircuit' },
-  { value: 'mesh', labelKey: 'patternMesh' },
-  { value: 'forged', labelKey: 'patternForged' },
-];
+import { PATTERNS } from '../LayerTypes/layerKinds';
 
 /** Thumbnail tiles are drawn at 2× for sharpness on hi-dpi screens. */
 const THUMB_PX = 96;

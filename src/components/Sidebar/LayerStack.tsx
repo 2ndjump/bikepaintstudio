@@ -9,6 +9,7 @@ import { PatternLayerEditor } from '../LayerTypes/PatternLayer';
 import { ImageLayerEditor } from '../LayerTypes/ImageLayer';
 import { DecalLayerEditor } from '../LayerTypes/DecalLayer';
 import { ShapeLayerEditor } from '../LayerTypes/ShapeLayer';
+import { layerLabel } from '../LayerTypes/layerKinds';
 import { EffectEditor } from '../LayerTypes/EffectEditor';
 import { FillEditor } from '../LayerTypes/FillEditor';
 import { FINISHES } from './finishes';
@@ -335,7 +336,7 @@ export function LayerStack() {
                     } ${layer.visible ? '' : 'opacity-45'}`}
                   >
                     <LayerChip layer={layer} icon={Icon} />
-                    <span className="truncate">{layer.name}</span>
+                    <span className="truncate">{layerLabel(layer, t)}</span>
                   </button>
                   <button
                     type="button"
@@ -387,14 +388,17 @@ export function LayerStack() {
 
                 {selected && (
                   <div className="space-y-3 px-1 pt-2 pb-1">
-                    <label className="m3-label flex flex-col gap-1">
-                      {t('layerName')}
-                      <input
-                        className="m3-field"
-                        value={layer.name}
-                        onChange={(e) => updateLayer(activeZone, layer.id, { name: e.target.value })}
-                      />
-                    </label>
+                    {/* Text, shapes and patterns are named after their content (layerLabel). */}
+                    {(layer.type === 'image' || layer.type === 'solid') && (
+                      <label className="m3-label flex flex-col gap-1">
+                        {t('layerName')}
+                        <input
+                          className="m3-field"
+                          value={layer.name}
+                          onChange={(e) => updateLayer(activeZone, layer.id, { name: e.target.value })}
+                        />
+                      </label>
+                    )}
                     <div className="grid grid-cols-2 gap-x-3 gap-y-2 items-end">
                       <label className="m3-label flex flex-col gap-1">
                         {t('blend')}

@@ -8,6 +8,7 @@ import { layerBox } from '../../rendering/layerBox';
 import { getZoneAspect } from '../../rendering/zoneMetrics';
 import { uvToSurface } from '../../rendering/surfaceUV';
 import { useT } from '../../i18n/useT';
+import { layerLabel } from '../LayerTypes/layerKinds';
 import { viewportState, zoneMesh } from './viewportBridge';
 
 type V2 = [number, number];
@@ -321,7 +322,7 @@ export function LayerGizmo() {
         onPointerDown={startRotate}
       />
       <div ref={label} className="gizmo-label">
-        {layer.name}
+        {layerLabel(layer, t)}
       </div>
     </div>
   );
