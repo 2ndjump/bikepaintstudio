@@ -3,6 +3,9 @@ import type { Lang } from '../state/uiStore';
 export type I18nKey =
   | 'active'
   | 'save'
+  | 'parts'
+  | 'partsShow'
+  | 'partsHide'
   | 'load'
   | 'pngExport'
   | 'zones'
@@ -211,6 +214,9 @@ export type I18nKey =
 const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   active: { de: 'Aktiv', en: 'Active' },
   save: { de: 'Speichern', en: 'Save' },
+  parts: { de: 'Cockpit & Sattel', en: 'Cockpit & Saddle' },
+  partsShow: { de: 'Cockpit und Sattel einblenden', en: 'Show cockpit and saddle' },
+  partsHide: { de: 'Cockpit und Sattel ausblenden', en: 'Hide cockpit and saddle' },
   load: { de: 'Laden', en: 'Load' },
   pngExport: { de: 'PNG Export', en: 'Export PNG' },
   zones: { de: 'Zonen', en: 'Zones' },

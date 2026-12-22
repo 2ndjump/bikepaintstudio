@@ -25,6 +25,16 @@ function readGalleryCategory(): string {
   }
 }
 
+/** Cockpit + saddle shown on the bike, remembered too (off by default). */
+const PARTS_KEY = 'bps.partsShown';
+function readPartsShown(): boolean {
+  try {
+    return localStorage.getItem(PARTS_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 interface UIState {
   lang: Lang;
   /** Session-scoped favourite colours, shown as quick-picks in every ColorPicker. */
@@ -42,6 +52,8 @@ interface UIState {
   galleryOpen: boolean;
   /** Template strip filter: 'all' or a template category id. */
   galleryCategory: string;
+  /** One-piece cockpit and carbon saddle shown on the bike. */
+  partsShown: boolean;
   /** Holds the wheel still while the pointer is on a layer handle or a layer
    *  is being dragged, so a moving target can be grabbed. */
   spinHold: boolean;
@@ -61,6 +73,7 @@ interface UIState {
   setWheelKmh(kmh: number): void;
   setGalleryOpen(open: boolean): void;
   setGalleryCategory(category: string): void;
+  setPartsShown(on: boolean): void;
   setSpinHold(on: boolean): void;
   setCapturing(on: boolean): void;
   setModelLoading(on: boolean): void;
@@ -76,6 +89,7 @@ export const useUIStore = create<UIState>((set) => ({
   wheelKmh: 1,
   galleryOpen: readGalleryOpen(),
   galleryCategory: readGalleryCategory(),
+  partsShown: readPartsShown(),
   spinHold: false,
   capturing: false,
   modelLoading: false,
@@ -100,6 +114,14 @@ export const useUIStore = create<UIState>((set) => ({
       // storage blocked: the choice just isn't remembered
     }
     set({ galleryCategory });
+  },
+  setPartsShown: (partsShown) => {
+    try {
+      localStorage.setItem(PARTS_KEY, partsShown ? '1' : '0');
+    } catch {
+      // storage blocked: the choice just isn't remembered
+    }
+    set({ partsShown });
   },
   setSpinHold: (spinHold) => set({ spinHold }),
   setCapturing: (capturing) => set({ capturing }),

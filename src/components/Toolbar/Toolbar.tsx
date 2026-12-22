@@ -153,6 +153,7 @@ export function Toolbar({ floating = false }: { floating?: boolean }) {
       </div>
 
       <div className="flex-1 flex items-center justify-end gap-2 min-w-max">
+        <PartsToggle />
         <SegmentedControl>
           {langOptions.map((l) => (
             <SegmentButton key={l} active={lang === l} onClick={() => setLang(l)}>
@@ -235,6 +236,25 @@ function StartOver() {
         </>
       )}
     </DropMenu>
+  );
+}
+
+/** Shows / hides the cockpit and saddle; not in the wheel designer, where the bike is hidden. */
+function PartsToggle() {
+  const t = useT();
+  const shown = useUIStore((s) => s.partsShown);
+  const setShown = useUIStore((s) => s.setPartsShown);
+  const wheels = useDesignStore((s) => isRimZone(s.activeZone));
+  if (wheels) return null;
+  return (
+    <button
+      className={`m3-btn m3-btn-sm ${shown ? 'm3-btn-filled' : 'm3-btn-tonal'}`}
+      aria-pressed={shown}
+      title={t(shown ? 'partsHide' : 'partsShow')}
+      onClick={() => setShown(!shown)}
+    >
+      {t('parts')}
+    </button>
   );
 }
 
