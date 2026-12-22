@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="7" fill="#1d1d1f"/>
-  <g stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M11 10h10M11 10l3 11M14 21H6l5-11M21 10l5 11"/>
-    <path d="M21 10l-7 11" stroke="#4d7dff"/>
+  <!-- The b of logo-bps.svg: its bowl is the front wheel, fork and handlebar in the logo's teal -->
+  <rect width="32" height="32" rx="7" fill="#f2f2f4"/>
+  <g stroke="#24292C" stroke-width="3.8">
+    <path d="M7.4 3V20"/>
+    <circle cx="15" cy="19.5" r="7.6"/>
   </g>
+  <path d="M15 19.5L20.5 6H26" stroke="#3F7078" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
