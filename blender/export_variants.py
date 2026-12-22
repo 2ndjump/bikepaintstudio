@@ -7,9 +7,12 @@ saves the .blend.
 Per GLB (glTF axes: +X forward, +Y up, +Z toward the drive side; tires touch y=0):
   zone_<ZoneId>  one painted mesh per frame zone, with paint UVs
   hw_steel       rotor braking rings + arms
-  hw_black       rotor carriers, lockrings, thru-axles
+  hw_black       rotor carriers, lockrings, bearing cups/seals, axle heads
+  hw_alu         bearing races, threaded axle inserts
   scene extras   frontHub / rearHub [x,y,z], wheelRadius, tireWidth (outer, m),
-                 hubHalfFront / hubHalfRear (dropout inner faces, m)
+                 hubHalfFront / hubHalfRear (dropout inner faces, m),
+                 tubes: the frame as capsules for the paint's self-reflections,
+                 8 numbers each: a xyz, b xyz, radius, index into REFLECT_ZONES
 Rims, tires, hubs and spokes stay procedural in the app (RimParams).
 
 Paint UVs follow the app's old procedural tubes: u runs once around the tube
@@ -55,6 +58,13 @@ UV_PARTS = {
     "forkBladeL": ("fork", True, 0.25),         # dropout -> crown, seam on the inner flank
     "forkBladeR": ("fork", True, 0.75),
 }
+
+
+# Capsules per tube for the self-reflections (more where a tube bends), and the
+# zone order their index refers to (= FRAME_ZONES in src/geometry/bikeModel.ts).
+REFLECT_TUBES = {"headTube": 1, "topTube": 1, "downTube": 1, "seatTube": 2, "chainStayL": 2, "chainStayR": 2,
+                 "seatStayL": 1, "seatStayR": 1, "forkBladeL": 2, "forkBladeR": 2}
+REFLECT_ZONES = ["headTube", "topTube", "downTube", "seatTube", "seatStays", "chainStays", "fork"]
 
 
 def load(name, **extra):
@@ -296,6 +306,20 @@ def principled(name, color, metallic, roughness):
     return m
 
 
+def reflect_capsules(sections):
+    out = []
+    for name, parts in REFLECT_TUBES.items():
+        sec = sections[name]
+        n = len(sec) - 1
+        for i in range(parts):
+            a, b = sec[n * i // parts], sec[n * (i + 1) // parts]
+            c, ring = sec[n * (2 * i + 1) // (2 * parts)]
+            r = sum((p - c).length for p in ring) / len(ring)
+            out += [round(v, 5) for p in (a[0], b[0]) for v in (p.x, p.z, -p.y)]
+            out += [round(r, 5), REFLECT_ZONES.index(UV_PARTS[name][0])]
+    return out
+
+
 def decimate(ob, tris):
     n = sum(len(p.vertices) - 2 for p in ob.data.polygons)
     if n <= tris:
@@ -357,19 +381,26 @@ def export_variant(variant):
         zones.append(ob)
         principled(mat.name, (0.5, 0.5, 0.5), 0.0, 0.5)   # plain stand-in: the app paints the zones
 
-    # hardware from the wheel builder: rotors + thru-axles only
+    # hardware: rotors from the wheel builder, bearings and axle ends from the frame's
     load("build_wheels.py")["build"](K)
     steel = principled("hw_steel", (0.62, 0.63, 0.65), 1.0, 0.3)
-    black = principled("hw_black", (0.02, 0.02, 0.022), 0.5, 0.42)
+    black = principled("hw_black", (0.045, 0.045, 0.048), 0.6, 0.38)
+    alu = principled("hw_alu", (0.66, 0.67, 0.69), 1.0, 0.32)
+    fit = {"black": [], "alu": []}
+    for ob, kind in fns["fittings"]():
+        bpy.context.scene.collection.objects.link(ob)
+        fit[kind].append(ob)
     objs = {o.name: o for o in bpy.data.objects}
     hw = [join([objs[f"{w}Rotor{p}"] for w in ("Front", "Rear") for p in ("Ring", "Arms")], "hw_steel", steel),
           join([objs[f"{w}{p}"] for w in ("Front", "Rear")
-                for p in ("RotorCarrier", "RotorLockring", "AxleHead", "AxleNut")], "hw_black", black)]
+                for p in ("RotorCarrier", "RotorLockring")] + fit["black"], "hw_black", black),
+          join(fit["alu"], "hw_alu", alu)]
 
     web = lambda v: [round(v.x, 5), round(v.z, 5), round(-v.y, 5)]
     sc = bpy.context.scene
     sc["frontHub"] = web(K["front_hub"])
     sc["rearHub"] = web(K["rear_hub"])
+    sc["tubes"] = reflect_capsules(fns["SECTIONS"])
     sc["wheelRadius"] = K["WHEEL_R"]
     sc["tireWidth"] = K["TIRE_W"]
     sc["hubHalfFront"] = K["HALF_FRONT"] - K["DROP_HALF_FRONT"]
@@ -398,7 +429,7 @@ def export_variant(variant):
                               export_vertex_color='NONE', export_attributes=False, export_cameras=False,
                               export_lights=False, export_animations=False,
                               export_meshopt_compression_enable=True)  # lossless; drei decodes it
-    for k in ("frontHub", "rearHub", "wheelRadius", "tireWidth", "hubHalfFront", "hubHalfRear"):
+    for k in ("frontHub", "rearHub", "tubes", "wheelRadius", "tireWidth", "hubHalfFront", "hubHalfRear"):
         del sc[k]
     return {"file": path, "bytes": os.path.getsize(path),
             "zones": {o.name: len(o.data.polygons) for o in zones}}

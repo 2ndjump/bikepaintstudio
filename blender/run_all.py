@@ -28,6 +28,10 @@ for o in (frame, fork):
     bpy.context.scene.collection.objects.unlink(o)
     bike.objects.link(o)
 load("build_wheels.py")["build"](frame_ns["KEY"])
+for ob, kind in frame_ns["fittings"]():
+    bike.objects.link(ob)
+    name = "Hub" if kind == "black" else "Rotor"
+    ob.data.materials.append(bpy.data.materials.get(name) or bpy.data.materials.new(name))
 studio = load("build_studio.py")
 studio["materials"]()
 studio["studio"]()

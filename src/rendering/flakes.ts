@@ -20,8 +20,9 @@ vec3 flakeHash(vec3 p) {
   p += dot(p, p.yxz + 33.33);
   return fract((p.xxy + p.yxx) * p.zyx);
 }
-// x: flash strength of the flake under p, y: a random 0..1 per flake.
-vec2 flakeFlash(vec3 p, vec3 n, vec3 v, float power) {
+// x: flash strength of the flake under p, y: a random 0..1 per flake, z: how
+// squarely the flake faces the viewer.
+vec3 flakeFlash(vec3 p, vec3 n, vec3 v, float power) {
   vec3 cell = floor(p);
   vec3 h = flakeHash(cell);
   vec3 h2 = flakeHash(cell + 17.0);
@@ -32,12 +33,13 @@ vec2 flakeFlash(vec3 p, vec3 n, vec3 v, float power) {
   s += 0.7 * pow(max(dot(fn, normalize(v + vec3(0.0, 0.97, 0.24))), 0.0), power);
   s += 0.5 * pow(max(dot(fn, normalize(v + vec3(0.75, 0.30, 0.59))), 0.0), power);
   float disc = smoothstep(0.5, 0.25, length(fract(p) - 0.5));
-  return vec2(s * disc * step(0.3, h2.x), h2.y);
+  return vec3(s * disc * step(0.3, h2.x), h2.y, max(dot(fn, v), 0.0));
 }
 `;
 
 /**
- * `color` is a GLSL expression mapping the per-flake random `r` to a colour.
+ * `color` is a GLSL expression for a flake's colour from its random `r` and
+ * its facing ratio `ndv`.
  * A lower `power` lets flakes flash further away from the mirror angle, so
  * more of them are lit at once.
  */
@@ -52,19 +54,25 @@ if (${weight} > 0.004) {
   float flakeL0 = floor(flakeLod);
   vec3 flakeV = normalize(vViewPosition);
   // Two interleaved sets of flakes per level (the second shifted half a cell).
-  vec2 flakeA = flakeFlash(flakeP / exp2(flakeL0), normal, flakeV, ${pw});
-  vec2 flakeA2 = flakeFlash(flakeP / exp2(flakeL0) + 0.5, normal, flakeV, ${pw});
-  vec2 flakeB = flakeFlash(flakeP / exp2(flakeL0 + 1.0), normal, flakeV, ${pw});
-  vec2 flakeB2 = flakeFlash(flakeP / exp2(flakeL0 + 1.0) + 0.5, normal, flakeV, ${pw});
+  vec3 flakeA = flakeFlash(flakeP / exp2(flakeL0), normal, flakeV, ${pw});
+  vec3 flakeA2 = flakeFlash(flakeP / exp2(flakeL0) + 0.5, normal, flakeV, ${pw});
+  vec3 flakeB = flakeFlash(flakeP / exp2(flakeL0 + 1.0), normal, flakeV, ${pw});
+  vec3 flakeB2 = flakeFlash(flakeP / exp2(flakeL0 + 1.0) + 0.5, normal, flakeV, ${pw});
   float r = flakeA.y;
+  float ndv = flakeA.z;
   vec3 flakeCa = (${color}) * flakeA.x;
   r = flakeA2.y;
+  ndv = flakeA2.z;
   flakeCa += (${color}) * flakeA2.x;
   r = flakeB.y;
+  ndv = flakeB.z;
   vec3 flakeCb = (${color}) * flakeB.x;
   r = flakeB2.y;
+  ndv = flakeB2.z;
   flakeCb += (${color}) * flakeB2.x;
-  totalEmissiveRadiance += mix(flakeCa, flakeCb, flakeLod - flakeL0) * ${gain.toFixed(1)} * ${weight};
+  // From further away a cell stands for many flakes: they average out.
+  float flakeFar = exp2(-0.6 * flakeLod);
+  totalEmissiveRadiance += mix(flakeCa, flakeCb, flakeLod - flakeL0) * flakeFar * ${gain.toFixed(1)} * ${weight};
 }
 `;
 }
@@ -77,8 +85,8 @@ float flakeDw = max(fwidth(vFlakePos.x), max(fwidth(vFlakePos.y), fwidth(vFlakeP
 
 /**
  * Both flake kinds, each scaled by a GLSL weight expression (0…1 per fragment:
- * where the paint is metallic resp. chameleon). The chameleon flakes take the
- * flip colours uChamA/B/C, which the caller's shader declares. Per kind:
+ * where the paint is metallic resp. chameleon). The chameleon flakes take
+ * the flip colour of their own tilt (chamRamp, declared by the caller's shader). Per kind:
  * colour, gain, power, smallest cell (metres, seen up close) and about how
  * many pixels a cell covers when zoomed out.
  */
@@ -87,16 +95,9 @@ export function injectFlakes(shader: CompileShader, metallic: string, chameleon:
     .replace('#include <common>', '#include <common>\nvarying vec3 vFlakePos;')
     .replace('#include <begin_vertex>', '#include <begin_vertex>\nvFlakePos = position;');
   // Metallic: silver flakes tinted by the paint under them.
-  const metal = fragBody('mix(diffuseColor.rgb, vec3(1.0), 0.45 + 0.4 * r)', 2.2, 120, 0.0005, 1.67, metallic);
-  // Chameleon: a dense glitter of flakes in the three flip colours.
-  const cham = fragBody(
-    'mix(mix(uChamA, uChamB, smoothstep(0.0, 0.5, r)), uChamC, smoothstep(0.5, 1.0, r)) * 1.6',
-    3.0,
-    50,
-    0.0001,
-    0.75,
-    chameleon,
-  );
+  const metal = fragBody('mix(diffuseColor.rgb, vec3(1.0), 0.25 + 0.35 * r)', 2.6, 90, 0.00016, 1.0, metallic);
+  // Chameleon: a fine, dense glitter; tilted flakes flash in a shifted hue.
+  const cham = fragBody('mix(chamRamp(ndv), vec3(1.0), 0.08 * r)', 5.0, 70, 0.0001, 0.75, chameleon);
   shader.fragmentShader = shader.fragmentShader
     .replace('#include <common>', '#include <common>' + FRAG_HEAD)
     .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>' + FLAKE_DW + metal + cham);

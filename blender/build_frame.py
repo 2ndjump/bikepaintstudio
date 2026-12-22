@@ -4,8 +4,8 @@ discipline "gravel" | "road" (geometry, tire size, clearances) x style
 (e.g. "road_aero"); default "gravel_classic".
 
 Builds every tube as a closed tapered/oval sweep, fuses them through an SDF
-grid with a fillet pass (one seamless shell, "aus einem Guss"), then tags each
-face with the zone material of the nearest tube (zone ids match the three.js app).
+grid with a fillet pass (one seamless shell, "aus einem Guss"), machines the
+bearing seats, axle pockets and tube openings out of it, then tags each face with the zone material of the nearest tube (zone ids match the three.js app).
 
 Axes: +X forward, +Z up, +Y lateral. Units: meters. Tires touch z=0.
 """
@@ -48,6 +48,11 @@ HALF_REAR = 0.066        # 142mm thru-axle, stay centerline
 HALF_FRONT = 0.056       # 100mm thru-axle
 DROP_HALF_REAR = 0.0065  # half thickness of the dropout bosses (lateral)
 DROP_HALF_FRONT = 0.0080
+BB_HALF = 0.0445         # half width of the BB shell
+BB_FACE = 0.0440         # machined shell face the bearings sit in
+BB_BORE = 0.0205         # 41mm press-fit bore
+POCKET_R, POCKET_D = 0.0112, 0.0022      # thru-axle pocket in the dropouts' outer faces
+HT_BORE_D = 0.010        # headset bearing seat depth
 
 BBZ = WHEEL_R - BB_DROP
 BB = Vector((0, 0, BBZ))
@@ -259,7 +264,10 @@ def frame_parts():
                        ST_R, wy_keys=ST_WY, wz_keys=ST_WZ, kamm_keys=ST_KAMM, expo=S(2.0, 2.3),
                        n=S(60, 80), ring=S(48, 64), lead=FWD))
     # BB shell (86.5 press fit)
-    parts.append(cylinder_y("bbShell", "downTube", BB, 0.0262, 0.0435, edge=0.0055))  # molded BB body, soft rims
+    parts.append(cylinder_y("bbShell", "downTube", BB, 0.0272, BB_HALF, edge=0.0040))  # molded BB body, soft rims
+    # For the zones it counts as a plain, slightly wider cylinder: the colour split
+    # to the chainstays runs around the bearing as a clean circle.
+    TUBES[-1] = ("downTube", [(p, 0.031, 0.031) for p, _, _ in TUBES[-1][1]])
     # BB junction: a broad molded gusset that carries the chainstay tops smoothly
     # into the seat tube base (no pinched crease in close-ups)
     parts.append(sweep("bbJunction", "seatTube", [BB + Vector((-0.012, 0, -0.002)), st_on(0.06), st_on(0.13)],
@@ -289,7 +297,7 @@ def frame_parts():
                            wz_keys=S(((0, 1.15), (1, 1.25)), ((0, 1.5), (1, 1.75))),
                            expo=2.2, n=70, ring=40, side=Vector((0, 1, 0))))
         # dropout boss: as thick as the stays, rounded faces, wraps the axle
-        parts.append(cylinder_y(f"dropout{tag}", "chainStays", hub, 0.0165, DROP_HALF_REAR, edge=0.0025))
+        parts.append(cylinder_y(f"dropout{tag}", "chainStays", hub, 0.0175, DROP_HALF_REAR, edge=0.0025))
     return parts
 
 def fork_parts():
@@ -314,7 +322,7 @@ def fork_parts():
                                        ((0, 0.0), (0.2, 0.95), (0.8, 0.95), (0.97, 0.0))),
                            expo=2.2, n=80, ring=48, side=Vector((0, 1, 0))))
         # dropout boss centred on the axle, same width as the blade tip
-        parts.append(cylinder_y(f"forkDropout{tag}", "fork", tip, 0.0150, DROP_HALF_FRONT, edge=0.0030))
+        parts.append(cylinder_y(f"forkDropout{tag}", "fork", tip, 0.0160, DROP_HALF_FRONT, edge=0.0030))
     # integrated crown: starts with exactly the head tube's bottom section (1mm
     # headset gap) and widens laterally to swallow the blade tops
     gap_top = ht_at(-0.04) - ht_up * 0.001
@@ -327,11 +335,118 @@ def fork_parts():
                        expo=S(2.2, 2.3), n=24, ring=64, side=Vector((0, 1, 0)), lead=FWD))
     return parts
 
+# ---------------------------------------------------------------- machined seats + fittings
+HT_BORE = S(0.0178, 0.0160)
+ST_BORE = 0.80           # seat tube opening relative to its outer section
+AXLES = [(hub, s, half + dh) for hub, half, dh in ((rear_hub, HALF_REAR, DROP_HALF_REAR),
+                                                   (front_hub, HALF_FRONT, DROP_HALF_FRONT)) for s in (1, -1)]
+
+def st_opening(name, scale, depth):
+    """The seat tube's own section, scaled, from `depth` below its top to just above it."""
+    f0 = 1 - depth / ST_LEN
+    a, b = st_on(f0), st_on(1.0)
+    r = lerp_key(ST_R, 1.0) * scale
+    return sweep(name, None, [a, b + (b - a).normalized() * 0.004], ((0, r),),
+                 wy_keys=((0, ST_WY[-1][1]),), wz_keys=((0, ST_WZ[-1][1]),), kamm_keys=((0, ST_KAMM[-1][1]),),
+                 expo=S(2.0, 2.3), n=12, ring=64, lead=FWD)
+
+def frame_cuts():
+    """BB bore and faces, axle pockets, headset seat, seat tube opening."""
+    cuts = [cylinder_y("cutBB", None, BB, BB_BORE, 0.060, ring=96)]
+    for s in (1, -1):
+        cuts.append(cylinder_y("cutBBFace", None, BB + Vector((0, s * (BB_FACE + 0.010), 0)), 0.0238, 0.010, ring=96))
+    cuts += axle_pockets(AXLES[:2])
+    top = ht_at(1.0)
+    cuts.append(sweep("cutHeadset", None, [top - ht_up * HT_BORE_D, top + ht_up * 0.01], ((0, HT_BORE),), n=8, ring=96))
+    cuts.append(st_opening("cutSeatpost", ST_BORE, 0.030))
+    return cuts
+
+def fork_cuts():
+    return axle_pockets(AXLES[2:])
+
+def axle_pockets(axles):
+    return [cylinder_y("cutAxle", None, hub + Vector((0, s * (y - POCKET_D + 0.010), 0)), POCKET_R, 0.010, ring=64)
+            for hub, s, y in axles]
+
+def turned(name, origin, axis, profile, hex_from=None, seg=96):
+    """Lathed open surface: profile (r, h along axis from origin). From index
+    hex_from on, the rings are hexagons (r = circumradius): a hex socket."""
+    axis = axis.normalized()
+    u = axis.orthogonal().normalized()
+    v = axis.cross(u)
+    bm = bmesh.new()
+    rings = []
+    for i, (r, h) in enumerate(profile):
+        ring = []
+        for k in range(seg):
+            a = 2 * math.pi * k / seg
+            rr = r
+            if hex_from is not None and i >= hex_from:
+                rr *= math.cos(math.pi / 6) / math.cos(a % (math.pi / 3) - math.pi / 6)
+            ring.append(bm.verts.new(origin + axis * h + (u * math.cos(a) + v * math.sin(a)) * rr))
+        rings.append(ring)
+    for r0, r1 in zip(rings, rings[1:]):
+        for k in range(seg):
+            # wound so profiles running outside -> in face along +axis
+            bm.faces.new((r0[k], r0[(k + 1) % seg], r1[(k + 1) % seg], r1[k])).smooth = True
+    if profile[-1][0] < 0.006:                 # close small ends (socket floors)
+        bm.faces.new(rings[-1]).smooth = True
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    me.set_sharp_from_angle(angle=30 * D2R)
+    return bpy.data.objects.new(name, me)
+
+def fittings():
+    """What sits in the machined seats: [(object, "black" | "alu")]. BB and
+    headset bearings, seat tube liner, thru-axle heads / threaded inserts."""
+    out = []
+    for s in (1, -1):
+        o, ax = BB + Vector((0, s * BB_FACE, 0)), Vector((0, s, 0))
+        # press-fit cup, then the recessed seal; the inner race stands a touch prouder
+        out.append((turned("BBCup", o, ax, [(0.0208, -0.004), (0.0208, 0.0004), (0.0204, 0.0008), (0.0190, 0.0008),
+                                            (0.0186, 0.0004), (0.0186, -0.0012), (0.0147, -0.0012)]), "black"))
+        out.append((turned("BBRace", o, ax, [(0.0147, -0.003), (0.0147, -0.0006), (0.0143, -0.0002), (0.0125, -0.0002),
+                                             (0.0121, -0.0006), (0.0121, -0.007)]), "alu"))
+    out.append((turned("BBSleeve", BB, Vector((0, 1, 0)), [(0.0121, BB_FACE - 0.007), (0.0121, 0.007 - BB_FACE)]), "black"))
+    b = HT_BORE
+    out.append((turned("HeadsetSeal", ht_top, ht_up, [(b + 0.0003, -0.006), (b + 0.0003, -0.0014), (b - 0.0004, -0.0008),
+                                                      (b - 0.0034, -0.0014), (b - 0.0034, -0.004)]), "black"))
+    out.append((turned("HeadsetRace", ht_top, ht_up, [(b - 0.0034, -0.004), (b - 0.0034, -0.0024), (b - 0.0050, -0.0030),
+                                                      (b - 0.0056, -0.009)]), "alu"))
+    out.append((turned("HeadsetFloor", ht_top, ht_up, [(b, -0.0094), (0.001, -0.0094)]), "black"))
+    liner = st_opening("SeatLiner", ST_BORE * 0.97, 0.0285)
+    bm = bmesh.new()
+    bm.from_mesh(liner.data)
+    st_top = st_on(1.0)
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=st_top - st_dir * 0.0016,
+                           plane_no=st_dir, clear_outer=True)       # open top, 1.6mm below the rim
+    bm.to_mesh(liner.data)
+    bm.free()
+    liner.data.set_sharp_from_angle(angle=40 * D2R)
+    liner.data.polygons.foreach_set("use_smooth", [True] * len(liner.data.polygons))
+    out.append((liner, "black"))
+    for hub, s, y in AXLES:
+        o, ax = hub + Vector((0, s * y, 0)), Vector((0, s, 0))
+        d = POCKET_D
+        if s > 0:      # non-drive side: axle head with a 6mm hex socket
+            out.append((turned("AxleHead", o, ax, [(0.0100, -d - 0.0004), (0.0100, 0.0004), (0.0092, 0.0012), (0.0052, 0.0012),
+                                                   (0.0046, 0.0006), (0.00346, 0.0006), (0.00346, -0.0018)], hex_from=5), "black"))
+        else:          # drive side: threaded alloy insert around the hollow axle end
+            out.append((turned("AxleInsert", o, ax, [(0.0114, -d - 0.0004), (0.0114, -0.0006), (0.0110, -0.0002),
+                                                     (0.0088, -0.0002), (0.0084, -0.0006), (0.0084, -d - 0.0004)]), "alu"))
+            out.append((turned("AxleEnd", o, ax, [(0.0084, -0.0014), (0.0080, -0.0009), (0.0054, -0.0009), (0.0049, -0.0014),
+                                                  (0.0049, -0.0021)]), "black"))
+    return out
+
 # ---------------------------------------------------------------- fuse via SDF + fillet
-def fuse(name, parts, voxel, fillet_iters, band, smooth_iters=0):
+def fuse(name, parts, cuts, voxel, fillet_iters, band, smooth_iters=0):
     coll = bpy.data.collections.get("_build") or bpy.data.collections.new("_build")
     for p in parts:
         coll.objects.link(p)
+    cut_coll = bpy.data.collections.get("_cut") or bpy.data.collections.new("_cut")
+    for c in cuts:
+        cut_coll.objects.link(c)
     me = bpy.data.meshes.new(name)
     ob = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(ob)
@@ -339,29 +454,38 @@ def fuse(name, parts, voxel, fillet_iters, band, smooth_iters=0):
     ng = bpy.data.node_groups.new(name + "_fuse", "GeometryNodeTree")
     ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
     N = ng.nodes
-    ci = N.new("GeometryNodeCollectionInfo")
-    ci.inputs["Collection"].default_value = coll
-    ci.transform_space = 'ORIGINAL'
-    real = N.new("GeometryNodeRealizeInstances")
-    sdf = N.new("GeometryNodeMeshToSDFGrid")
-    sdf.inputs["Voxel Size"].default_value = voxel
-    sdf.inputs["Band Width"].default_value = band
+    L = ng.links
+    def sdf_of(collection):
+        ci = N.new("GeometryNodeCollectionInfo")
+        ci.inputs["Collection"].default_value = collection
+        ci.transform_space = 'ORIGINAL'
+        real = N.new("GeometryNodeRealizeInstances")
+        sdf = N.new("GeometryNodeMeshToSDFGrid")
+        sdf.inputs["Voxel Size"].default_value = voxel
+        sdf.inputs["Band Width"].default_value = band
+        L.new(ci.outputs[0], real.inputs[0])
+        L.new(real.outputs[0], sdf.inputs["Mesh"])
+        return sdf
+    sdf = sdf_of(coll)
     fil = N.new("GeometryNodeSDFGridFillet")
     fil.inputs["Iterations"].default_value = fillet_iters
     tom = N.new("GeometryNodeGridToMesh")
     tom.inputs["Threshold"].default_value = 0.0
     tom.inputs["Adaptivity"].default_value = 0.0
     out = N.new("NodeGroupOutput")
-    L = ng.links
-    L.new(ci.outputs[0], real.inputs[0])
-    L.new(real.outputs[0], sdf.inputs["Mesh"])
     L.new(sdf.outputs[0], fil.inputs["Grid"])
-    last = fil
+    # Cut the seats after the fillet pass (it would round their floors off); the
+    # curvature pass below then breaks their edges like a machined chamfer.
+    diff = N.new("GeometryNodeSDFGridBoolean")
+    diff.operation = 'DIFFERENCE'
+    L.new(fil.outputs[0], diff.inputs["Grid 1"])
+    L.new(sdf_of(cut_coll).outputs[0], diff.inputs["Grid 2"])
+    last = diff
     if smooth_iters:
         # mean-curvature flow evens out the remaining creases where 3+ tubes meet
         mc = N.new("GeometryNodeSDFGridMeanCurvature")
         mc.inputs["Iterations"].default_value = smooth_iters
-        L.new(fil.outputs[0], mc.inputs["Grid"])
+        L.new(diff.outputs[0], mc.inputs["Grid"])
         last = mc
     L.new(last.outputs[0], tom.inputs["Grid"])
     L.new(tom.outputs[0], out.inputs[0])
@@ -375,7 +499,7 @@ def fuse(name, parts, voxel, fillet_iters, band, smooth_iters=0):
     ob.data = new
     bpy.data.meshes.remove(me)
     bpy.data.node_groups.remove(ng)
-    for p in parts:
+    for p in parts + cuts:
         bpy.data.meshes.remove(p.data)
     return ob
 
@@ -418,19 +542,18 @@ def shade(ob):
 
 def build(voxel=0.0008, fillet=12, band=14, smooth=0):
     TUBES.clear()
-    frame = fuse("Frame", frame_parts(), voxel, fillet, band, smooth)
+    frame = fuse("Frame", frame_parts(), frame_cuts(), voxel, fillet, band, smooth)
     frame_tubes = list(TUBES)
     TUBES.clear()
-    fork = fuse("Fork", fork_parts(), voxel, fillet, band, smooth)
+    fork = fuse("Fork", fork_parts(), fork_cuts(), voxel, fillet, band, smooth)
     fork_tubes = list(TUBES)
     assign_zones(frame, ["headTube", "topTube", "downTube", "seatTube", "seatStays", "chainStays"], frame_tubes)
     assign_zones(fork, ["fork"], fork_tubes)
     TUBES[:] = frame_tubes + fork_tubes      # export_variants.py cuts the zone boundaries with them
     for o in (frame, fork):
         shade(o)
-    c = bpy.data.collections.get("_build")
-    if c:
-        bpy.data.collections.remove(c)
+    for n in ("_build", "_cut"):
+        bpy.data.collections.remove(bpy.data.collections[n])
     return frame, fork
 
 KEY = dict(STACK=STACK, FORK_A2C=FORK_A2C, BB=BB, rear_hub=rear_hub, front_hub=front_hub, ht_top=ht_top, ht_bot=ht_bot,

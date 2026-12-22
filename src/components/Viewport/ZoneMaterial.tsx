@@ -5,6 +5,8 @@ import { ENV_GAIN_MAX, envGain, finishMapColors, layerFinish } from '../../rende
 import { useZoneTexture } from '../../rendering/useZoneTexture';
 import { applyDividerShaderMapped } from '../../rendering/dividers';
 import { injectFlakes } from '../../rendering/flakes';
+import { CHAMELEON_HEAD, setOklab } from '../../rendering/chameleon';
+import { SELF_REFLECTION_HEAD, selfReflectionUniforms } from '../../rendering/selfReflection';
 import { DEFAULT_CHAMELEON_COLORS, isRimZone, type ZoneId } from '../../state/types';
 
 interface Props {
@@ -15,16 +17,16 @@ interface Props {
 type Compile = NonNullable<THREE.Material['onBeforeCompile']>;
 
 const FRAG_HEAD = /* glsl */ `
+// Diffuse studio light on the paint, the same for every finish (relative to
+// the env map at ENV_GAIN_MAX).
+#define PAINT_IRRADIANCE 0.62
 uniform sampler2D uFinish0;
 uniform sampler2D uFinish1;
 uniform sampler2D uFinish2;
 uniform vec3 uDivFinish0;
 uniform vec3 uDivFinish1;
 uniform vec3 uDivFinish2;
-uniform vec3 uChamA;
-uniform vec3 uChamB;
-uniform vec3 uChamC;
-`;
+${CHAMELEON_HEAD}`;
 
 // After the base colour (and the dividers, which recolour it in map_fragment):
 // read this texel's finish, let the dividers' finish take over where they
@@ -40,12 +42,27 @@ pf1 = mix(pf1, uDivFinish1, divTotal);
 pf2 = mix(pf2, uDivFinish2, divTotal);`
     : ''
 }
-// View-angle blend A -> B -> C: B on the broad flanks of a tube, C toward the
-// grazing silhouette; the multiplier keeps the shift visible under the studio.
-float chamNdV = clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0.0, 1.0);
-float chamFresnel = 1.0 - chamNdV;
-vec3 chamMix = mix(mix(uChamA, uChamB, smoothstep(0.05, 0.5, chamFresnel)), uChamC, smoothstep(0.5, 0.9, chamFresnel));
-diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * chamMix * 1.8, pf2.r);
+// The flip colour under this viewing angle. Up close every pigment flake lies
+// at a slightly different tilt, which mottles the hue.
+float chamNdV = abs(dot(normalize(vNormal), normalize(vViewPosition)));
+float chamNear = 1.0 - smoothstep(0.4, 1.6, max(fwidth(vFlakePos.x), max(fwidth(vFlakePos.y), fwidth(vFlakePos.z))) / 0.00025);
+vec3 chamTilt = flakeHash(floor(vFlakePos / 0.00025)) - 0.5;
+chamNdV = clamp(chamNdV + chamTilt.x * 0.22 * chamNear, 0.0, 1.0);
+diffuseColor.rgb = mix(diffuseColor.rgb, chamPaint(diffuseColor.rgb, chamNdV) * (1.0 + chamTilt.y * 0.35 * chamNear), pf2.r);
+`;
+
+// Where the mirror ray meets another tube, that tube replaces the studio in the
+// clear coat's and the base coat's reflection (frame only, see selfReflection.ts).
+const SELF_REFLECTION = /* glsl */ `
+#ifdef USE_ENVMAP
+{
+  vec3 selfDir = normalize((vec4(reflect(-geometryViewDir, normal), 0.0) * modelViewMatrix).xyz);
+  vec2 selfCover;
+  vec3 selfCol = selfReflect(vFlakePos, selfDir, material.clearcoatRoughness, material.roughness, selfCover);
+  clearcoatRadiance = mix(clearcoatRadiance, selfCol, selfCover.x);
+  radiance = mix(radiance, selfCol, selfCover.y);
+}
+#endif
 `;
 
 /**
@@ -74,9 +91,9 @@ export function ZonePaintedMaterial({ zone, side }: Props) {
       uDivFinish0: { value: new THREE.Vector3() },
       uDivFinish1: { value: new THREE.Vector3() },
       uDivFinish2: { value: new THREE.Vector3() },
-      uChamA: { value: new THREE.Color() },
-      uChamB: { value: new THREE.Color() },
-      uChamC: { value: new THREE.Color() },
+      uChamA: { value: new THREE.Vector3() },
+      uChamB: { value: new THREE.Vector3() },
+      uChamC: { value: new THREE.Vector3() },
     }),
     [tex],
   );
@@ -97,6 +114,7 @@ export function ZonePaintedMaterial({ zone, side }: Props) {
     const compile: Compile = function (this: THREE.Material, shader, renderer) {
       if (dividers) (applyDividerShaderMapped as Compile).call(this, shader, renderer);
       Object.assign(shader.uniforms, uniforms);
+      if (dividers) Object.assign(shader.uniforms, selfReflectionUniforms);
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <common>', '#include <common>' + FRAG_HEAD)
         .replace('#include <color_fragment>', '#include <color_fragment>' + fragColor(dividers))
@@ -111,6 +129,9 @@ material.clearcoat = pf0.b;
 material.clearcoatRoughness = min(max(pf1.r, 0.0525) + geometryRoughness, 1.0);
 material.sheenColor *= pf1.b;`,
         )
+        // The softboxes are in the studio HDRI already: as area lights on top they
+        // doubled up into a second, blurrier highlight (and cost the most here).
+        .replace('#include <lights_fragment_begin>', '#undef RE_Direct_RectArea\n#include <lights_fragment_begin>')
         .replace(
           '#include <lights_fragment_maps>',
           `#include <lights_fragment_maps>
@@ -118,9 +139,17 @@ material.sheenColor *= pf1.b;`,
 radiance *= pf1.g;
 clearcoatRadiance *= pf1.g;
 #endif
-iblIrradiance *= pf1.g;`,
+iblIrradiance *= PAINT_IRRADIANCE;
+${dividers ? SELF_REFLECTION : ''}`,
         );
       injectFlakes(shader, 'pf2.g', 'pf2.r');
+      // After injectFlakes, which declares vFlakePos.
+      if (dividers) {
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <lights_physical_pars_fragment>',
+          '#include <lights_physical_pars_fragment>' + SELF_REFLECTION_HEAD,
+        );
+      }
     };
     m.onBeforeCompile = compile;
     return m;
@@ -137,9 +166,9 @@ iblIrradiance *= pf1.g;`,
   }, [finish, uniforms]);
 
   useEffect(() => {
-    uniforms.uChamA.value.set(chameleonColors[0]);
-    uniforms.uChamB.value.set(chameleonColors[1]);
-    uniforms.uChamC.value.set(chameleonColors[2]);
+    setOklab(uniforms.uChamA.value, chameleonColors[0]);
+    setOklab(uniforms.uChamB.value, chameleonColors[1]);
+    setOklab(uniforms.uChamC.value, chameleonColors[2]);
   }, [chameleonColors, uniforms]);
 
   return <primitive object={material} attach="material" />;

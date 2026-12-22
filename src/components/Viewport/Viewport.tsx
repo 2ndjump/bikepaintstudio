@@ -18,6 +18,7 @@ import { useBikeModel } from '../../geometry/bikeModel';
 import { Suspense, useDeferredValue, useEffect } from 'react';
 import { useDesignStore } from '../../state/designStore';
 import { syncDividerUniforms, syncDividerPatterns } from '../../rendering/dividers';
+import { syncReflectionColors } from '../../rendering/selfReflection';
 
 function DebugExpose() {
   const state = useThree();
@@ -138,6 +139,9 @@ function Bike() {
   // selected wheel is shown alone.
   const wheelMode = isRimZone(activeZone);
   const { frontHub, rearHub } = model;
+  const zones = useDesignStore((s) => s.zones);
+  const dividers = useDesignStore((s) => s.dividers);
+  useEffect(() => syncReflectionColors(zones, dividers, FLOOR_Y), [model, zones, dividers]);
 
   return (
     <>

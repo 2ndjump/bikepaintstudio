@@ -193,15 +193,7 @@ def rotor(name, center, y, r_out=0.080):
                      0.0035, center, y + math.copysign(0.0025, y))
     return ring, arm_ob, carrier, lock
 
-def thru_axle(name, center, y_out, outward, r=0.0095, depth=0.0040):
-    """Axle head sitting on the outside face of a dropout boss (outward = +1/-1)."""
-    s = outward
-    prof = [(0.0, y_out), (r - 0.0008, y_out), (r, y_out + s * 0.0008), (r, y_out + s * (depth - 0.0012)),
-            (r - 0.0012, y_out + s * depth), (0.0042, y_out + s * depth), (0.0036, y_out + s * (depth - 0.0015)),
-            (0.0, y_out + s * (depth - 0.0015))]
-    return lathe(name, prof, Vector((center.x, 0, center.z)), seg=64, closed=False)
-
-def build_wheel(prefix, center, rim_zone, half_axle, flange_y, rotor_y, axle_face, tire_w, outer_r):
+def build_wheel(prefix, center, rim_zone, half_axle, flange_y, rotor_y, tire_w, outer_r):
     coll = bpy.data.collections.get("Wheels") or bpy.data.collections.new("Wheels")
     if coll.name not in bpy.context.scene.collection.children:
         bpy.context.scene.collection.children.link(coll)
@@ -229,12 +221,6 @@ def build_wheel(prefix, center, rim_zone, half_axle, flange_y, rotor_y, axle_fac
     carrier.data.materials.append(mat("Hub"))
     lock.data.materials.append(mat("Hub"))
     objs += [ring, arms, carrier, lock]
-    # thru-axle: head on the non-drive side, flush nut on the drive side
-    for s, tag in ((1, "Head"), (-1, "Nut")):
-        ax = thru_axle(f"{prefix}Axle{tag}", center, s * axle_face, s, depth=0.0045 if s > 0 else 0.0025)
-        ax.data.materials.append(mat("Hub"))
-        ax.location = (0, 0, 0)
-        objs.append(ax)
     root = bpy.data.objects.new(f"{prefix}Wheel", None)
     root.empty_display_size = 0.05
     coll.objects.link(root)
@@ -245,11 +231,11 @@ def build_wheel(prefix, center, rim_zone, half_axle, flange_y, rotor_y, axle_fac
 
 def build(KEY):
     # Profiles are built at world positions; parent empties stay at the origin.
-    # Hub end caps stop at the inside face of the dropout bosses, axle heads
-    # sit on the outside face.
+    # Hub end caps stop at the inside face of the dropout bosses (the axle heads
+    # belong to build_frame.fittings).
     hf, hr = KEY["HALF_FRONT"], KEY["HALF_REAR"]
     df, dr = KEY["DROP_HALF_FRONT"], KEY["DROP_HALF_REAR"]
     tw, wr = KEY["TIRE_W"], KEY["WHEEL_R"]
-    front = build_wheel("Front", KEY["front_hub"], "frontRim", hf - df, 0.030, 0.0445, hf + df, tw, wr)
-    rear = build_wheel("Rear", KEY["rear_hub"], "rearRim", hr - dr, 0.034, 0.0515, hr + dr, tw, wr)
+    front = build_wheel("Front", KEY["front_hub"], "frontRim", hf - df, 0.030, 0.0445, tw, wr)
+    rear = build_wheel("Rear", KEY["rear_hub"], "rearRim", hr - dr, 0.034, 0.0515, tw, wr)
     return front, rear

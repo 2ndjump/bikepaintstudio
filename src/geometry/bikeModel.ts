@@ -3,12 +3,13 @@ import * as THREE from 'three';
 import { useGLTF } from '@react-three/drei';
 import type { BikeVariant, ZoneId } from '../state/types';
 import { measureUVScale, setZoneAspect } from '../rendering/zoneMetrics';
+import { setReflectionTubes } from '../rendering/selfReflection';
 
 /**
  * The frameset comes from Blender (blender/export_variants.py): one GLB per
  * variant with a painted mesh per frame zone (`zone_<ZoneId>`, paint UVs: u
  * around the tube, v along it), the non-painted hardware (`hw_*`: rotors,
- * thru-axles) and the wheel/hub placement in the scene extras. Units are
+ * bearings, axle ends) and the wheel/hub placement in the scene extras. Units are
  * metres, +x forward, +y up, tires touch y = 0. Rims, tires, hubs and spokes
  * stay procedural (Wheel.tsx) so RimParams keep working.
  */
@@ -58,6 +59,8 @@ interface Extras {
   tireWidth: number;
   hubHalfFront: number;
   hubHalfRear: number;
+  /** The frame as capsules (see setReflectionTubes); indices into FRAME_ZONES. */
+  tubes: number[];
 }
 
 /** Load (suspends) the variant's GLB and pick out zones, hardware and wheel data. */
@@ -79,6 +82,7 @@ export function useBikeModel(variant: BikeVariant): BikeModel {
       if (sv > 0) setZoneAspect(z, su / sv);
     });
     const x = scene.userData as Extras;
+    setReflectionTubes(x.tubes, FRAME_ZONES);
     return {
       zones,
       hardware,

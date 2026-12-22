@@ -117,16 +117,16 @@ export function finishParams(finish: FinishType): FinishParams {
       };
     case 'chameleon':
       return {
-        roughness: 0.3,
+        roughness: 0.32,
         // Metallic pigment: reflections take the flip colours (no thin-film tint).
-        metalness: 0.7,
+        metalness: 0.9,
         clearcoat: 1.0,
-        clearcoatRoughness: 0.10,
+        clearcoatRoughness: 0.04,
         iridescence: 0,
         iridescenceIOR: 1.8,
         sheen: 0,
         specularIntensity: 1.0,
-        envMapIntensity: 1.3,
+        envMapIntensity: 1.8,
       };
   }
 }

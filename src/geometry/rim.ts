@@ -40,6 +40,16 @@ export function buildRimProfileGeometry(
   ];
   const geo = new THREE.LatheGeometry(points, 128);
   geo.computeVertexNormals();
+  // The first and last column coincide but only saw one side each: share their
+  // normals, or the lathe seam shows as a line in glossy and chameleon paint.
+  const nor = geo.attributes.normal;
+  const last = 128 * points.length;
+  const v = new THREE.Vector3();
+  for (let j = 0; j < points.length; j++) {
+    v.fromBufferAttribute(nor, j).add(new THREE.Vector3().fromBufferAttribute(nor, last + j)).normalize();
+    nor.setXYZ(j, v.x, v.y, v.z);
+    nor.setXYZ(last + j, v.x, v.y, v.z);
+  }
   remapLatheUVToSidewalls(geo, points);
   return geo;
 }
