@@ -18,7 +18,7 @@ import {
   pushHistory,
   snapshotDesign,
 } from './history';
-import { useUIStore } from './uiStore';
+import { DEFAULT_PALETTE, useUIStore } from './uiStore';
 
 // Defaults fill in fields that legacy persisted layers may lack; the spread
 // then overrides them with whatever the stored layer actually has. `layer` is
@@ -177,6 +177,8 @@ const DEFAULT_ZONE_COLORS: Record<ZoneId, string> = {
   rearRim: '#1a1a1a',
 };
 
+const DEFAULT_RIM: DesignState['rim'] = { depth: 50, width: 25, spokeCount: 20 };
+
 function buildInitialZones(): Record<ZoneId, ZoneState> {
   return Object.fromEntries(
     ALL_ZONES.map((z) => [z, makeDefaultZoneState(DEFAULT_ZONE_COLORS[z])]),
@@ -233,7 +235,7 @@ export const useDesignStore = create<Store>((set, get) => {
   return {
     activeZone: 'topTube',
     zones: buildInitialZones(),
-    rim: { depth: 50, width: 25, spokeCount: 20 },
+    rim: DEFAULT_RIM,
     dividers: [],
     variant: DEFAULT_VARIANT,
     history: makeEmptyHistory(),
@@ -526,6 +528,16 @@ export type DesignFile = DesignState & { palette?: string[] };
 export function loadDesignFile(data: DesignFile): void {
   useDesignStore.getState().loadDesign(data);
   if (Array.isArray(data.palette)) useUIStore.getState().setPalette(data.palette);
+}
+
+/** Start over unpainted (undoable): the frame (with its dividers), the wheels or
+ *  both. Keeps the chosen model; only a full restart resets the palette. */
+export function startOver(scope: 'frame' | 'wheels' | 'all'): void {
+  const { activeZone, variant, zones, rim, loadRims } = useDesignStore.getState();
+  const blank = { activeZone, variant, zones: buildInitialZones(), rim: DEFAULT_RIM, dividers: [] };
+  if (scope === 'wheels') loadRims(blank);
+  else if (scope === 'all') loadDesignFile({ ...blank, palette: DEFAULT_PALETTE });
+  else loadDesignFile({ ...blank, rim, zones: { ...blank.zones, frontRim: zones.frontRim, rearRim: zones.rearRim } });
 }
 
 /** The layers grouped with `id` (itself included): the run of layers joined

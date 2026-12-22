@@ -3,7 +3,7 @@ import { create } from 'zustand';
 export type Lang = 'de' | 'en';
 
 /** Starter set of session favourites — freely editable via the Palette panel. */
-const DEFAULT_PALETTE = ['#1a1a1a', '#e8e8e8', '#c62828', '#1565c0', '#2e7d32', '#f9a825'];
+export const DEFAULT_PALETTE = ['#1a1a1a', '#e8e8e8', '#c62828', '#1565c0', '#2e7d32', '#f9a825'];
 
 /** The template strip's open/closed choice, remembered per browser. */
 const GALLERY_KEY = 'bps.galleryOpen';

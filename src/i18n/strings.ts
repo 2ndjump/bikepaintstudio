@@ -164,6 +164,12 @@ export type I18nKey =
   | 'layerEditHint'
   | 'layerName'
   | 'zoneClickHint'
+  | 'startOver'
+  | 'startOverHint'
+  | 'startOverWheelsHint'
+  | 'startOverAsk'
+  | 'startOverFrame'
+  | 'startOverAll'
   | 'templates'
   | 'more'
   | 'templatesHint'
@@ -367,6 +373,12 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   layerName: { de: 'Name', en: 'Name' },
   zoneClickHint: { de: 'Tipp: Klicke ein Rahmenteil im Bild an, um es auszuwählen.', en: 'Tip: click a part of the frame to select it.' },
   handleRotate: { de: 'Drehen (Shift: 15°-Schritte)', en: 'Rotate (Shift: 15° steps)' },
+  startOver: { de: 'Neu starten', en: 'Start over' },
+  startOverHint: { de: 'Rahmen neu beginnen, auf Wunsch mit Laufrädern (Strg+Z macht es rückgängig).', en: 'Start the frame over, with the wheels if you like (Ctrl+Z undoes it).' },
+  startOverWheelsHint: { de: 'Setzt nur die Laufräder zurück (Strg+Z macht es rückgängig).', en: 'Resets only the wheels (Ctrl+Z undoes it).' },
+  startOverAsk: { de: 'Laufräder auch zurücksetzen?', en: 'Reset the wheels too?' },
+  startOverFrame: { de: 'Nein, nur den Rahmen', en: 'No, only the frame' },
+  startOverAll: { de: 'Ja, Rahmen und Laufräder', en: 'Yes, frame and wheels' },
   templates: { de: 'Vorlagen', en: 'Templates' },
   more: { de: 'Mehr', en: 'More' },
   templatesHint: { de: 'Ersetzt das aktuelle Design (Strg+Z macht es rückgängig).', en: 'Replaces the current design (Ctrl+Z undoes it).' },

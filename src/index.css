@@ -175,7 +175,7 @@ canvas {
   right: var(--glass-gap);
   flex-wrap: nowrap;
 }
-.toolbar:not(.toolbar-floating) { border-radius: 0; padding-top: 0.4rem; padding-bottom: 0.4rem; }
+.toolbar:not(.toolbar-floating) { position: relative; z-index: 10; border-radius: 0; padding-top: 0.4rem; padding-bottom: 0.4rem; }
 
 /* Drop-down of the toolbar's "…" button. */
 .more-menu {
@@ -202,6 +202,11 @@ canvas {
   cursor: pointer;
 }
 .menu-item:hover { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); }
+
+.menu-title { padding: 0.4rem 0.65rem; font-size: 0.75rem; color: var(--md-on-surface-variant); white-space: nowrap; }
+@media (min-width: 1024px) {
+  .start-menu { right: auto; left: 0; }
+}
 
 /* Undo/redo in the middle of the top bar. */
 .history-group {
@@ -441,6 +446,10 @@ canvas {
   box-shadow: var(--glass-control-shadow);
 }
 .m3-btn-tonal:hover { filter: brightness(0.95); }
+
+/* The logo's teal: the one coloured button in the top bar. */
+.m3-btn-accent { background: #3f7078; color: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16); }
+.m3-btn-accent:hover { filter: brightness(1.08); }
 
 .m3-btn-outlined { background: transparent; color: var(--md-primary); border-color: var(--md-outline); }
 .m3-btn-outlined:hover { background: color-mix(in srgb, var(--md-primary) 8%, transparent); }

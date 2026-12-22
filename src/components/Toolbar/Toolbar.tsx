@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { loadDesignFile, useDesignStore, type DesignFile } from '../../state/designStore';
-import type { DesignState } from '../../state/types';
+import { loadDesignFile, startOver, useDesignStore, type DesignFile } from '../../state/designStore';
+import { isRimZone, type DesignState } from '../../state/types';
 import { useUIStore, type Lang } from '../../state/uiStore';
 import { useT } from '../../i18n/useT';
 import { ModeTabs } from './ModeTabs';
@@ -134,6 +134,7 @@ export function Toolbar({ floating = false }: { floating?: boolean }) {
           className="mr-1 shrink-0"
         />
         <ModeTabs />
+        <StartOver />
       </div>
 
       <div className="history-group" role="group" aria-label="history">
@@ -160,7 +161,17 @@ export function Toolbar({ floating = false }: { floating?: boolean }) {
           ))}
         </SegmentedControl>
 
-        <MoreMenu>
+        <DropMenu
+          title={t('more')}
+          className="m3-btn-tonal"
+          icon={
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="5" cy="12" r="2" />
+              <circle cx="12" cy="12" r="2" />
+              <circle cx="19" cy="12" r="2" />
+            </svg>
+          }
+        >
           {(close) => (
             <>
               <button
@@ -186,15 +197,63 @@ export function Toolbar({ floating = false }: { floating?: boolean }) {
               </button>
             </>
           )}
-        </MoreMenu>
+        </DropMenu>
       </div>
     </header>
   );
 }
 
-/** "…" button with a small drop-down; closes on a pick, an outside press or Escape. */
-function MoreMenu({ children }: { children: (close: () => void) => React.ReactNode }) {
+/** Resets what is being edited: the wheels in the wheel designer; for the frame
+ *  it asks whether the wheels go too. */
+function StartOver() {
   const t = useT();
+  const wheels = useDesignStore((s) => isRimZone(s.activeZone));
+  const icon = (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+  if (wheels) {
+    return (
+      <button className="m3-btn m3-btn-accent m3-btn-sm" title={t('startOverWheelsHint')} onClick={() => startOver('wheels')}>
+        {icon}
+        {t('startOver')}
+      </button>
+    );
+  }
+  return (
+    <DropMenu title={t('startOverHint')} label={t('startOver')} className="m3-btn-accent" menuClassName="start-menu" icon={icon}>
+      {(close) => (
+        <>
+          <p className="menu-title">{t('startOverAsk')}</p>
+          <button role="menuitem" className="menu-item" onClick={() => { close(); startOver('frame'); }}>
+            {t('startOverFrame')}
+          </button>
+          <button role="menuitem" className="menu-item" onClick={() => { close(); startOver('all'); }}>
+            {t('startOverAll')}
+          </button>
+        </>
+      )}
+    </DropMenu>
+  );
+}
+
+/** Button with a small drop-down; closes on a pick, an outside press or Escape. */
+function DropMenu({
+  title,
+  label,
+  icon,
+  className,
+  menuClassName = '',
+  children,
+}: {
+  title: string;
+  label?: string;
+  icon: React.ReactNode;
+  className: string;
+  menuClassName?: string;
+  children: (close: () => void) => React.ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -215,21 +274,18 @@ function MoreMenu({ children }: { children: (close: () => void) => React.ReactNo
   return (
     <div ref={ref} className="relative">
       <button
-        className="m3-btn m3-btn-tonal m3-btn-sm"
+        className={`m3-btn m3-btn-sm ${className}`}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={t('more')}
-        title={t('more')}
+        aria-label={label ?? title}
+        title={title}
         onClick={() => setOpen(!open)}
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <circle cx="5" cy="12" r="2" />
-          <circle cx="12" cy="12" r="2" />
-          <circle cx="19" cy="12" r="2" />
-        </svg>
+        {icon}
+        {label}
       </button>
       {open && (
-        <div role="menu" className="glass glass-solid more-menu">
+        <div role="menu" className={`glass glass-solid more-menu ${menuClassName}`}>
           {children(() => setOpen(false))}
         </div>
       )}
