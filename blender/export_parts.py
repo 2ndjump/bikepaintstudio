@@ -20,8 +20,8 @@ LOOKS = {
     "carbon": ((0.012, 0.012, 0.013), 0.0, 0.34),     # plain satin black, no visible weave
     "black": ((0.045, 0.045, 0.048), 0.6, 0.38),
     "alu": ((0.66, 0.67, 0.69), 1.0, 0.32),
-    "steel": ((0.62, 0.62, 0.63), 1.0, 0.30),         # chain and cassette
-    "darkSteel": ((0.20, 0.20, 0.21), 1.0, 0.34),     # every other cog
+    "steel": ((0.82, 0.82, 0.83), 1.0, 0.20),         # chain and cassette
+    "darkSteel": ((0.45, 0.45, 0.47), 1.0, 0.24),     # every other cog
     "tape": ((0.016, 0.016, 0.017), 0.0, 0.85),
 }
 
