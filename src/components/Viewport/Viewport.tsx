@@ -4,6 +4,7 @@ import { Bloom, EffectComposer, N8AO, ToneMapping } from '@react-three/postproce
 import { ToneMappingMode } from 'postprocessing';
 import * as THREE from 'three';
 import { BikeFrame } from './BikeFrame';
+import { BikeParts } from './BikeParts';
 import { BACKDROP_COLOR, FLOOR_Y, FloorShadow, StudioEnvironment } from './StudioEnvironment';
 import { DividerHandles } from './DividerHandles';
 import { EditControls } from './EditControls';
@@ -135,6 +136,7 @@ function Bike() {
   }, [wanted, variant]);
   const activeZone = useDesignStore((s) => s.activeZone);
   const model = useBikeModel(variant);
+  const partsShown = useUIStore((s) => s.partsShown);
   // Wheel designer: the bike is hidden (keeping its turntable angle) and the
   // selected wheel is shown alone.
   const wheelMode = isRimZone(activeZone);
@@ -155,6 +157,12 @@ function Bike() {
               width={0.42}
             />
             <BikeFrame model={model} />
+            {partsShown && (
+              // Own boundary: the bike stays up while the parts load.
+              <Suspense fallback={null}>
+                <BikeParts variant={variant} />
+              </Suspense>
+            )}
             <ZoneHighlight model={model} />
             <Wheel
               position={[frontHub.x, frontHub.y, frontHub.z]}

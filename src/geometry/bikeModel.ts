@@ -37,6 +37,11 @@ export function variantUrl(v: BikeVariant): string {
   return `${import.meta.env.BASE_URL}assets/bike_${v.discipline}_${v.style}.glb`;
 }
 
+/** The optional cockpit + saddle fitted to the variant (blender/export_parts.py). */
+export function partsUrl(v: BikeVariant): string {
+  return `${import.meta.env.BASE_URL}assets/parts_${v.discipline}_${v.style}.glb`;
+}
+
 export interface BikeModel {
   zones: Record<FrameZone, THREE.BufferGeometry>;
   /** Non-painted hardware with its own (GLB) material. */
