@@ -82,7 +82,7 @@ def bar(F, pts, a_keys, b_keys, n=260, ring=48, tape=None):
 
 
 def fuse(F, name, parts, cuts, tris, **kw):
-    ob = F["fuse"](name, parts, cuts, 0.0008, kw.get("fillet", 40), 16, 3, kw.get("melt", 8))
+    ob = F["fuse"](name, parts, cuts, kw.get("voxel", 0.0008), kw.get("fillet", 40), 16, 3, kw.get("melt", 8))
     X["decimate"](ob, tris)
     F["shade"](ob)
     for c in ("_build", "_cut"):
@@ -115,7 +115,7 @@ def cockpit(F, gravel):
         section = (((0, 0.0225), (0.22, 0.0215), (0.36, 0.0125), (1, 0.0119)),
                    ((0, 0.0115), (0.22, 0.0095), (0.36, 0.0125), (1, 0.0119)))
         ob, c = bar(F, pts, *section)
-        tapes.append(bar(F, pts, *section, n=420, ring=28, tape=(0.31, s))[0])
+        tapes.append(bar(F, pts, *section, n=420, ring=28, tape=(0.227, s))[0])
         F["shade"](tapes[-1])
         parts.append(ob)
         d = (c[-1] - c[-3]).normalized()
@@ -156,19 +156,16 @@ def cockpit(F, gravel):
     for p, d in ends:
         black.append(turned("plug", p, d, [(0.0148, -0.001), (0.0150, 0.0010), (0.0140, 0.0024), (0.0110, 0.0030), (0.0005, 0.0032)]))
 
-    # brake/shift levers: rubber hoods with a high head running on from the ramps; a metal
-    # blade lying flush on the head's front, its pivot body and the shift buttons behind it
-    hoods, blades, buttons, ridges, seats, ribs = [], [], [], [], [], []
+    # brake/shift levers: rubber hoods with a high head; a faceted cover on the head's front,
+    # the metal blade coming out of a notch below it, the shift paddle close behind the blade
+    hoods, covers, notches, blades, paddles, ridges, ribs = [], [], [], [], [], [], []
     for s in (1, -1):
         # x from the front of the bar, i inwards; lower points lean out with the flare
         at = lambda x, i, z: clamp + Vector((reach + x, s * (w - i + flare * min(1, max(0, -z / 0.12))), z))
-
-        def hood(grow):
-            r = ((0, 0.0165), (0.10, 0.0172), (0.40, 0.0152), (0.68, 0.0163), (0.86, 0.0156), (0.95, 0.0128), (1, 0.0075))
-            return sweep("hood", None, [at(-0.012, 0, -0.012), at(0.020, 0, -0.010), at(0.050, 0.002, -0.001), at(0.066, 0.004, 0.015), at(0.069, 0.0045, 0.031)],
-                         [(u, v + grow) for u, v in r], wy_keys=((0, 1.10), (0.35, 0.90), (0.65, 0.84), (1, 0.84)),
-                         wz_keys=((0, 1.12), (0.5, 1.18), (1, 1.0)), expo=2.5, n=70, ring=64)
-        hoods.append(hood(0))
+        hoods.append(sweep("hood", None, [at(-0.012, 0, -0.012), at(0.020, 0, -0.010), at(0.050, 0.002, -0.001), at(0.066, 0.004, 0.015), at(0.069, 0.0045, 0.031)],
+                           ((0, 0.0165), (0.10, 0.0172), (0.40, 0.0152), (0.68, 0.0163), (0.86, 0.0156), (0.95, 0.0128), (1, 0.0075)),
+                           wy_keys=((0, 1.10), (0.35, 0.90), (0.65, 0.84), (1, 0.84)),
+                           wz_keys=((0, 1.12), (0.5, 1.18), (1, 1.0)), expo=2.5, n=70, ring=64))
         sec = F["SECTIONS"]["hood"]
         for k in range(4):                         # grip ridges: slanting from the outer flank over the top
             path = []
@@ -178,27 +175,28 @@ def cockpit(F, gravel):
                 aim = Vector((0, s * math.cos(a), math.sin(a)))
                 path.append(max(ring, key=lambda p: (p - c).normalized().dot(aim)))
             ridges.append(sweep("groove", None, path, ((0, 0.0006), (0.25, 0.0015), (0.75, 0.0015), (1, 0.0006)), n=30, ring=12, side=Vector((1, 0, 0))))
-        # the blade's rounded top runs up the head; the hood's own shape, a hair larger, is its seat
-        seats.append(hood(0.0005))
-        blades.append(sweep("lever", None, [at(0.0775, 0.0042, 0.021), at(0.0795, 0.004, 0.004), at(0.0785, 0.004, -0.018), at(0.071, 0.003, -0.050), at(0.060, 0.001, -0.084), at(0.057, 0, -0.100), at(0.066, -0.001, -0.116)],
+        # cover sections (z, half width, half width of the front facet, x of back / flank edge / front)
+        covers.append(solid("leverCover", [[at(x, 0.004 + y, z + 0.35 * max(0, 0.0765 - x)) for x, y in ((xb, -b), (xs, -b), (xf, -a), (xf, a), (xs, b), (xb, b))]
+                                           for z, b, a, xb, xs, xf in ((0.0275, 0.0070, 0.0045, 0.070, 0.0822, 0.0845), (0.0120, 0.0108, 0.0062, 0.064, 0.0812, 0.0862),
+                                                                       (-0.0040, 0.0124, 0.0070, 0.060, 0.0795, 0.0855), (-0.0220, 0.0112, 0.0068, 0.060, 0.0765, 0.0815))]))
+        notches.append(sweep("notch", None, [at(0.0660, 0.004, -0.026), at(0.1000, 0.004, -0.026)], ((0, 0.0082),), wz_keys=((0, 1.95),), expo=3.5, n=6, ring=48))
+        blades.append(sweep("lever", None, [at(0.0745, 0.004, -0.004), at(0.0755, 0.004, -0.016), at(0.0775, 0.0045, -0.031), at(0.0735, 0.003, -0.057), at(0.0635, 0.001, -0.088), at(0.0600, 0, -0.103), at(0.0665, -0.001, -0.117)],
                             ((0, 0.0100),),
-                            wy_keys=((0, 0.36), (0.02, 0.56), (0.05, 0.72), (0.10, 0.84), (0.18, 0.88), (0.34, 0.80), (0.50, 0.70), (0.66, 0.65), (0.84, 0.65), (0.93, 0.66), (0.98, 0.50), (1, 0.32)),
-                            wz_keys=((0, 0.45), (0.05, 0.70), (0.12, 0.80), (0.26, 0.78), (0.42, 0.66), (0.62, 0.60), (0.84, 0.52), (0.94, 0.34), (1, 0.18)), expo=2.4, n=90, ring=48))
-        black.append(sweep("leverBody", None, [at(0.060, 0.003, 0.004), at(0.066, 0.004, -0.014), at(0.066, 0.004, -0.034)], ((0, 0.0100),),
-                           wy_keys=((0, 0.80), (0.6, 0.74), (1, 0.62)), wz_keys=((0, 1.0), (0.6, 0.90), (1, 0.70)), expo=3.0, n=30, ring=40))
-        path = [at(0.070, 0.004, -0.028), at(0.0605, 0.003, -0.060), at(0.0500, 0.001, -0.091)]
-        buttons.append(sweep("shiftButton", None, path, ((0, 0.0100),), wy_keys=((0, 0.60), (0.3, 0.63), (0.9, 0.58), (1, 0.40)),
-                             wz_keys=((0, 0.35), (0.45, 0.85), (0.80, 0.92), (0.95, 0.65), (1, 0.35)), expo=3.0, n=36, ring=32))
-        down = (path[2] - path[0]).normalized()
-        back = Vector((down.z, 0, -down.x)).normalized()
-        for k in range(11):                        # ribs on both flanks, a deeper line between the two buttons
-            c = path[0].lerp(path[1], 0.3 + 0.17 * k) if k < 4 else path[1].lerp(path[2], (k - 4) * 0.13)
-            r = 0.0016 if k == 4 else 0.0008
-            for o in (1, -1):
-                m = c + Vector((0, o * s * 0.0063, 0))
-                ribs.append(sweep("rib", None, [m - back * 0.014 + down * 0.004, m + back * 0.014 - down * 0.004], ((0, r),), n=6, ring=10))
-    tapes += [fuse(F, "Hoods", hoods, ridges, 12000, fillet=2, melt=2), fuse(F, "ShiftButtons", buttons, ribs, 7000, fillet=1, melt=1)]
-    return {"carbon": [carbon], "black": black, "alu": alu, "tape": tapes, "gunmetal": [fuse(F, "Levers", blades, seats, 9000, fillet=2, melt=3)]}
+                            wy_keys=((0, 0.64), (0.14, 0.67), (0.34, 0.84), (0.50, 0.78), (0.70, 0.66), (0.86, 0.62), (0.94, 0.58), (0.975, 0.46), (0.992, 0.28), (1, 0.08)),
+                            wz_keys=((0, 0.58), (0.10, 0.62), (0.32, 0.62), (0.50, 0.56), (0.70, 0.52), (0.86, 0.46), (0.94, 0.38), (0.975, 0.30), (0.992, 0.18), (1, 0.05)), expo=2.4, n=110, ring=36))
+        path = [at(0.0640, 0.001, -0.012), at(0.0645, -0.0005, -0.030), at(0.0590, -0.0015, -0.057), at(0.0505, -0.0025, -0.084), at(0.0475, -0.0030, -0.093)]
+        paddles.append(sweep("shiftPaddle", None, path, ((0, 0.0100),), wy_keys=((0, 0.50), (0.5, 0.60), (0.92, 0.54), (1, 0.34)),
+                             wz_keys=((0, 0.36), (0.25, 0.42), (0.55, 0.78), (0.80, 0.80), (0.94, 0.56), (1, 0.26)), expo=3.0, n=50, ring=40))
+        for k in range(9):                         # ribs on the outer flank, a wider line between the two buttons
+            c, ring = F["SECTIONS"]["shiftPaddle"][20 + 3 * k]
+            m = max(ring, key=lambda p: s * p.y)
+            m = Vector((c.x, m.y, c.z))
+            ribs.append(sweep("rib", None, [m + Vector((-0.011, 0, -0.004)), m + Vector((0.011, 0, 0.004))], ((0, 0.0010 if k == 4 else 0.0006),), n=6, ring=12))
+    tapes.append(fuse(F, "Hoods", hoods, ridges, 12000, fillet=2, melt=2))
+    tapes += [fuse(F, "LeverCovers", covers, notches, 5000, voxel=0.0005, fillet=2, melt=1),
+              fuse(F, "ShiftPaddles", paddles, ribs, 9000, voxel=0.0004, fillet=1, melt=1)]
+    F["shade"](blades[0]), F["shade"](blades[1])
+    return {"carbon": [carbon], "black": black, "alu": alu, "tape": tapes, "gunmetal": blades}
 
 
 # ---------------------------------------------------------------- saddle
