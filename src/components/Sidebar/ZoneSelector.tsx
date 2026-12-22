@@ -36,32 +36,35 @@ export function ZoneSelector({ columns = 1 }: Props) {
     return (
       <div
         key={z}
-        className={`m3-chip w-full flex items-center gap-2 ${compact ? 'px-2 text-xs' : ''} ${
+        className={`m3-chip relative [&_button]:cursor-pointer w-full flex items-center gap-2 ${compact ? 'px-2 text-xs' : ''} ${
           active ? 'm3-chip-active' : ''
         }`}
       >
         {/* Colour indicator that opens a picker for this zone's base colour
             (frame zones share one global colour, rims are own). */}
-        <ColorPicker
-          value={color}
-          swatchOnly
-          swatchClassName="h-6 w-6"
-          onChange={(c) => setZoneBaseColor(z, c)}
-        />
+        <div className="relative z-10">
+          <ColorPicker
+            value={color}
+            swatchOnly
+            swatchClassName="h-6 w-6"
+            onChange={(c) => setZoneBaseColor(z, c)}
+          />
+        </div>
+        {/* ::after stretches the click area over the whole chip. */}
         <button
           onClick={() => selectZone(z)}
-          className="flex-1 min-w-0 text-left truncate bg-transparent"
+          className="flex-1 min-w-0 flex items-center gap-2 text-left bg-transparent after:absolute after:-inset-px"
         >
-          {ZONE_LABELS[z]}
+          <span className="flex-1 truncate">{ZONE_LABELS[z]}</span>
+          {/* Dot marking zones that carry one or more layers. */}
+          {hasLayers && (
+            <span
+              className="relative z-10 flex-none rounded-full"
+              style={{ width: 7, height: 7, background: 'var(--md-primary)' }}
+              title={t('hasLayers')}
+            />
+          )}
         </button>
-        {/* Dot marking zones that carry one or more layers. */}
-        {hasLayers && (
-          <span
-            className="flex-none rounded-full"
-            style={{ width: 7, height: 7, background: 'var(--md-primary)' }}
-            title={t('hasLayers')}
-          />
-        )}
       </div>
     );
   };
