@@ -319,6 +319,110 @@ export function LayerStack() {
           const selected = layer.id === selectedId;
           const Icon = TYPE_ICON[layer.type];
           const idx = layers.length - 1 - ri;
+          // What every layer has, below the object's own settings: where it sits, then its look.
+          const common = (
+            <div className="space-y-3 py-1">
+              {/* Read-only: placed with the handles or the arrow keys (LayerGizmo). */}
+              {'x' in layer && (
+                <div className="m3-label opacity-70 tabular-nums" title={t('layerEditHint')}>
+                  X {(layer.x * 100).toFixed(1)} % · Y {(layer.y * 100).toFixed(1)} % · {Math.round(layer.rotation)}°
+                  {layer.type === 'shape' && (
+                    <div>
+                      {t('width')} {(layer.width * 100).toFixed(1)} % · {t('height')} {(layer.height * 100).toFixed(1)} %
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {isRimZone(activeZone) && placeable && (
+                <div className="space-y-1">
+                  <div className="m3-label">{t('layerRepeat')}</div>
+                  <div className="m3-segmented w-full" role="group">
+                    {REPEATS.map(({ n, label }) => (
+                      <button
+                        key={n}
+                        type="button"
+                        className={`m3-seg flex-1 ${(layer.repeat ?? 1) === n ? 'm3-seg-active' : ''}`}
+                        title={n === 1 ? t('repeatOnce') : `${t('layerRepeat')}: ${n}×`}
+                        onClick={() => updateLayer(activeZone, layer.id, { repeat: n === 1 ? undefined : n })}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Text, shapes and patterns are named after their content (layerLabel). */}
+              {(layer.type === 'image' || layer.type === 'solid') && (
+                <label className="m3-label flex flex-col gap-1">
+                  {t('layerName')}
+                  <input
+                    className="m3-field"
+                    value={layer.name}
+                    onChange={(e) => updateLayer(activeZone, layer.id, { name: e.target.value })}
+                  />
+                </label>
+              )}
+              <div className="grid grid-cols-2 gap-x-3 gap-y-2 items-end">
+                {'color' in layer && (
+                  // As tall as the select next to it.
+                  <div className="[&_button]:h-9">
+                    <ColorPicker
+                      value={layer.color}
+                      label={t('color')}
+                      onChange={(color) => updateLayer(activeZone, layer.id, { color })}
+                    />
+                  </div>
+                )}
+                <label className={`m3-label flex flex-col gap-1 ${'color' in layer ? '' : 'col-span-2'}`}>
+                  {t('layerFinish')}
+                  <select
+                    value={layer.finish ?? ''}
+                    onChange={(e) =>
+                      updateLayer(activeZone, layer.id, {
+                        finish: (e.target.value || undefined) as FinishType | undefined,
+                      })
+                    }
+                    className="m3-field"
+                  >
+                    <option value="">{t('finishInherit')}</option>
+                    {FINISHES.map((f) => (
+                      <option key={f.value} value={f.value}>
+                        {t(f.labelKey)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="m3-label flex flex-col gap-1">
+                  {t('blend')}
+                  <select
+                    value={layer.blendMode}
+                    onChange={(e) =>
+                      updateLayer(activeZone, layer.id, { blendMode: e.target.value as BlendMode })
+                    }
+                    className="m3-field"
+                  >
+                    {BLEND_MODES.map((m) => (
+                      <option key={m} value={m}>
+                        {m}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <Slider
+                  label={t('opacity')}
+                  unit="%"
+                  scale={100}
+                  min={0}
+                  max={1}
+                  step={0.01}
+                  value={layer.opacity}
+                  onChange={(v) => updateLayer(activeZone, layer.id, { opacity: v })}
+                />
+              </div>
+            </div>
+          );
           return (
             <Fragment key={layer.id}>
               <div
@@ -389,110 +493,28 @@ export function LayerStack() {
 
                 {selected && (
                   <div className="space-y-3 px-1 pt-2 pb-1">
-                    {/* Text, shapes and patterns are named after their content (layerLabel). */}
-                    {(layer.type === 'image' || layer.type === 'solid') && (
-                      <label className="m3-label flex flex-col gap-1">
-                        {t('layerName')}
-                        <input
-                          className="m3-field"
-                          value={layer.name}
-                          onChange={(e) => updateLayer(activeZone, layer.id, { name: e.target.value })}
-                        />
-                      </label>
+                    {/* First the object itself, then its colour and the rest. */}
+                    {layer.type === 'pattern' && (
+                      <PatternLayerEditor layer={layer} zoneId={activeZone}>
+                        {common}
+                      </PatternLayerEditor>
                     )}
-                    <div className="grid grid-cols-2 gap-x-3 gap-y-2 items-end">
-                      <label className="m3-label flex flex-col gap-1">
-                        {t('blend')}
-                        <select
-                          value={layer.blendMode}
-                          onChange={(e) =>
-                            updateLayer(activeZone, layer.id, { blendMode: e.target.value as BlendMode })
-                          }
-                          className="m3-field"
-                        >
-                          {BLEND_MODES.map((m) => (
-                            <option key={m} value={m}>
-                              {m}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                      <Slider
-                        label={t('opacity')}
-                        unit="%"
-                        scale={100}
-                        min={0}
-                        max={1}
-                        step={0.01}
-                        value={layer.opacity}
-                        onChange={(v) => updateLayer(activeZone, layer.id, { opacity: v })}
-                      />
-                      {'color' in layer && (
-                        // As tall as the select next to it.
-                        <div className="[&_button]:h-9">
-                          <ColorPicker
-                            value={layer.color}
-                            label={t('color')}
-                            onChange={(color) => updateLayer(activeZone, layer.id, { color })}
-                          />
-                        </div>
-                      )}
-                      <label className={`m3-label flex flex-col gap-1 ${'color' in layer ? '' : 'col-span-2'}`}>
-                        {t('layerFinish')}
-                        <select
-                          value={layer.finish ?? ''}
-                          onChange={(e) =>
-                            updateLayer(activeZone, layer.id, {
-                              finish: (e.target.value || undefined) as FinishType | undefined,
-                            })
-                          }
-                          className="m3-field"
-                        >
-                          <option value="">{t('finishInherit')}</option>
-                          {FINISHES.map((f) => (
-                            <option key={f.value} value={f.value}>
-                              {t(f.labelKey)}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                    </div>
-
-                    {isRimZone(activeZone) && placeable && (
-                      <div className="space-y-1">
-                        <div className="m3-label">{t('layerRepeat')}</div>
-                        <div className="m3-segmented w-full" role="group">
-                          {REPEATS.map(({ n, label }) => (
-                            <button
-                              key={n}
-                              type="button"
-                              className={`m3-seg flex-1 ${(layer.repeat ?? 1) === n ? 'm3-seg-active' : ''}`}
-                              title={n === 1 ? t('repeatOnce') : `${t('layerRepeat')}: ${n}×`}
-                              onClick={() => updateLayer(activeZone, layer.id, { repeat: n === 1 ? undefined : n })}
-                            >
-                              {label}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
+                    {layer.type === 'image' && (
+                      <ImageLayerEditor layer={layer} zoneId={activeZone}>
+                        {common}
+                      </ImageLayerEditor>
                     )}
-
-                    {layer.type === 'pattern' && <PatternLayerEditor layer={layer} zoneId={activeZone} />}
-                    {layer.type === 'image' && <ImageLayerEditor layer={layer} zoneId={activeZone} />}
-                    {layer.type === 'decal' && <DecalLayerEditor layer={layer} zoneId={activeZone} />}
-                    {layer.type === 'shape' && <ShapeLayerEditor layer={layer} zoneId={activeZone} />}
-
-                    {/* Read-only: placed with the handles or the arrow keys (LayerGizmo). */}
-                    {'x' in layer && (
-                      <div className="m3-label opacity-70 tabular-nums" title={t('layerEditHint')}>
-                        X {(layer.x * 100).toFixed(1)} % · Y {(layer.y * 100).toFixed(1)} % · {Math.round(layer.rotation)}°
-                        {layer.type === 'shape' && (
-                          <div>
-                            {t('width')} {(layer.width * 100).toFixed(1)} % · {t('height')} {(layer.height * 100).toFixed(1)} %
-                          </div>
-                        )}
-                      </div>
+                    {layer.type === 'decal' && (
+                      <DecalLayerEditor layer={layer} zoneId={activeZone}>
+                        {common}
+                      </DecalLayerEditor>
                     )}
+                    {layer.type === 'shape' && (
+                      <ShapeLayerEditor layer={layer} zoneId={activeZone}>
+                        {common}
+                      </ShapeLayerEditor>
+                    )}
+                    {layer.type === 'solid' && common}
 
                     {/* Each is an add button, side by side, or a full-width section once added. */}
                     <div className="flex flex-wrap gap-x-1.5 gap-y-3">

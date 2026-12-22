@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useDesignStore } from '../../state/designStore';
 import type { ShapeKind, ShapeLayer, ZoneId } from '../../state/types';
 import { useT } from '../../i18n/useT';
@@ -6,6 +7,8 @@ import { SHAPES } from './layerKinds';
 interface Props {
   layer: ShapeLayer;
   zoneId: ZoneId;
+  /** The settings every layer has (colour, finish, blend), placed after the object's own. */
+  children: ReactNode;
 }
 
 /** Dropdown of all shape outlines (shared with the global shapes in DividerPanel). */
@@ -28,12 +31,13 @@ export function ShapeKindSelect({
   );
 }
 
-export function ShapeLayerEditor({ layer, zoneId }: Props) {
+export function ShapeLayerEditor({ layer, zoneId, children }: Props) {
   const updateLayer = useDesignStore((s) => s.updateLayer);
 
   return (
     <div className="space-y-2">
       <ShapeKindSelect value={layer.shape} onChange={(shape) => updateLayer(zoneId, layer.id, { shape })} />
+      {children}
     </div>
   );
 }

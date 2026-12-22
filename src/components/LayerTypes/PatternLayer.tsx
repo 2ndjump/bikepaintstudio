@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useDesignStore } from '../../state/designStore';
 import type { PatternLayer, ZoneId } from '../../state/types';
 import { useT } from '../../i18n/useT';
@@ -7,9 +8,11 @@ import { PatternPicker } from '../ui/PatternPicker';
 interface Props {
   layer: PatternLayer;
   zoneId: ZoneId;
+  /** The settings every layer has (colour, finish, blend), placed after the object's own. */
+  children: ReactNode;
 }
 
-export function PatternLayerEditor({ layer, zoneId }: Props) {
+export function PatternLayerEditor({ layer, zoneId, children }: Props) {
   const updateLayer = useDesignStore((s) => s.updateLayer);
   const baseColor = useDesignStore((s) => s.zones[zoneId]?.baseColor ?? '#888888');
   const t = useT();
@@ -74,6 +77,7 @@ export function PatternLayerEditor({ layer, zoneId }: Props) {
         value={layer.rotationY ?? 0}
         onChange={(v) => updateLayer(zoneId, layer.id, { rotationY: v })}
       />
+      {children}
       <Slider
         label={t('intensity')}
         unit="%"

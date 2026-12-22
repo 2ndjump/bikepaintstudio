@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useDesignStore } from '../../state/designStore';
 import type { ImageLayer, ZoneId } from '../../state/types';
 import { useT } from '../../i18n/useT';
@@ -6,9 +7,11 @@ import { Slider } from '../ui/Slider';
 interface Props {
   layer: ImageLayer;
   zoneId: ZoneId;
+  /** The settings every layer has (colour, finish, blend), placed after the object's own. */
+  children: ReactNode;
 }
 
-export function ImageLayerEditor({ layer, zoneId }: Props) {
+export function ImageLayerEditor({ layer, zoneId, children }: Props) {
   const updateLayer = useDesignStore((s) => s.updateLayer);
   const t = useT();
 
@@ -37,6 +40,7 @@ export function ImageLayerEditor({ layer, zoneId }: Props) {
           onChange={(v) => updateLayer(zoneId, layer.id, { scaleY: v })}
         />
       </div>
+      {children}
       <div className="grid grid-cols-2 gap-x-3 gap-y-2">
         <Slider
           label={t('brightness')}
