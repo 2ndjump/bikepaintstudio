@@ -20,8 +20,9 @@ LOOKS = {
     "carbon": ((0.012, 0.012, 0.013), 0.0, 0.34),     # plain satin black, no visible weave
     "black": ((0.045, 0.045, 0.048), 0.6, 0.38),
     "alu": ((0.66, 0.67, 0.69), 1.0, 0.32),
-    "steel": ((0.62, 0.62, 0.63), 1.0, 0.30),         # chain and cassette
-    "darkSteel": ((0.20, 0.20, 0.21), 1.0, 0.34),     # every other cog
+    "steel": ((0.82, 0.82, 0.83), 1.0, 0.20),         # chain and cassette
+    "darkSteel": ((0.45, 0.45, 0.47), 1.0, 0.24),     # every other cog
+    "gunmetal": ((0.19, 0.19, 0.20), 1.0, 0.42),      # brake lever blades
     "tape": ((0.016, 0.016, 0.017), 0.0, 0.85),
 }
 
@@ -91,7 +92,7 @@ def fuse(F, name, parts, cuts, tris, **kw):
 
 # ---------------------------------------------------------------- cockpit
 def cockpit(F, gravel):
-    """Stem and bar in one piece on the steering axis, with headset cover and spacer."""
+    """Stem and bar in one piece on the steering axis, with headset cover, spacer and levers."""
     up, fwd, top = F["ht_up"], F["fwd_n"], F["ht_top"]
     sweep, turned = F["sweep"], F["turned"]
     COVER, SPACER, STEM_H, GAP = 0.013, 0.010, 0.040, 0.0004
@@ -142,7 +143,35 @@ def cockpit(F, gravel):
     alu = [turned("topBolt", cap, up, [(0.0052, -0.0012), (0.0048, -0.0004), (0.0036, -0.0004), (0.0029, -0.0008), (0.0029, -0.0026)], hex_from=4)]
     for p, d in ends:
         black.append(turned("plug", p, d, [(0.0148, -0.001), (0.0150, 0.0010), (0.0140, 0.0024), (0.0110, 0.0030), (0.0005, 0.0032)]))
-    return {"carbon": [carbon], "black": black, "alu": alu, "tape": tapes}
+
+    # brake/shift levers: rubber hoods with a high head running on from the ramps, a broad
+    # metal blade cupping the head, the shift button as a dark wedge behind it
+    hoods, blades, grooves = [], [], []
+    for s in (1, -1):
+        # x from the front of the bar, i inwards; lower points lean out with the flare
+        at = lambda x, i, z: clamp + Vector((reach + x, s * (w - i + flare * min(1, max(0, -z / 0.12))), z))
+        hoods.append(sweep("hood", None, [at(-0.012, 0, -0.012), at(0.020, 0, -0.010), at(0.050, 0.002, -0.001), at(0.066, 0.004, 0.015), at(0.069, 0.0045, 0.031)],
+                           ((0, 0.0165), (0.10, 0.0172), (0.40, 0.0152), (0.68, 0.0165), (0.86, 0.0155), (0.95, 0.0115), (1, 0.0050)),
+                           wy_keys=((0, 1.10), (0.35, 0.90), (1, 0.86)), wz_keys=((0, 1.12), (0.5, 1.18), (1, 1.0)), expo=2.5, n=70, ring=64))
+        sec = F["SECTIONS"]["hood"]
+        for k in range(4):                         # grip ridges: slanting from the outer flank over the top
+            path = []
+            for q in range(9):
+                c, ring = sec[15 + 5 * k + q // 2]
+                a = math.radians(-15 + 13 * q)
+                aim = Vector((0, s * math.cos(a), math.sin(a)))
+                path.append(max(ring, key=lambda p: (p - c).normalized().dot(aim)))
+            grooves.append(sweep("groove", None, path, ((0, 0.0006), (0.25, 0.0015), (0.75, 0.0015), (1, 0.0006)), n=30, ring=12, side=Vector((1, 0, 0))))
+        blades.append(sweep("lever", None, [at(0.074, 0.004, 0.008), at(0.078, 0.004, -0.016), at(0.071, 0.003, -0.050), at(0.060, 0.001, -0.084), at(0.057, 0, -0.100), at(0.065, -0.001, -0.115)],
+                            ((0, 0.0100),), wy_keys=((0, 1.42), (0.14, 1.45), (0.32, 0.92), (0.85, 0.78), (0.97, 0.55), (1, 0.30)),
+                            wz_keys=((0, 0.85), (0.14, 1.05), (0.32, 0.80), (0.80, 0.58), (0.94, 0.36), (1, 0.14)), expo=2.8, n=60, ring=40))
+        tapes.append(sweep("shiftButton", None, [at(0.070, 0.004, -0.030), at(0.0605, 0.003, -0.060), at(0.0505, 0.001, -0.090)],
+                           ((0, 0.0100),), wy_keys=((0, 0.45), (0.3, 0.60), (0.9, 0.55), (1, 0.35)),
+                           wz_keys=((0, 0.25), (0.45, 0.80), (0.80, 0.85), (0.95, 0.55), (1, 0.30)), expo=3.0, n=36, ring=32))
+        F["shade"](blades[-1]), F["shade"](tapes[-1])
+        black.append(turned("pivot", at(0.0755, 0.004, -0.004), Vector((0, s, 0)), [(0.0034, 0.0120), (0.0034, 0.0146), (0.0028, 0.0151), (0.0018, 0.0151), (0.0016, 0.0144)], seg=32))
+    tapes.append(fuse(F, "Hoods", hoods, grooves, 12000, fillet=2, melt=2))
+    return {"carbon": [carbon], "black": black, "alu": alu, "tape": tapes, "gunmetal": blades}
 
 
 # ---------------------------------------------------------------- saddle

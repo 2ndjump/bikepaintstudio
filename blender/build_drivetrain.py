@@ -22,7 +22,7 @@ pitch_r = lambda n: PITCH / (2 * math.sin(math.pi / n))
 polar = lambda c, r, a: (c[0] + r * math.cos(a), c[1] + r * math.sin(a))
 
 
-def mesh(name, verts, faces):
+def mesh(name, verts, faces, sharp=35):
     bm = bmesh.new()
     vs = [bm.verts.new(v) for v in verts]
     for f in faces:
@@ -32,7 +32,7 @@ def mesh(name, verts, faces):
     bm.to_mesh(me)
     bm.free()
     me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
-    me.set_sharp_from_angle(angle=math.radians(35))
+    me.set_sharp_from_angle(angle=math.radians(sharp))
     return bpy.data.objects.new(name, me)
 
 
@@ -62,7 +62,17 @@ def sprocket(name, c, n, y, thick, hole, phase):
     for k in range(n):
         for f, dr in ((0, -0.0038), (0.20, -0.0030), (0.40, 0.0030), (0.60, 0.0030), (0.80, -0.0030)):
             out.append(polar(c, rp + dr, phase + 2 * math.pi * (k + f) / n))
-    return plate(name, out, y - thick / 2, y + thick / 2, (c, hole))
+    # Rounded edges, shaded smoothly into the narrow faces: every tooth catches the light.
+    b, m = 0.0004, len(out)
+    inset = []
+    for j in range(m):
+        d = Vector(out[(j + 1) % m]) - Vector(out[j - 1])
+        inset.append(tuple(Vector(out[j]) + Vector((-d.y, d.x)).normalized() * b))
+    round_ = lambda q: [polar(c, q, math.atan2(z - c[1], x - c[0])) for x, z in out]
+    y0, y1 = y - thick / 2, y + thick / 2
+    loops = [(out, y0 + b), (out, y1 - b), (inset, y1), (round_(hole + b), y1), (round_(hole), y1 - b), (round_(hole), y0 + b), (round_(hole + b), y0), (inset, y0)]
+    return mesh(name, [(x, yy, z) for o, yy in loops for x, z in o],
+                [(i * m + j, i * m + (j + 1) % m, (i + 1) % 8 * m + (j + 1) % m, (i + 1) % 8 * m + j) for i in range(8) for j in range(m)], sharp=60)
 
 
 # ---------------------------------------------------------------- chain path
@@ -107,14 +117,19 @@ def chain(segs, links):
     pts = [along(segs, total * i / links) for i in range(links)]
     verts, faces = [], []
 
-    def add(o, t, n, outline, y0, y1, caps=True):
+    def add(o, t, n, outline, y0, y1, caps=True, face=None):
+        """Prism; face = the inset outline of a rounded edge at y1."""
         b, k = len(verts), len(outline)
         side = Vector((0, 1, 0))
-        for y in (y0, y1):
-            verts.extend(o + t * u + n * v + side * y for u, v in outline)
-        faces.extend((b + j, b + (j + 1) % k, b + k + (j + 1) % k, b + k + j) for j in range(k))
+        layers = [(outline, y0), (outline, y1)]
+        if face:
+            layers = [(outline, y0), (outline, y1 - math.copysign(0.0003, y1 - y0)), (face, y1)]
+        for ring, y in layers:
+            verts.extend(o + t * u + n * v + side * y for u, v in ring)
+        e = b + k * (len(layers) - 1)
+        faces.extend((a + j, a + (j + 1) % k, a + k + (j + 1) % k, a + k + j) for a in range(b, e, k) for j in range(k))
         if caps:
-            faces.extend((tuple(range(b, b + k)), tuple(range(b + k, b + 2 * k))))
+            faces.extend((tuple(range(b, b + k)), tuple(range(e, e + k))))
 
     circle = lambda r, seg: [(r * math.cos(2 * math.pi * j / seg), r * math.sin(2 * math.pi * j / seg)) for j in range(seg)]
     for i in range(links):
@@ -127,11 +142,12 @@ def chain(segs, links):
         shape += [(h - u, -v) for u, v in shape[:6]] + [(h / 2, 0.0031)]
         inner, outer = (0.0012, 0.0020), (0.0021, 0.0029)
         y0, y1 = outer if i % 2 else inner
-        add(a, t, n, shape, y0, y1)
-        add(a, t, n, shape, -y1, -y0)
+        face = [(h / 2 + (u - h / 2) * 0.93, v * 0.86) for u, v in shape]
+        add(a, t, n, shape, y0, y1, face=face)
+        add(a, t, n, shape, -y0, -y1, face=face)
         add(a, t, n, circle(0.0038, 10), -0.0012, 0.0012, caps=False)
         add(a, t, n, circle(0.0018, 8), -0.0032, 0.0032)
-    return mesh("chain", verts, faces)
+    return mesh("chain", verts, faces, sharp=60)
 
 
 # ---------------------------------------------------------------- build
@@ -186,28 +202,44 @@ def build(F, fuse, solid, gravel):
     yo = -ry
     for s, dirx, ys in ((-1, 1, (yo + 0.0105, yo + 0.0120, yo + 0.0150, yo + 0.0185)), (1, -1, (0.0570, 0.0645, 0.0715, 0.0790))):
         path = [F["BB"] + Vector((dirx * x, s * y, 0)) for x, y in zip((0, 0.055, 0.110, CRANK), ys)]
-        parts = [sweep("arm", None, path, ((0, 0.0145), (0.4, 0.0115), (0.8, 0.0110), (1, 0.0125)), wz_keys=((0, 0.48),), expo=2.8,
-                       n=60, ring=48, side=Vector((0, 0, 1))),
-                 cyl("bossBB", None, path[0], 0.0190, 0.0075, edge=0.0015), cyl("bossPedal", None, path[-1], 0.0130, 0.0066, edge=0.0015)]
+        aero = F["AERO"]
+        # classic: a broad, flat-faced arm; aero: a slim one
+        wide, flat = (((0, 0.0145), (0.4, 0.0115), (0.8, 0.0110), (1, 0.0125)), ((0, 0.48),)) if aero else \
+                     (((0, 0.0205), (0.35, 0.0180), (0.8, 0.0145), (1, 0.0140)), ((0, 0.36), (1, 0.46)))
+        parts = [sweep("arm", None, path, wide, wz_keys=flat, expo=2.8 if aero else 3.4, n=60, ring=48, side=Vector((0, 0, 1))),
+                 cyl("bossBB", None, path[0], 0.0190 if aero else 0.0215, 0.0075, edge=0.0015), cyl("bossPedal", None, path[-1], 0.0130 if aero else 0.0145, 0.0066, edge=0.0015)]
+        cuts = []
         if s < 0:
             for k in range(4):
-                a = math.radians(45 + 90 * k)
-                post = polar(bb, pitch_r(small) - 0.0065, a)
-                out["alu"].append(disc("ringBolt", post, 0.0042, ry - (0.0010 if F["AERO"] else 0.0068), ry + 0.0085, 24))
-                if F["AERO"]:
-                    continue
-                tip = polar((0, 0), pitch_r(big) - 0.0125, a)
-                parts.append(sweep("spider", None, [axle(-yo - 0.0065), F["BB"] + Vector((tip[0], -yo - 0.0036, tip[1]))],
-                                   ((0, 0.0150), (0.6, 0.0085), (1, 0.0080)), wz_keys=((0, 0.35), (1, 0.30)), expo=3.0, n=30, ring=40,
-                                   side=Vector((-math.sin(a), 0, math.cos(a)))))
-                out["alu"].append(disc("ringBolt", polar(bb, pitch_r(big) - 0.0125, a), 0.0036, ry - 0.0068, ry - 0.0010, 24))
-            if F["AERO"]:                          # closed, slightly domed ring instead of the four arms
-                R = pitch_r(big) - 0.0085
+                out["alu"].append(disc("ringBolt", polar(bb, pitch_r(small) - 0.0065, math.radians(90 * k + (45 if aero else 0))), 0.0042, ry - 0.0010, ry + 0.0085, 24))
+            R = pitch_r(big) - 0.0085
+            if not aero:                           # one-piece spider: a flat disc with four swept windows
+                parts.append(disc("spider", bb, R, ry - 0.0046, ry - 0.0002, 160))
+
+                def patch(a, r0, r1, w0, w1, lean, y0, y1):
+                    """Rounded annular sector around angle a, half widths w0/w1 (degrees), leaning with the radius."""
+                    p = []
+                    for q in range(64):
+                        u, v = (math.copysign(abs(g(2 * math.pi * q / 64)) ** 0.45, g(2 * math.pi * q / 64)) for g in (math.cos, math.sin))
+                        h = (v + 1) / 2
+                        p.append(polar(bb, r0 + (r1 - r0) * h, a + math.radians(u * (w0 + (w1 - w0) * h) + lean * (h - 0.5))))
+                    return plate("window", p, y0, y1)
+                for k in range(4):
+                    a = math.radians(45 + 90 * k)          # one spider arm behind the crank arm
+                    cuts.append(patch(a, 0.0330, R - 0.0085, 17, 31, 24, ry - 0.0050, ry + 0.02))
+                    cuts.append(patch(a + math.radians(47), 0.0400, R - 0.0150, 11, 8, 14, ry - 0.0100, ry - 0.0034))   # pockets
+            else:                                  # closed, slightly domed ring instead of the four arms
                 dome = [(R, 0.0012), (R, -0.0022)] + [(R * (1 - k / 12), -0.0024 - 0.0046 * (1 - (1 - k / 12) ** 2)) for k in range(1, 11)]
                 parts.append(solid("aeroRing", [[Vector((*polar((bb[0], 0), r, 2 * math.pi * q / 128), 0)).xzy + Vector((0, ry + y, bb[1])) for q in range(128)] for r, y in dome]))
         face = s * (ys[0] + 0.0075)
-        out["carbon"].append(fuse(F, "Crank", parts, [cyl("cutBolt", None, axle(face), 0.0105, 0.0020)], 14000, fillet=14, melt=4))
-        out["alu"].append(turned("crankBolt", axle(face), Vector((0, s, 0)), [(0.0104, -0.0021), (0.0100, -0.0008), (0.0060, -0.0008), (0.0050, -0.0014), (0.0050, -0.0040)], hex_from=4))
+        cuts.append(cyl("cutBolt", None, axle(face), 0.0105 if aero else 0.0130, 0.0020))
+        if not aero:
+            cuts.append(cyl("cutHollow", None, axle(face), 0.0088, 0.0120))
+        out["carbon"].append(fuse(F, "Crank", parts, cuts, 14000, fillet=14 if aero else 5, melt=4 if aero else 2))
+        if aero:
+            out["alu"].append(turned("crankBolt", axle(face), Vector((0, s, 0)), [(0.0104, -0.0021), (0.0100, -0.0008), (0.0060, -0.0008), (0.0050, -0.0014), (0.0050, -0.0040)], hex_from=4))
+        else:                                      # broad bright ring around the hollow axle
+            out["alu"].append(turned("crankRing", axle(face), Vector((0, s, 0)), [(0.0129, -0.0021), (0.0129, 0.0004), (0.0124, 0.0010), (0.0100, 0.0010), (0.0092, 0.0004), (0.0088, -0.0110)]))
         # pedal: a level road platform on its axle
         end = path[-1]
         at = lambda d: end + Vector((0, s * d, 0))
@@ -242,35 +274,71 @@ def build(F, fuse, solid, gravel):
         out["black"].append(sprocket("pulley", c, PULLEY, cy, 0.0020, 0.0040, phase(i, PULLEY)))
         out["alu"].append(disc("pulleyBolt", c, 0.0042, cy - 0.0072, cy + 0.0072, 24))
 
-    # ---- front derailleur: cage plates along the chain where it leaves the big ring
-    arc = segs[0][0]
-    qs = [arc - 0.030 + 0.066 * k / 30 for k in range(31)]
-    edge = []
-    for q in qs:
+    # ---- front derailleur: a polished cage around the chain where it leaves the big ring,
+    # tall in front and running out to a slim tail, hung on a small open parallelogram
+    arc, LEN, W, TH = segs[0][0], 0.090, 0.0060, 0.0012
+    ease = lambda x: (lambda x: x * x * (3 - 2 * x))(min(max(x, 0), 1))
+    height = lambda u: 0.0062 + 0.0170 * (1 - u) ** 1.7 - 0.0110 * max(0, 1 - u / 0.14) ** 2
+    lower = lambda u: 0.0036 - 0.0082 * ease((u - 0.20) / 0.55)
+
+    def on_cage(u, v, y):
+        """Point at fraction u along the cage, v above the chain, y from its middle."""
+        q = arc - 0.022 + LEN * u
         p, r = along(segs, q), along(segs, q + 0.0005)
         t = complex(r[0] - p[0], r[1] - p[1])
-        t /= abs(t)
-        edge.append((complex(p[0], p[1]), t * -1j, p[2]))      # -1j: away from the ring
-    strip = lambda lo, hi: [((c + m * hi).real, (c + m * hi).imag) for c, m, _ in edge] + [((c + m * lo).real, (c + m * lo).imag) for c, m, _ in edge[::-1]]
-    ymid = edge[15][2]
-    for d, lo, hi in ((-0.0056, -0.0030, 0.0085), (0.0056, -0.0050, 0.0105)):
-        out["black"].append(plate("fdCage", strip(lo, hi), ymid + d - 0.0006, ymid + d + 0.0006))
-    for k in (3, 27):
-        c, m, _ = edge[k]
-        t = m * 1j
-        out["black"].append(plate("fdBridge", [((c + m * v + t * u).real, (c + m * v + t * u).imag) for u, v in ((-0.004, 0.0070), (0.004, 0.0070), (0.004, 0.0082), (-0.004, 0.0082))],
-                                  ymid - 0.0060, ymid + 0.0060))
-    c, m, _ = edge[14]
-    top = c + m * 0.0155
-    st = F["st_on"](((top.imag + 0.006) - bb[1]) / F["st_dir"].z / F["ST_LEN"])
+        o = complex(p[0], p[1]) + t / abs(t) * -1j * v
+        return Vector((o.real, p[2] + y, o.imag))
+
+    def section(u):                                # upside-down U: outer plate, roof, inner plate
+        hi, lo = height(u), lower(u)
+        ring = []
+        for d in (0, TH):
+            w, h, r = W - d, hi - d, 0.0026 - d
+            side = [(lo + (h - r - lo) * k / 6, -w - 0.0010 * math.sin(math.pi * k / 6)) for k in range(7)]
+            side += [(h - r + r * math.sin(a), -w + r - r * math.cos(a)) for a in (math.radians(b) for b in (22.5, 45, 67.5, 90))]
+            side += [(h - r + r * math.cos(a), w - r + r * math.sin(a)) for a in (math.radians(b) for b in (0, 22.5, 45, 67.5, 90))]
+            side.append((lo - 0.0020, w))
+            ring += side if d == 0 else side[::-1]
+        return [on_cage(u, v, y) for v, y in ring]
+    us = [k / 60 for k in range(61)]
+    cage = solid("fdCage", [section(u) for u in us])
+    out["alu"].append(mesh("fdCage", [v.co.copy() for v in cage.data.vertices], [tuple(p.vertices) for p in cage.data.polygons]))
+    # dark skid plate let into the lower half of the outer plate
+    skid = []
+    for k in range(41):
+        u, bow = 0.24 + 0.52 * k / 40, math.sin(math.pi * k / 40) ** 0.6
+        base = lower(u) + 0.0012
+        skid.append([on_cage(u, base + v * (0.0002 + 0.0042 * bow), y) for v, y in ((0, -W + 0.0002), (0, -W - 0.0009), (0.5, -W - 0.0014), (1, -W - 0.0014), (1, -W + 0.0002))])
+    out["black"].append(mesh("fdSkid", [p for r in skid for p in r],
+                             [(5 * a + b, 5 * a + (b + 1) % 5, 5 * a + 5 + (b + 1) % 5, 5 * a + 5 + b) for a in range(40) for b in range(5)] + [tuple(range(5)), tuple(range(200, 205))]))
+
+    roof = on_cage(0.50, height(0.50), 0)
+    low = [roof + Vector((0, y, z)) for y, z in ((-0.0020, 0.0060), (0.0105, 0.0045))]      # pivots: outer, inner link
+    swing = Vector((0, 0.0200, 0.0170))
+    high = [p + swing for p in low]
+    z = high[1].z + 0.001
+    st = F["st_on"]((z - bb[1]) / F["st_dir"].z / F["ST_LEN"])
     half = F["lerp_key"](F["ST_R"], 0.25) * F["lerp_key"](F["ST_WY"], 0.25)
-    block = [sweep("fdBody", None, [Vector((st.x, -half + 0.003, st.z)), Vector((st.x + 0.002, -half - 0.012, st.z + 0.001)),
-                                    Vector((top.real, ymid + 0.004, top.imag)), Vector((top.real, ymid - 0.0055, top.imag))],
-                   ((0, 0.0105), (0.4, 0.0095), (1, 0.0065)), wz_keys=((0, 1.0), (0.4, 0.85), (1, 0.55)), expo=2.8, n=50, ring=48, side=Vector((1, 0, 0)))]
-    tail = c + m * 0.0080
-    block.append(sweep("fdFoot", None, [Vector((top.real, ymid + 0.002, top.imag)), Vector((tail.real, ymid + 0.0055, tail.imag))],
-                       ((0, 0.0060),), wz_keys=((0, 0.45),), expo=2.8, n=16, ring=40, side=Vector((1, 0, 0))))
-    out["carbon"].append(fuse(F, "FrontDerailleur", block, [disc("cutNone", (top.real, top.imag + 0.5), 0.004, -0.1, -0.09, 12)], 5000, fillet=10, melt=3))
+    X1 = Vector((1, 0, 0))
+    arm = [sweep("fdMount", None, [Vector((st.x + 0.002, -half + 0.003, z)), Vector((st.x + 0.008, -half - 0.007, z)), high[1] + Vector((0, 0.002, 0.001)), high[0] + Vector((0, -0.002, 0))],
+                 ((0, 0.0100), (0.4, 0.0085), (1, 0.0080)), wz_keys=((0, 0.70), (0.4, 0.50), (1, 0.42)), expo=3.2, n=40, ring=48, side=X1),
+           sweep("fdCarrier", None, [low[0] + Vector((0, -0.0025, -0.0010)), low[1] + Vector((0, 0.0025, 0))], ((0, 0.0075),), wz_keys=((0, 0.48),), expo=3.2, n=20, ring=48, side=X1),
+           sweep("fdFoot", None, [low[0] + Vector((0, 0.002, 0)), roof + Vector((0, 0, -0.0008))], ((0, 0.0065), (1, 0.0085)), wz_keys=((0, 0.5),), expo=3.2, n=16, ring=40, side=X1)]
+    out["carbon"].append(fuse(F, "FrontDerailleur", arm, [disc("cutNone", (roof.x, roof.z + 0.5), 0.004, -0.1, -0.09, 12)], 4000, fillet=4, melt=2))
+    for p, w0, w1, window in ((low[0], 0.0100, 0.0120, 0.60), (low[1], 0.0080, 0.0095, 0.45)):       # links
+        e, L = swing.normalized(), swing.length
+        flat = X1.cross(e)
+        rim = lambda k, a: (lambda c, d: (a * (w0 + (w1 - w0) * (d + 1) / 2) * c, L / 2 + a * (L / 2 + 0.0034) * d))(
+            *(math.copysign(abs(g(2 * math.pi * k / 48)) ** 0.5, g(2 * math.pi * k / 48)) for g in (math.cos, math.sin)))
+        v = [p + X1 * x + e * y + flat * h for a in (1, window) for h in (-0.0014, 0.0014) for x, y in (rim(k, a) for k in range(48))]
+        fc = []
+        for k in range(48):
+            n = (k + 1) % 48
+            fc += [(k, n, 48 + n, 48 + k), (96 + k, 96 + n, 144 + n, 144 + k), (k, n, 96 + n, 96 + k), (48 + k, 48 + n, 144 + n, 144 + k)]
+        out["black"].append(mesh("fdLink", v, fc))
+        for o, w in ((p, w0), (p + swing, w1)):    # pivot pins
+            out["alu"].append(turned("fdPin", o + X1 * (w + 0.0004), X1, [(0.0021, -2 * w - 0.0008), (0.0021, 0.0004), (0.0016, 0.0008), (0.0008, 0.0008)], seg=20))
+    out["alu"].append(turned("fdClamp", high[0] + Vector((0.0095, 0.0062, 0.0010)), X1, [(0.0050, -0.0060), (0.0050, 0.0030), (0.0044, 0.0036), (0.0026, 0.0036), (0.0023, 0.0032), (0.0023, 0.0010)], hex_from=4, seg=48))
 
     # ---- flat-mount brake calipers over the rotors: on the left chainstay and fork blade
     F["frame_parts"](), F["fork_parts"]()          # fills SECTIONS
