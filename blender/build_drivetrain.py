@@ -113,41 +113,50 @@ def along(segs, q):
 
 
 def chain(segs, links):
+    """(outer plates, inner plates + rollers + rivets): waisted plates with rounded edges,
+    the outer ones slotted, and chamfered rivet heads."""
     total = sum(l for l, _ in segs)
     pts = [along(segs, total * i / links) for i in range(links)]
-    verts, faces = [], []
+    outer, inner = ([], []), ([], [])
 
-    def add(o, t, n, outline, y0, y1, caps=True, face=None):
-        """Prism; face = the inset outline of a rounded edge at y1."""
-        b, k = len(verts), len(outline)
-        side = Vector((0, 1, 0))
-        layers = [(outline, y0), (outline, y1)]
-        if face:
-            layers = [(outline, y0), (outline, y1 - math.copysign(0.0003, y1 - y0)), (face, y1)]
-        for ring, y in layers:
-            verts.extend(o + t * u + n * v + side * y for u, v in ring)
-        e = b + k * (len(layers) - 1)
-        faces.extend((a + j, a + (j + 1) % k, a + k + (j + 1) % k, a + k + j) for a in range(b, e, k) for j in range(k))
-        if caps:
-            faces.extend((tuple(range(b, b + k)), tuple(range(e, e + k))))
+    def add(part, o, t, n, loops, closed=False):
+        """Skin over equally long loops [(outline, y)]; closed joins the last to the first, else caps."""
+        verts, faces = part
+        b, k, m = len(verts), len(loops[0][0]), len(loops)
+        for ring, y in loops:
+            verts.extend(o + t * u + n * v + Vector((0, y, 0)) for u, v in ring)
+        faces.extend((b + a * k + j, b + a * k + (j + 1) % k, b + (a + 1) % m * k + (j + 1) % k, b + (a + 1) % m * k + j)
+                     for a in range(m if closed else m - 1) for j in range(k))
+        if not closed:
+            faces.extend((tuple(range(b, b + k)), tuple(range(b + (m - 1) * k, b + m * k))))
 
     circle = lambda r, seg: [(r * math.cos(2 * math.pi * j / seg), r * math.sin(2 * math.pi * j / seg)) for j in range(seg)]
+
+    def outline(h, r, waist):
+        """Figure of eight around both rivets, counterclockwise from the lower waist."""
+        end = [(h + r * math.cos(a), r * math.sin(a)) for a in (math.radians(d) for d in range(-112, 113, 28))]
+        half = [(h / 2, -waist), (h * 0.66, -waist - 0.12 * (r - waist))] + end + [(h * 0.66, waist + 0.12 * (r - waist))]
+        return half + [(h - u, -v) for u, v in half]
+
     for i in range(links):
         a, b = (Vector((p[0], p[2], p[1])) for p in (pts[i], pts[(i + 1) % links]))
         t = (b - a).normalized()
         n = Vector((-t.z, 0, t.x)).normalized()
         h = (b - a).length
-        r = 0.0041
-        shape = [(r * math.cos(x), r * math.sin(x)) for x in (math.radians(d) for d in (75, 120, 160, 200, 240, 285))] + [(h / 2, -0.0031)]
-        shape += [(h - u, -v) for u, v in shape[:6]] + [(h / 2, 0.0031)]
-        inner, outer = (0.0012, 0.0020), (0.0021, 0.0029)
-        y0, y1 = outer if i % 2 else inner
-        face = [(h / 2 + (u - h / 2) * 0.93, v * 0.86) for u, v in shape]
-        add(a, t, n, shape, y0, y1, face=face)
-        add(a, t, n, shape, -y0, -y1, face=face)
-        add(a, t, n, circle(0.0038, 10), -0.0012, 0.0012, caps=False)
-        add(a, t, n, circle(0.0018, 8), -0.0032, 0.0032)
-    return mesh("chain", verts, faces, sharp=60)
+        for s in (1, -1):
+            if i % 2:
+                shape, face = outline(h, 0.0041, 0.0027), outline(h, 0.0037, 0.0023)
+                slot = []
+                for u, v in face:                  # slot points at the same bearing as the outline's
+                    c = math.atan2(v / 0.0010, (u - h / 2) / 0.0021)
+                    slot.append((h / 2 + 0.0021 * math.cos(c), 0.0010 * math.sin(c)))
+                add(outer, a, t, n, [(shape, s * 0.0021), (shape, s * 0.0026), (face, s * 0.0029), (slot, s * 0.0029), (slot, s * 0.0021)], closed=True)
+            else:
+                add(inner, a, t, n, [(outline(h, 0.0042, 0.0031), s * 0.0012), (outline(h, 0.0042, 0.0031), s * 0.0017), (outline(h, 0.0039, 0.0028), s * 0.0020)])
+            add(inner, a, t, n, [(circle(0.0020, 10), s * 0.0028), (circle(0.0020, 10), s * 0.0031), (circle(0.0016, 10), s * 0.0034),
+                                 (circle(0.0009, 10), s * 0.0034), (circle(0.0006, 10), s * 0.0031)])
+        add(inner, a, t, n, [(circle(0.0038, 14), -0.0012), (circle(0.0038, 14), 0.0012)])
+    return mesh("chainOuter", *outer, sharp=60), mesh("chainInner", *inner, sharp=60)
 
 
 # ---------------------------------------------------------------- build
@@ -173,7 +182,8 @@ def build(F, fuse, solid, gravel):
     tension, segs, starts, n = loop(deg)
     links = 2 * round(n / 2)
     print("CHAIN", links, "links, cage", deg, "deg, off by", round(n - links, 4))
-    out["steel"].append(chain(segs, links))
+    for look, ob in zip(("steel", "darkSteel"), chain(segs, links)):
+        out[look].append(ob)
 
     def phase(i, teeth):
         """Angle of a roller on wheel i: the first one after the chain touches it."""
