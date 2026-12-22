@@ -1,4 +1,4 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import { useDesignStore } from '../../state/designStore';
 import type { DecalLayer, ZoneId } from '../../state/types';
 import {
@@ -19,6 +19,8 @@ import { Slider } from '../ui/Slider';
 interface Props {
   layer: DecalLayer;
   zoneId: ZoneId;
+  /** The settings every layer has (colour, finish, blend), placed after the object's own. */
+  children: ReactNode;
 }
 
 type StyleKey = 'bold' | 'italic' | 'underline' | 'strikethrough';
@@ -34,7 +36,7 @@ function useFontOptions(): FontEntry[] {
 }
 
 
-export function DecalLayerEditor({ layer, zoneId }: Props) {
+export function DecalLayerEditor({ layer, zoneId, children }: Props) {
   const updateLayer = useDesignStore((s) => s.updateLayer);
   const t = useT();
   const fontOptions = useFontOptions();
@@ -117,23 +119,6 @@ export function DecalLayerEditor({ layer, zoneId }: Props) {
       />
       </div>
 
-      <div className="grid grid-cols-2 gap-x-3 items-end">
-        <ColorPicker
-          value={layer.outlineColor}
-          label={t('outline')}
-          onChange={(outlineColor) => updateLayer(zoneId, layer.id, { outlineColor })}
-      />
-        <Slider
-          label={t('width')}
-          unit="px"
-          min={0}
-          max={10}
-          step={0.5}
-          value={layer.outlineWidth}
-          onChange={(v) => updateLayer(zoneId, layer.id, { outlineWidth: v })}
-        />
-      </div>
-
       <Slider
         label={t('size')}
         unit="px"
@@ -161,6 +146,25 @@ export function DecalLayerEditor({ layer, zoneId }: Props) {
         value={layer.glyphRotation}
         onChange={(v) => updateLayer(zoneId, layer.id, { glyphRotation: v })}
       />
+
+      {children}
+
+      <div className="grid grid-cols-2 gap-x-3 items-end">
+        <ColorPicker
+          value={layer.outlineColor}
+          label={t('outline')}
+          onChange={(outlineColor) => updateLayer(zoneId, layer.id, { outlineColor })}
+      />
+        <Slider
+          label={t('width')}
+          unit="px"
+          min={0}
+          max={10}
+          step={0.5}
+          value={layer.outlineWidth}
+          onChange={(v) => updateLayer(zoneId, layer.id, { outlineWidth: v })}
+        />
+      </div>
     </div>
   );
 }
