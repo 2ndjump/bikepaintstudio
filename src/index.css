@@ -934,7 +934,7 @@ input[type="color"] { cursor: pointer; padding: 0; }
 
 /* The studio underneath: blurred like the video, sharpening during the flight;
    its panels come in towards the end. */
-[data-intro] main { filter: blur(4px); }
+[data-intro] main { filter: blur(1.5px); }
 [data-intro='flight'] main { filter: blur(0); transition: filter 2s ease 0.4s; }
 [data-intro] :is(.glass, .viewport-dock) { opacity: 0; }
 [data-intro='flight'] :is(.glass, .viewport-dock) { animation: intro-panels 0.8s ease 2.6s both; }
