@@ -223,7 +223,7 @@ class ZoneField:
         return out
 
 
-def cut_zones(ob, tubes, head_split):
+def cut_zones(ob, tubes, head_split, seat_split):
     """Re-tag the faces by zone, splitting every triangle the boundary crosses
     along the zero line of the two zones' score difference (linear along the
     edges): the boundary becomes a smooth polyline across the triangles."""
@@ -235,6 +235,14 @@ def cut_zones(ob, tubes, head_split):
     head = me.materials.find("headTube")
     rest = np.delete(sc, head, axis=1).min(axis=1)
     sc[:, head] = rest + np.array([head_split(c) for c in co])
+    # likewise the top tube at the seat tube: behind the line the top tube can't score
+    # better than the seat tube, ahead of it the seat tube no better than the top tube
+    top, seat = me.materials.find("topTube"), me.materials.find("seatTube")
+    for i, c in enumerate(co):
+        split = seat_split(c)
+        if split is not None:
+            t, s = sc[i, top], sc[i, seat]
+            sc[i, top], sc[i, seat] = max(t, s + split), max(s, t - split)
     lab = [int(z) for z in sc.argmin(axis=1)]
     cuts = {}
 
@@ -359,7 +367,7 @@ def export_variant(variant):
     frame, fork = fns["build"](voxel=VOXEL, fillet=FILLET, band=BAND, smooth=SMOOTH, melt=MELT)
     decimate(frame, FRAME_TRIS)
     decimate(fork, FORK_TRIS)
-    cut_zones(frame, fns["TUBES"], fns["head_split"])
+    cut_zones(frame, fns["TUBES"], fns["head_split"], fns["seat_split"])
     normals = {ob.name: SurfaceNormals(ob.data) for ob in (frame, fork)}
     paint_uvs(frame, fns["SECTIONS"])
     paint_uvs(fork, fns["SECTIONS"])

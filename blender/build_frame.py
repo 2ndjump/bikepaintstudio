@@ -237,6 +237,17 @@ def st_on(f):
     """Point on the (possibly cut-out) seat tube centreline at fraction f."""
     return st_cutout((f,), st_rear)[0]
 
+def seat_split(p):
+    """Signed distance of p behind the colour split between the top tube and the seat
+    tube: a line along the seat tube's front face, so the top tube's colour doesn't
+    wrap around the seat tube. None below the joint, where the split doesn't apply."""
+    d = p - BB
+    f = d.dot(st_dir) / ST_LEN
+    if f < 0.7:
+        return None
+    front = lerp_key(ST_R, f) * lerp_key(ST_WZ, f)
+    return front + 0.0015 - (p - st_on(min(f, 1))).dot(st_fwd)
+
 def frame_parts():
     parts = []
     # Head tube: tapered 1.5" -> 1 1/8", slight waist, extends a few mm past bearings.
@@ -561,6 +572,10 @@ def assign_zones(ob, zones, tubes):
             score = d - 0.5 * (rmin + rmax)
             if score < best and z != head:
                 best, bz = score, z
+        if bz in (zi.get("topTube"), zi.get("seatTube")):
+            split = seat_split(poly.center)
+            if split is not None:
+                bz = zi["seatTube" if split > 0 else "topTube"]
         idx[poly.index] = bz
     me.polygons.foreach_set("material_index", idx)
     me.update()

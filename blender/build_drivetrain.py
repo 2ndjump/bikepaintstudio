@@ -168,7 +168,7 @@ def build(F, fuse, solid, gravel):
     cogs = COGS[gravel]
     ry, cy = -RING_Y[gravel], -(COG_Y - COG_ON * COG_STEP)
     guide = (hub[0] + 0.012, hub[1] - 0.081)
-    out = {k: [] for k in ("carbon", "black", "alu", "steel", "darkSteel")}
+    out = {k: [] for k in ("carbon", "black", "alu", "steel", "darkSteel", "gunmetal")}
 
     # ---- chain: swing the cage (from 20 degrees forward) until an even number of links fits
     def loop(deg):
@@ -262,30 +262,92 @@ def build(F, fuse, solid, gravel):
         out["alu"].append(disc("pedalAxle", (end.x, end.z), 0.0052, *sorted((end.y + s * 0.0060, end.y + s * 0.0170)), 32))
     out["black"].append(disc("spindle", bb, 0.0119, ry - 0.0060, 0.0560, 48))
 
-    # ---- rear derailleur, mounted straight on the axle
+    # ---- rear derailleur, mounted straight on the axle: upper knuckle, a parallelogram of two
+    # links on four pins, lower knuckle with the cage pivot, and the cage around both pulleys
+    X1, up3 = Vector((1, 0, 0)), Vector((0, 0, 1))
+
+    def link(name, a, b, axis, w, t):
+        """Rounded plate from pivot a to pivot b; axis = pivot axis, w = half widths along it at
+        a and b, t = thickness. Returns (body, recess in its outer face)."""
+        e = b - a
+        L = e.length
+        e, ax = e / L, (axis - e * axis.dot(e) / L / L).normalized()
+        n = ax.cross(e)
+        if n.y > 0:
+            n = -n                                 # outwards, the drive side
+
+        def rings(inset, h0, h1):
+            out = []
+            for h in (h0, h1):
+                ring = []
+                for q in range(64):
+                    c, d = (math.copysign(abs(g(2 * math.pi * q / 64)) ** 0.5, g(2 * math.pi * q / 64)) for g in (math.cos, math.sin))
+                    k = (d + 1) / 2
+                    ring.append(a + e * (L / 2 + (L / 2 + 0.0050 - inset) * d) + ax * ((w[0] + (w[1] - w[0]) * k - inset) * c) + n * h)
+                out.append(ring)
+            return out
+        return solid(name, rings(0, -t / 2, t / 2)), solid(name + "Recess", rings(0.0042, t / 2 - 0.0007, t / 2 + 0.004))
+
+    def pin(o, axis, half):
+        """Pivot pin through o with a chamfered head at both ends."""
+        out["alu"].append(turned("pin", o, axis, [(0.0010, -half - 0.0009), (0.0020, -half - 0.0009), (0.0024, -half - 0.0005), (0.0024, half + 0.0005),
+                                                  (0.0020, half + 0.0009), (0.0010, half + 0.0009), (0.0008, half + 0.0004)], seg=24))
+
     y_out = -0.0790
-    down = Vector((1, 0, 0))
-    body = [cyl("knuckleB", None, X3(hub, y_out), 0.0140, 0.0050, edge=0.0015),
-            sweep("link", None, [X3(hub, y_out), X3((hub[0] - 0.010, hub[1] - 0.034), y_out), X3((guide[0] - 0.006, guide[1] + 0.014), y_out + 0.006),
-                                 X3(guide, -0.0640)], ((0, 0.0105), (0.45, 0.0125), (1, 0.0125)), wz_keys=((0, 0.50), (0.5, 0.75), (1, 0.8)),
-                  expo=2.8, n=50, ring=48, side=down),
-            cyl("knuckleP", None, X3(guide, (cy - 0.0085 - 0.0720) / 2), 0.0145, (0.0720 + cy - 0.0085) / 2, edge=0.0015)]
-    out["carbon"].append(fuse(F, "RearDerailleur", body, [cyl("cutAxle", None, X3(hub, y_out - 0.0052), 0.0070, 0.0014)], 9000, fillet=14, melt=4))
-    out["alu"].append(turned("hangerBolt", X3(hub, y_out - 0.0050), Vector((0, -1, 0)), [(0.0069, -0.0015), (0.0065, -0.0004), (0.0040, -0.0004), (0.0035, -0.0008), (0.0035, -0.0024)], hex_from=4))
-    # cage: a waisted plate on each side of the pulleys
+    A, B = X3((hub[0] - 0.0105, hub[1] - 0.0300), -0.0765), X3((guide[0] - 0.0060, guide[1] + 0.0150), -0.0690)   # outer link
+    inn = Vector((0, 0.0125, 0))                                                                                  # -> inner link
+    pax = Vector((-(B - A).z, 0, (B - A).x)).normalized()        # pivot axis: in the side plane, across the links
+    knuckle = [cyl("knuckleB", None, X3(hub, y_out), 0.0140, 0.0050, edge=0.0015),
+               sweep("neck", None, [X3(hub, y_out + 0.0005), X3((hub[0] - 0.0085, hub[1] - 0.0150), y_out + 0.0010), A + inn / 2 + Vector((0.0006, 0, 0.0030))],
+                     ((0, 0.0110), (1, 0.0115)), wy_keys=((0, 1.0), (1, 1.0)), wz_keys=((0, 0.40), (0.45, 0.46), (1, 0.80)), expo=3.2, n=40, ring=48, side=X1),
+               sweep("headB", None, [A + inn / 2 - pax * 0.0110, A + inn / 2 + pax * 0.0110], ((0, 0.0058),), wy_keys=((0, 1.55),), expo=3.0, n=16, ring=48)]
+    out["carbon"].append(fuse(F, "RearDerailleur", knuckle, [cyl("cutAxle", None, X3(hub, y_out - 0.0052), 0.0085, 0.0014)], 5000, voxel=0.0006, fillet=10, melt=3))
+    out["alu"].append(turned("hangerBolt", X3(hub, y_out - 0.0050), Vector((0, -1, 0)), [(0.0083, -0.0015), (0.0079, -0.0002), (0.0050, -0.0002), (0.0044, -0.0008), (0.0044, -0.0030)], hex_from=4))
+    for o, tag, t in ((Vector(), "Outer", 0.0034), (inn, "Inner", 0.0026)):
+        ob, recess = link("rdLink", A + o, B + o, pax, (0.0135, 0.0120), t)
+        out["gunmetal"].append(fuse(F, "rdLink" + tag, [ob], [recess], 2500 if tag == "Outer" else 900, voxel=0.0004, fillet=2, melt=2))
+        for p, w in ((A + o, 0.0135), (B + o, 0.0120)):
+            pin(p, pax, w)
+    # lower knuckle: a head between the links, running into the barrel with the cage spring
+    y0, y1 = -0.0725, cy - 0.0078
+    lower_k = [cyl("barrel", None, X3(guide, (y0 + y1) / 2), 0.0140, (y1 - y0) / 2, edge=0.0018),
+               sweep("headP", None, [B + inn / 2 - pax * 0.0095, B + inn / 2 + pax * 0.0095], ((0, 0.0056),), wy_keys=((0, 1.55),), expo=3.0, n=16, ring=48),
+               sweep("web", None, [B + inn / 2, X3(guide, (B + inn / 2).y)], ((0, 0.0100), (1, 0.0120)), wz_keys=((0, 0.75),), expo=3.0, n=16, ring=48, side=X1)]
+    grooves = [plate("groove", [polar(guide, 0.0170, 2 * math.pi * k / 64) for k in range(64)], y1 - 0.0036, y1 - 0.0026, (guide, 0.0132)),
+               cyl("cutCap", None, X3(guide, y0 - 0.0010), 0.0098, 0.0018)]
+    out["carbon"].append(fuse(F, "RearDerailleurP", lower_k, grooves, 5000, voxel=0.0005, fillet=8, melt=2))
+    out["gunmetal"].append(turned("pivotCap", X3(guide, y0), Vector((0, -1, 0)), [(0.0096, -0.0008), (0.0093, 0.0001), (0.0088, 0.0004), (0.0034, 0.0004), (0.0029, 0.0000), (0.0029, -0.0006)], hex_from=4))
+    # cage: plates running tangentially around both pulleys, the outer one with a window
     a = math.radians(deg - 90)
     e, f = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
     P = lambda u, v: (guide[0] + e[0] * u + f[0] * v, guide[1] + e[1] * u + f[1] * v)
-    cage = [P(0.0125 * math.cos(t), 0.0125 * math.sin(t)) for t in (math.radians(d) for d in range(60, 301, 15))]
-    cage += [P(0.036, -0.0065)] + [P(0.072 + 0.0115 * math.cos(t), 0.0115 * math.sin(t)) for t in (math.radians(d) for d in range(-120, 121, 15))] + [P(0.036, 0.0065)]
-    for d in (-0.0058, 0.0058):
-        out["black"].append(plate("cage", cage, cy + d - 0.0008, cy + d + 0.0008))
+
+    def cage_outline(r0, r1, waist, n=24):
+        ends = [[(c + r * math.cos(t), r * math.sin(t)) for t in (math.radians(lo + (hi - lo) * k / n) for k in range(n + 1))]
+                for c, r, lo, hi in ((0, r0, 75, 285), (0.072, r1, -105, 105))]
+        w = lambda k: (0.014 + 0.044 * k, waist + 0.0035 * abs(2 * k - 1) ** 2)
+        side = [w(k / 8) for k in range(9)]
+        return [P(u, v) for u, v in ends[0] + [(u, -v) for u, v in side] + ends[1] + side[::-1]]
+
+    def rounded(u, hw, hh, m=40):
+        return [P(u + math.copysign(abs(math.cos(t)) ** 0.6, math.cos(t)) * hw, math.copysign(abs(math.sin(t)) ** 0.6, math.sin(t)) * hh)
+                for t in (2 * math.pi * k / m for k in range(m))]
+    for d, tag in ((-0.0062, "Outer"), (0.0062, "Inner")):
+        y = cy + d
+        cuts = [plate("window", rounded(0.0375, 0.0130, 0.0042), y - 0.01, y + 0.01)]
+        if tag == "Outer":                         # shallow dish around the tension pulley's bolt
+            cuts.append(disc("dish", tension, 0.0085, y - 0.0050, y - 0.0006))
+        ob = plate("cagePlate", cage_outline(0.0165, 0.0150, 0.0082), y - 0.0011, y + 0.0011)
+        out["carbon"].append(fuse(F, "rdCage" + tag, [ob], cuts, 3000 if tag == "Outer" else 1500, voxel=0.0004, fillet=1, melt=1))
     for i, c in ((2, guide), (3, tension)):
-        out["black"].append(sprocket("pulley", c, PULLEY, cy, 0.0020, 0.0040, phase(i, PULLEY)))
-        out["alu"].append(disc("pulleyBolt", c, 0.0042, cy - 0.0072, cy + 0.0072, 24))
+        out["black"].append(sprocket("pulley", c, PULLEY, cy, 0.0022, 0.0060, phase(i, PULLEY)))
+        out["alu"].append(disc("pulleyBearing", c, 0.0068, cy - 0.0024, cy + 0.0024, 32))
+        out["black"].append(disc("pulleyAxle", c, 0.0036, cy - 0.0060, cy + 0.0060, 24))
+        out["alu"].append(turned("pulleyBolt", X3(c, cy + 0.0072), Vector((0, 1, 0)), [(0.0038, -0.0010), (0.0038, 0.0006), (0.0034, 0.0010), (0.0002, 0.0010)], seg=32))
+    out["alu"].append(turned("pulleyBolt", X3(tension, cy - 0.0068), Vector((0, -1, 0)), [(0.0046, -0.0004), (0.0046, 0.0010), (0.0041, 0.0015), (0.0024, 0.0015), (0.0021, 0.0011), (0.0021, -0.0002)], hex_from=4, seg=48))
 
     # ---- front derailleur: a polished cage around the chain where it leaves the big ring,
-    # tall in front and running out to a slim tail, hung on a small open parallelogram
+    # tall in front and running out to a slim tail, hung on two links from a motor housing beside the seat tube
     arc, LEN, W, TH = segs[0][0], 0.090, 0.0060, 0.0012
     ease = lambda x: (lambda x: x * x * (3 - 2 * x))(min(max(x, 0), 1))
     height = lambda u: 0.0062 + 0.0170 * (1 - u) ** 1.7 - 0.0110 * max(0, 1 - u / 0.14) ** 2
@@ -322,33 +384,50 @@ def build(F, fuse, solid, gravel):
     out["black"].append(mesh("fdSkid", [p for r in skid for p in r],
                              [(5 * a + b, 5 * a + (b + 1) % 5, 5 * a + 5 + (b + 1) % 5, 5 * a + 5 + b) for a in range(40) for b in range(5)] + [tuple(range(5)), tuple(range(200, 205))]))
 
-    roof = on_cage(0.50, height(0.50), 0)
-    low = [roof + Vector((0, y, z)) for y, z in ((-0.0020, 0.0060), (0.0105, 0.0045))]      # pivots: outer, inner link
-    swing = Vector((0, 0.0200, 0.0170))
+    roof = on_cage(0.46, height(0.46), 0)
+    low = [roof + Vector((0, y, z)) for y, z in ((-0.0030, 0.0062), (0.0095, 0.0050))]      # pivots: outer, inner link
+    swing = Vector((-0.0020, 0.0165, 0.0190))
     high = [p + swing for p in low]
-    z = high[1].z + 0.001
-    st = F["st_on"]((z - bb[1]) / F["st_dir"].z / F["ST_LEN"])
-    half = F["lerp_key"](F["ST_R"], 0.25) * F["lerp_key"](F["ST_WY"], 0.25)
-    X1 = Vector((1, 0, 0))
-    arm = [sweep("fdMount", None, [Vector((st.x + 0.002, -half + 0.003, z)), Vector((st.x + 0.008, -half - 0.007, z)), high[1] + Vector((0, 0.002, 0.001)), high[0] + Vector((0, -0.002, 0))],
-                 ((0, 0.0100), (0.4, 0.0085), (1, 0.0080)), wz_keys=((0, 0.70), (0.4, 0.50), (1, 0.42)), expo=3.2, n=40, ring=48, side=X1),
-           sweep("fdCarrier", None, [low[0] + Vector((0, -0.0025, -0.0010)), low[1] + Vector((0, 0.0025, 0))], ((0, 0.0075),), wz_keys=((0, 0.48),), expo=3.2, n=20, ring=48, side=X1),
-           sweep("fdFoot", None, [low[0] + Vector((0, 0.002, 0)), roof + Vector((0, 0, -0.0008))], ((0, 0.0065), (1, 0.0085)), wz_keys=((0, 0.5),), expo=3.2, n=16, ring=40, side=X1)]
-    out["carbon"].append(fuse(F, "FrontDerailleur", arm, [disc("cutNone", (roof.x, roof.z + 0.5), 0.004, -0.1, -0.09, 12)], 4000, fillet=4, melt=2))
-    for p, w0, w1, window in ((low[0], 0.0100, 0.0120, 0.60), (low[1], 0.0080, 0.0095, 0.45)):       # links
-        e, L = swing.normalized(), swing.length
-        flat = X1.cross(e)
-        rim = lambda k, a: (lambda c, d: (a * (w0 + (w1 - w0) * (d + 1) / 2) * c, L / 2 + a * (L / 2 + 0.0034) * d))(
-            *(math.copysign(abs(g(2 * math.pi * k / 48)) ** 0.5, g(2 * math.pi * k / 48)) for g in (math.cos, math.sin)))
-        v = [p + X1 * x + e * y + flat * h for a in (1, window) for h in (-0.0014, 0.0014) for x, y in (rim(k, a) for k in range(48))]
-        fc = []
-        for k in range(48):
-            n = (k + 1) % 48
-            fc += [(k, n, 48 + n, 48 + k), (96 + k, 96 + n, 144 + n, 144 + k), (k, n, 96 + n, 96 + k), (48 + k, 48 + n, 144 + n, 144 + k)]
-        out["black"].append(mesh("fdLink", v, fc))
-        for o, w in ((p, w0), (p + swing, w1)):    # pivot pins
-            out["alu"].append(turned("fdPin", o + X1 * (w + 0.0004), X1, [(0.0021, -2 * w - 0.0008), (0.0021, 0.0004), (0.0016, 0.0008), (0.0008, 0.0008)], seg=20))
-    out["alu"].append(turned("fdClamp", high[0] + Vector((0.0095, 0.0062, 0.0010)), X1, [(0.0050, -0.0060), (0.0050, 0.0030), (0.0044, 0.0036), (0.0026, 0.0036), (0.0023, 0.0032), (0.0023, 0.0010)], hex_from=4, seg=48))
+    # motor housing on the seat tube's drive side: a tapered block along the bike, over the links
+    zc = high[1].z + 0.0060
+    at = lambda z: F["st_on"]((z - bb[1]) / F["st_dir"].z / F["ST_LEN"])
+    st, fz = at(zc), (zc - bb[1]) / F["st_dir"].z / F["ST_LEN"]
+    half = F["lerp_key"](F["ST_R"], fz) * F["lerp_key"](F["ST_WY"], fz)
+    yi, yo_ = -half + 0.0010, high[0].y - 0.0035
+    mid, wide = (yi + yo_) / 2, abs(yi - yo_) / 2
+    x0, x1 = min(st.x - 0.0040, roof.x - 0.0240), roof.x + 0.0150
+    housing = [sweep("fdBody", None, [Vector((x0, mid, zc + 0.0030)), Vector(((x0 + x1) / 2, mid, zc + 0.0020)), Vector((x1, mid, zc - 0.0015))], ((0, wide),),
+                     wy_keys=((0, 0.80), (0.12, 0.96), (0.75, 1.0), (1, 0.82)), wz_keys=((0, 0.0095 / wide), (0.15, 0.0125 / wide), (0.7, 0.0115 / wide), (1, 0.0080 / wide)),
+                     expo=3.6, n=50, ring=64),
+               sweep("fdLug", None, [high[0] + X1 * -0.0085 + Vector((0, 0.0063, 0.0015)), high[0] + X1 * 0.0085 + Vector((0, 0.0063, 0.0015))],
+                     ((0, 0.0046),), wy_keys=((0, 2.0),), expo=3.0, n=12, ring=48),
+               sweep("fdMount", None, [Vector((st.x + 0.0020, -half + 0.0040, zc)), Vector((st.x + 0.0050, mid, zc))], ((0, 0.0110),), wz_keys=((0, 0.90),), expo=3.2, n=12, ring=48, side=X1)]
+    # parting line of the lid and a shallow panel on the outer face
+    seam = [plate("fdSeam", [(x0 + 0.0085 + dx, zc + dz) for dx, dz in ((0, -0.03), (0.0008, -0.03), (0.0008, 0.03), (0, 0.03))], yo_ - 0.004, yo_ + 0.0010),
+            sweep("fdPanel", None, [Vector(((x0 + x1) / 2 + 0.0040, yo_ - 0.0040, zc + 0.0012)), Vector(((x0 + x1) / 2 + 0.0040, yo_ + 0.0007, zc + 0.0012))], ((0, 0.0125),), wz_keys=((0, 0.46),), expo=4, n=6, ring=48, side=X1)]
+    out["carbon"].append(fuse(F, "FrontDerailleur", housing, seam, 6000, voxel=0.0005, fillet=6, melt=2))
+    foot = sweep("fdFoot", None, [roof + Vector((-0.0125, 0.0030, 0.0022)), roof + Vector((0.0125, 0.0030, 0.0022))], ((0, 0.0042),), wy_keys=((0, 2.1),), expo=3.0, n=12, ring=48)
+    ears = [sweep("fdEar", None, [p - X1 * 0.0070, p + X1 * 0.0070], ((0, 0.0034),), n=8, ring=32) for p in low]
+    out["carbon"].append(fuse(F, "fdBracket", [foot] + ears, [disc("cutNone", (roof.x, roof.z + 0.5), 0.004, -0.1, -0.09, 12)], 2500, voxel=0.0005, fillet=6, melt=2))
+    for p, q, w, tag in ((low[0], high[0], (0.0125, 0.0115), "Outer"), (low[1], high[1], (0.0110, 0.0110), "Inner")):
+        ob, recess = link("fdLink", q, p, X1, w[::-1], 0.0028)
+        out["gunmetal"].append(fuse(F, "fdLink" + tag, [ob], [recess], 1800, voxel=0.0004, fillet=2, melt=2))
+        pin(p, X1, w[0])
+        pin(q, X1, w[1])
+    # clamp band around the seat tube (its own section, a touch larger), closed by a bolt in front;
+    # the aero seat tube carries the housing on a bonded plate instead
+    if not F["AERO"]:
+        d = 0.0065 / F["ST_LEN"]
+        k = lambda keys: F["lerp_key"](F[keys], fz)
+        band = sweep("fdBand", None, [F["st_on"](fz - d), F["st_on"](fz + d)], ((0, k("ST_R") + 0.0010), (0.12, k("ST_R") + 0.0022), (0.88, k("ST_R") + 0.0022), (1, k("ST_R") + 0.0010)),
+                     wy_keys=((0, k("ST_WY")),), wz_keys=((0, k("ST_WZ")),), n=20, ring=96)
+        F["shade"](band)
+        band.data.set_sharp_from_angle(angle=math.radians(40))
+        out["black"].append(band)
+    # fixing bolt through the housing into the seat tube, and the two limit screws on top
+    out["alu"].append(turned("fdClamp", Vector((x0 + 0.0043, mid - wide * 0.90, zc + 0.0028)), Vector((0, -1, 0)), [(0.0036, -0.0030), (0.0036, 0.0008), (0.0031, 0.0013), (0.0021, 0.0013), (0.0018, 0.0009), (0.0018, -0.0006)], hex_from=4, seg=48))
+    for dx, dz in ((-0.0060, 0.0006), (0.0020, 0)):
+        out["alu"].append(turned("fdScrew", Vector((roof.x + dx, mid, zc + 0.0124 + dz)), up3, [(0.0022, -0.0030), (0.0022, 0.0006), (0.0018, 0.0010), (0.0012, 0.0010), (0.0010, 0.0006), (0.0010, -0.0002)], hex_from=4, seg=36))
 
     # ---- flat-mount brake calipers over the rotors: on the left chainstay and fork blade
     F["frame_parts"](), F["fork_parts"]()          # fills SECTIONS
