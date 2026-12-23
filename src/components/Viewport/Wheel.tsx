@@ -93,7 +93,7 @@ export function Wheel({ position, zone, tireWidth = 0.014, wheelRadius = 0.339, 
   const rimInner = Math.max(0.12, RIM_OUTER_RADIUS - rim.depth / 1000);
 
   return (
-    <group position={position} rotation={[Math.PI / 2, 0, 0]}>
+    <group name={`wheel:${zone}`} position={position} rotation={[Math.PI / 2, 0, 0]}>
       {/* name `zone:<id>` so the edit tool can raycast + drag decals here too. */}
       <mesh name={`zone:${zone}`} geometry={rimGeo} castShadow receiveShadow>
         <ZonePaintedMaterial zone={zone} side={THREE.DoubleSide} />
