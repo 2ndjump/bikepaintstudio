@@ -19,10 +19,10 @@ const BLENDER = process.env.BLENDER ?? 'C:/Program Files/Blender Foundation/Blen
 const TEMPLATES = path.resolve(import.meta.dirname, '../src/templates');
 const OUT = path.resolve(import.meta.dirname, '../public/assets');
 const PORT = 9340;
-const W = 960;
-const H = 540;
+const W = 1280;
+const H = 720;
 const FPS = 30;
-const BLUR = 4; // px at W
+const BLUR = 2.5; // px at W
 const SHOT = 126; // frames, including the dissolve into the next shot
 const DISSOLVE = 24;
 
