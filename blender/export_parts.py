@@ -5,7 +5,8 @@ Set VARIANTS in the exec globals to export a subset. Clears the scene; never sav
 
 Per GLB (same bike space as export_variants.py), one mesh per part and
 material, <part>_<material>, with <part> = cockpit, saddle, drivetrain (the app shows
-them separately) and <material> = a key of LOOKS.
+them separately) and <material> = a key of LOOKS. cockpit_barTape is a paint zone of the app
+and carries paint UVs like the frame's (export_variants.py).
 """
 import bpy, bmesh, math, os
 from mathutils import Vector
@@ -23,7 +24,8 @@ LOOKS = {
     "steel": ((0.82, 0.82, 0.83), 1.0, 0.20),         # chain and cassette
     "darkSteel": ((0.45, 0.45, 0.47), 1.0, 0.24),     # every other cog
     "gunmetal": ((0.19, 0.19, 0.20), 1.0, 0.42),      # brake lever blades
-    "tape": ((0.016, 0.016, 0.017), 0.0, 0.85),
+    "tape": ((0.016, 0.016, 0.017), 0.0, 0.85),       # hoods
+    "barTape": ((0.016, 0.016, 0.017), 0.0, 0.85),    # stand-in: the app paints it
 }
 
 
@@ -78,7 +80,29 @@ def bar(F, pts, a_keys, b_keys, n=260, ring=48, tape=None):
             x, y = F["superellipse"](th, a + g, b + g, 2.0)
             ps.append(p + chord * x + up * y)
         rings.append(ps)
-    return solid("bar", rings), c
+    ob = solid("bar", rings)
+    if tape:
+        tape_uvs(ob, rings, tape[1])
+    return ob, c
+
+
+def tape_uvs(ob, rings, s):
+    """Paint UVs on a tape half: u once around with the seam on the drop's inner flank,
+    v along the tape from the tops (0) to the bar end (1), by arc length."""
+    n, me = len(rings[0]), ob.data
+    mids = [sum(r, Vector()) / n for r in rings]
+    v = [0.0]
+    for a, b in zip(mids, mids[1:]):
+        v.append(v[-1] + (b - a).length)
+    k = int(len(rings) * 0.8)
+    seam = min(range(n), key=lambda j: s * rings[k][j].y)
+    uv = me.uv_layers.new(name="paint").data
+    for poly in me.polygons:
+        js = [(me.loops[li].vertex_index % n - seam) % n for li in poly.loop_indices]
+        wrap = max(js) - min(js) > n / 2
+        for li, j in zip(poly.loop_indices, js):
+            # V flipped for glTF, see export_variants.py
+            uv[li].uv = ((j + n if wrap and j < n / 2 else j) / n, 1 - v[me.loops[li].vertex_index // n] / v[-1])
 
 
 def fuse(F, name, parts, cuts, tris, **kw):
@@ -109,14 +133,14 @@ def cockpit(F, gravel):
             (reach + 0.014, w + 0.22 * flare, -0.048), (reach + 0.004, w + 0.55 * flare, -0.80 * drop),
             (reach - 0.032, w + 0.82 * flare, -0.97 * drop), (0.0, w + 0.93 * flare, -1.03 * drop),
             (-0.042, w + flare, -1.07 * drop)]
-    parts, cuts, ends, tapes = [], [], [], []
+    parts, cuts, ends, tapes, wraps = [], [], [], [], []
     for s in (1, -1):
         pts = [clamp + Vector((x, s * y, z)) for x, y, z in half]
         section = (((0, 0.0225), (0.22, 0.0215), (0.36, 0.0125), (1, 0.0119)),
                    ((0, 0.0115), (0.22, 0.0095), (0.36, 0.0125), (1, 0.0119)))
         ob, c = bar(F, pts, *section)
-        tapes.append(bar(F, pts, *section, n=420, ring=28, tape=(0.227, s))[0])
-        F["shade"](tapes[-1])
+        wraps.append(bar(F, pts, *section, n=420, ring=28, tape=(0.227, s))[0])
+        F["shade"](wraps[-1])
         parts.append(ob)
         d = (c[-1] - c[-3]).normalized()
         ends.append((c[-1], d))
@@ -196,7 +220,7 @@ def cockpit(F, gravel):
     tapes += [fuse(F, "LeverCovers", covers, notches, 5000, voxel=0.0005, fillet=2, melt=1),
               fuse(F, "ShiftPaddles", paddles, ribs, 9000, voxel=0.0004, fillet=1, melt=1)]
     F["shade"](blades[0]), F["shade"](blades[1])
-    return {"carbon": [carbon], "black": black, "alu": alu, "tape": tapes, "gunmetal": blades}
+    return {"carbon": [carbon], "black": black, "alu": alu, "tape": tapes, "barTape": wraps, "gunmetal": blades}
 
 
 # ---------------------------------------------------------------- saddle
@@ -294,7 +318,7 @@ def export_parts(variant):
     gltf_meshopt.EXP_FILTER_BITS = 16        # see export_variants.py
     path = os.path.join(OUT, f"parts_{variant}.glb")
     bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=True, export_yup=True,
-                              export_apply=True, export_normals=True, export_texcoords=False,
+                              export_apply=True, export_normals=True, export_texcoords=True,
                               export_materials='EXPORT', export_vertex_color='NONE', export_attributes=False,
                               export_animations=False, export_meshopt_compression_enable=True)
     return {"file": path, "bytes": os.path.getsize(path), "tris": {o.name: len(o.data.polygons) for o in out}}

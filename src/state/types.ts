@@ -7,7 +7,8 @@ export type ZoneId =
   | 'chainStays'
   | 'fork'
   | 'frontRim'
-  | 'rearRim';
+  | 'rearRim'
+  | 'barTape';
 
 export const ALL_ZONES: ZoneId[] = [
   'headTube',
@@ -19,13 +20,19 @@ export const ALL_ZONES: ZoneId[] = [
   'fork',
   'frontRim',
   'rearRim',
+  'barTape',
 ];
 
 export type RimZone = Extract<ZoneId, 'frontRim' | 'rearRim'>;
 
-/** Rim zones are edited in the wheel designer; all others belong to the frame. */
+/** Rim zones are edited in the wheel designer; all others on the bike. */
 export function isRimZone(z: ZoneId): z is RimZone {
   return z === 'frontRim' || z === 'rearRim';
+}
+
+/** Painted together as the frame: not the rims, nor the bar tape. */
+export function isFrameZone(z: ZoneId): boolean {
+  return !isRimZone(z) && z !== 'barTape';
 }
 
 export const ZONE_LABELS: Record<ZoneId, string> = {
@@ -38,6 +45,7 @@ export const ZONE_LABELS: Record<ZoneId, string> = {
   fork: 'Fork',
   frontRim: 'Front Rim',
   rearRim: 'Rear Rim',
+  barTape: 'Bar Tape',
 };
 
 export const ZONES_PARAMETRIC: ZoneId[] = [

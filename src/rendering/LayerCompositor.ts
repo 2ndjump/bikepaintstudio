@@ -71,6 +71,7 @@ export const ZONE_CANVAS_DIMS: Record<ZoneId, { w: number; h: number }> = {
   fork: { w: 256, h: 1024 },
   frontRim: { w: 2048, h: 128 },
   rearRim: { w: 2048, h: 128 },
+  barTape: { w: 256, h: 1024 },
 };
 
 const BLEND_MODE_MAP: Record<BlendMode, GlobalCompositeOperation> = {

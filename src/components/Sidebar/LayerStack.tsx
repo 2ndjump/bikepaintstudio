@@ -292,7 +292,9 @@ export function LayerStack() {
 
   const zoneName = isRimZone(activeZone)
     ? t(activeZone === 'frontRim' ? 'wheelFront' : 'wheelRear')
-    : ZONE_LABELS[activeZone];
+    : activeZone === 'barTape'
+      ? t('barTape')
+      : ZONE_LABELS[activeZone];
 
   return (
     <div className="space-y-3">

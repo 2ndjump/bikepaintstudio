@@ -85,6 +85,9 @@ export default function App() {
         <ZoneSelector columns={2} />
       </section>
       <section className="m3-section">
+        <ZoneSelector barTape />
+      </section>
+      <section className="m3-section">
         <DividerPanel />
       </section>
     </>

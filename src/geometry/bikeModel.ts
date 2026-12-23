@@ -14,7 +14,7 @@ import { setReflectionTubes } from '../rendering/selfReflection';
  * stay procedural (Wheel.tsx) so RimParams keep working.
  */
 
-export type FrameZone = Exclude<ZoneId, 'frontRim' | 'rearRim'>;
+export type FrameZone = Exclude<ZoneId, 'frontRim' | 'rearRim' | 'barTape'>;
 
 export const FRAME_ZONES: FrameZone[] = [
   'headTube',

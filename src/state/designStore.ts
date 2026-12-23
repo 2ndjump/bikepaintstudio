@@ -10,6 +10,7 @@ import {
   type Layer,
   type ZoneId,
   type ZoneState,
+  isFrameZone,
   makeDefaultZoneState,
 } from './types';
 import {
@@ -123,7 +124,8 @@ function migrateDesign(state: DesignState): DesignState {
   const zones = Object.fromEntries(
     ALL_ZONES.map((z) => {
       const src = legacy[z] ?? (z === 'fork' ? legacy.forkLegs ?? legacy.forkCrown : undefined);
-      return [z, migrateZone(src, '#cccccc')];
+      // Designs from before the bar tape was a zone keep it black.
+      return [z, migrateZone(src, z === 'barTape' ? DEFAULT_ZONE_COLORS.barTape : '#cccccc')];
     }),
   ) as Record<ZoneId, ZoneState>;
   return {
@@ -142,29 +144,25 @@ function migrateDesign(state: DesignState): DesignState {
   };
 }
 
-function isRimZone(z: ZoneId): boolean {
-  return z === 'frontRim' || z === 'rearRim';
-}
-
 /**
- * Apply a finish/colour change. Rim zones are independent (only that rim is
- * changed); frame zones are global — changing one updates the whole frame
- * (every non-rim zone) at once.
+ * Apply a finish/colour change. The rims and the bar tape are independent (only
+ * that zone is changed); frame zones are global — changing one updates the whole
+ * frame at once.
  */
-function applyFrameOrRim(
+function applyFrameOrOwn(
   zones: Record<ZoneId, ZoneState>,
   target: ZoneId,
   fn: (zone: ZoneState) => ZoneState,
 ): Record<ZoneId, ZoneState> {
-  if (isRimZone(target)) {
+  if (!isFrameZone(target)) {
     return { ...zones, [target]: fn(zones[target]) };
   }
   return Object.fromEntries(
-    (Object.keys(zones) as ZoneId[]).map((z) => [z, isRimZone(z) ? zones[z] : fn(zones[z])]),
+    (Object.keys(zones) as ZoneId[]).map((z) => [z, isFrameZone(z) ? fn(zones[z]) : zones[z]]),
   ) as Record<ZoneId, ZoneState>;
 }
 
-// All frame zones default to matte gray; rims default to matte black.
+// All frame zones default to matte gray; rims and bar tape to matte black.
 const DEFAULT_ZONE_COLORS: Record<ZoneId, string> = {
   headTube: '#888888',
   topTube: '#888888',
@@ -175,6 +173,7 @@ const DEFAULT_ZONE_COLORS: Record<ZoneId, string> = {
   fork: '#888888',
   frontRim: '#1a1a1a',
   rearRim: '#1a1a1a',
+  barTape: '#1a1a1a',
 };
 
 const DEFAULT_RIM: DesignState['rim'] = { depth: 50, width: 25, spokeCount: 20 };
@@ -242,14 +241,14 @@ export const useDesignStore = create<Store>((set, get) => {
 
     setActiveZone: (zone) => set({ activeZone: zone }),
 
-    // Finish + base/chameleon colours apply to the whole FRAME (all non-rim
-    // zones) at once; rim zones are changed individually. Per-zone layers stay
+    // Finish + base/chameleon colours apply to the whole FRAME (isFrameZone)
+    // at once; the other zones are changed individually. Per-zone layers stay
     // independent regardless.
     setFinish: (zone, finish) => {
       const history = recordHistory();
       set((s) => ({
         history,
-        zones: applyFrameOrRim(s.zones, zone, (z) => ({ ...z, finish })),
+        zones: applyFrameOrOwn(s.zones, zone, (z) => ({ ...z, finish })),
       }));
     },
 
@@ -257,7 +256,7 @@ export const useDesignStore = create<Store>((set, get) => {
       const history = recordHistory();
       set((s) => ({
         history,
-        zones: applyFrameOrRim(s.zones, zone, (z) => ({ ...z, baseColor: color })),
+        zones: applyFrameOrOwn(s.zones, zone, (z) => ({ ...z, baseColor: color })),
       }));
     },
 
@@ -274,7 +273,7 @@ export const useDesignStore = create<Store>((set, get) => {
       const history = recordHistory();
       set((s) => ({
         history,
-        zones: applyFrameOrRim(s.zones, zone, (z) => {
+        zones: applyFrameOrOwn(s.zones, zone, (z) => {
           const next = [...z.chameleonColors] as [string, string, string];
           next[index] = color;
           return { ...z, chameleonColors: next };

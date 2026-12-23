@@ -22,7 +22,7 @@ colour zones, and drag decals straight onto the model.
 ### Paint zones
 - Paint each part independently: the frame tubes, the fork, and each rim are
   separate zones (the frame shares one global base colour; the rims are their
-  own).
+  own). The bar tape has its own section and takes colours and layers too.
 - **Finishes:** matte, satin, glossy, metallic, and an iridescent chameleon
   finish.
 
