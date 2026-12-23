@@ -188,6 +188,36 @@ export type I18nKey =
   | 'tourWheels'
   | 'tourParts'
   | 'tourSave'
+  | 'sheetMenu'
+  | 'sheetAll'
+  | 'sheetFrame'
+  | 'sheetWheels'
+  | 'sheetBusy'
+  | 'sheetError'
+  | 'sheetFile'
+  | 'sheetTitle'
+  | 'sheetColors'
+  | 'sheetColorNote'
+  | 'sheetFlip'
+  | 'sheetImageColors'
+  | 'sheetDividerLine'
+  | 'sheetDividerShape'
+  | 'sheetDetails'
+  | 'sheetMatte'
+  | 'sheetSatin'
+  | 'sheetGlossy'
+  | 'sheetMetallic'
+  | 'sheetChameleon'
+  | 'viewRight'
+  | 'viewLeft'
+  | 'viewFrontSide'
+  | 'viewRearSide'
+  | 'viewFront'
+  | 'viewRear'
+  | 'viewTop'
+  | 'viewBottom'
+  | 'viewUpperHalf'
+  | 'viewLowerHalf'
   | 'startTagline'
   | 'startStudio'
   | 'startOver'
@@ -422,7 +452,37 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   tourLayers: { de: 'Muster, Text, Form oder Bild auf das gewählte Teil legen und am Rad zurechtziehen.', en: 'Put a pattern, text, shape or image on the selected part, then drag it into place on the bike.' },
   tourWheels: { de: 'Hier gestaltest du die Felgen.', en: 'Design the rims here.' },
   tourParts: { de: 'Sattel, Lenker und Antrieb ein- und ausblenden.', en: 'Show or hide saddle, handlebar and drivetrain.' },
-  tourSave: { de: 'Sichere dein Design hier als Datei oder exportiere ein PNG.', en: 'Save your design as a file here, or export a PNG.' },
+  tourSave: { de: 'Sichere dein Design hier als Datei oder exportiere ein PNG. Für den Lackierer gibt es ein PDF mit Ansichten, Farben und Finish.', en: 'Save your design as a file here, or export a PNG. For the painter there is a PDF with views, colours and finish.' },
+  sheetMenu: { de: 'PDF für den Lackierer', en: 'PDF for the painter' },
+  sheetAll: { de: 'Rahmen und Laufräder', en: 'Frame and wheels' },
+  sheetFrame: { de: 'Nur Rahmen', en: 'Frame only' },
+  sheetWheels: { de: 'Nur Laufräder', en: 'Wheels only' },
+  sheetBusy: { de: 'PDF wird erstellt', en: 'Creating the PDF' },
+  sheetError: { de: 'Das PDF konnte nicht erstellt werden.', en: 'The PDF could not be created.' },
+  sheetFile: { de: 'lackierblatt', en: 'paint-sheet' },
+  sheetTitle: { de: 'Lackierblatt', en: 'Paint sheet' },
+  sheetColors: { de: 'Farbübersicht', en: 'Colour overview' },
+  sheetColorNote: { de: 'HEX und RGB sind Bildschirmfarben. Die Farben immer individuell mit dem Lackierer abstimmen.', en: 'HEX and RGB are screen colours. Always agree the colours individually with the painter.' },
+  sheetFlip: { de: 'Farbwechsel', en: 'Colour flip' },
+  sheetImageColors: { de: 'Farben siehe Ansichten', en: 'colours: see the views' },
+  sheetDividerLine: { de: 'Divider, alles unter einer Linie', en: 'Divider, everything below a line' },
+  sheetDividerShape: { de: 'Divider, alles in einer Form', en: 'Divider, everything inside a shape' },
+  sheetDetails: { de: 'Details', en: 'Details' },
+  sheetMatte: { de: 'Matter Klarlack, kein Glanz.', en: 'Matte clear coat, no gloss.' },
+  sheetSatin: { de: 'Seidenmatter Klarlack, weicher Glanz.', en: 'Satin clear coat, soft sheen.' },
+  sheetGlossy: { de: 'Hochglänzender Klarlack.', en: 'High-gloss clear coat.' },
+  sheetMetallic: { de: 'Metallic-Basislack mit hochglänzendem Klarlack.', en: 'Metallic base coat under a high-gloss clear coat.' },
+  sheetChameleon: { de: 'Effektlack, die Farbe wechselt mit dem Blickwinkel. Die Grundfarbe darunter bestimmt die Helligkeit.', en: 'Effect paint, the colour changes with the viewing angle. The base colour underneath sets how light it is.' },
+  viewRight: { de: 'Rechts', en: 'Right' },
+  viewLeft: { de: 'Links', en: 'Left' },
+  viewFrontSide: { de: 'Schräg von vorn', en: 'Front three-quarter' },
+  viewRearSide: { de: 'Schräg von hinten', en: 'Rear three-quarter' },
+  viewFront: { de: 'Vorn', en: 'Front' },
+  viewRear: { de: 'Hinten', en: 'Rear' },
+  viewTop: { de: 'Oben', en: 'Top' },
+  viewBottom: { de: 'Unten', en: 'Bottom' },
+  viewUpperHalf: { de: 'Rechts, Ausschnitt oben', en: 'Right, upper section' },
+  viewLowerHalf: { de: 'Rechts, Ausschnitt unten', en: 'Right, lower section' },
   startTagline: { de: 'Gestalte die Lackierung deines Rads in 3D.', en: 'Design your bike’s paint job in 3D.' },
   startStudio: { de: 'Studio starten', en: 'Start the studio' },
   startOver: { de: 'Neu starten', en: 'Start over' },

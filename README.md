@@ -28,6 +28,11 @@ colour zones, and drag decals straight onto the model.
 - The "?" at the end of the toolbar walks through the controls (texts in
   `src/i18n/strings.ts`, steps in `src/components/Toolbar/HelpTour.tsx`).
 
+### Painter's PDF
+- "…" menu: frame and wheels, frame only or wheels only. Views from all sides,
+  close-ups per part, colours (HEX/RGB), finish and the build-up of each part
+  (`src/export`).
+
 ### Paint zones
 - Paint each part independently: the frame tubes, the fork, and each rim are
   separate zones (the frame shares one global base colour; the rims are their
