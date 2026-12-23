@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { HexColorPicker, HexColorInput } from 'react-colorful';
 import { useUIStore } from '../../state/uiStore';
@@ -24,7 +24,6 @@ interface Props {
 }
 
 const POPOVER_WIDTH = 208; // matches w-52
-const POPOVER_MAX_HEIGHT = 260; // hue picker + hex field + recent swatches
 
 export function ColorPicker({
   value,
@@ -41,25 +40,39 @@ export function ColorPicker({
   const [coords, setCoords] = useState<{ top: number; left: number }>({ top: 0, left: 0 });
   const triggerRef = useRef<HTMLDivElement>(null);
   const popRef = useRef<HTMLDivElement>(null);
+  /** Last colour picked since the popover opened. */
+  const picked = useRef<string | null>(null);
   const palette = useUIStore((s) => s.palette);
+  const recent = useUIStore((s) => s.recentColors);
+  const recentColors = recent.filter((c) => !palette.some((p) => p.toLowerCase() === c));
   const t = useT();
 
   // The popover is portalled to <body> with position:fixed so it escapes the
   // sidebar's overflow clipping. Position it from the trigger rect, flipping to
   // the left / above when it would run past the viewport edge.
-  function place() {
+  useLayoutEffect(() => {
     const el = triggerRef.current;
-    if (!el) return;
+    if (!open || !el || !popRef.current) return;
+    const height = popRef.current.offsetHeight;
     const rect = el.getBoundingClientRect();
     let left = rect.left;
     if (left + POPOVER_WIDTH > window.innerWidth - 8) left = rect.right - POPOVER_WIDTH;
     left = Math.max(8, left);
     let top = rect.bottom + 4;
-    if (top + POPOVER_MAX_HEIGHT > window.innerHeight - 8) {
-      top = Math.max(8, rect.top - POPOVER_MAX_HEIGHT - 4);
+    if (top + height > window.innerHeight - 8) {
+      top = Math.max(8, rect.top - height - 4);
     }
     setCoords({ top, left });
-  }
+  }, [open]);
+
+  // A colour counts as used once the popover closes, not at every step of a drag.
+  useEffect(() => {
+    if (!open) return;
+    return () => {
+      if (picked.current) useUIStore.getState().addRecentColor(picked.current);
+      picked.current = null;
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -84,13 +97,31 @@ export function ColorPicker({
   }, [open]);
 
   function toggle() {
-    if (!open) place();
     setOpen((v) => !v);
   }
 
   function commit(color: string) {
     onChange(color);
+    if (!onConfirm) picked.current = color;
   }
+
+  const swatches = (colors: string[]) => (
+    <div className="flex flex-wrap gap-1">
+      {colors.map((c) => (
+        <button
+          key={c}
+          type="button"
+          onClick={() => {
+            commit(c);
+            if (!onConfirm) setOpen(false);
+          }}
+          title={c}
+          className="h-5 w-5 rounded-md border border-black/15 hover:scale-110 transition-transform"
+          style={{ backgroundColor: c }}
+        />
+      ))}
+    </div>
+  );
 
   return (
     <div ref={triggerRef} className="relative">
@@ -151,21 +182,14 @@ export function ColorPicker({
                 <div className="m3-section-title mb-1">
                   {t('palette')}
                 </div>
-                <div className="flex flex-wrap gap-1">
-                  {palette.map((c) => (
-                    <button
-                      key={c}
-                      type="button"
-                      onClick={() => {
-                        commit(c);
-                        setOpen(false);
-                      }}
-                      title={c}
-                      className="h-5 w-5 rounded-md border border-black/15 hover:scale-110 transition-transform"
-                      style={{ backgroundColor: c }}
-                    />
-                  ))}
-                </div>
+                {swatches(palette)}
+              </div>
+            )}
+
+            {recentColors.length > 0 && (
+              <div>
+                <div className="m3-section-title mb-1">{t('recentColors')}</div>
+                {swatches(recentColors)}
               </div>
             )}
 

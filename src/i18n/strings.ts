@@ -27,6 +27,7 @@ export type I18nKey =
   | 'palette'
   | 'removeColor'
   | 'paletteEmpty'
+  | 'recentColors'
   | 'paintFinish'
   | 'baseColor'
   | 'finishMatte'
@@ -260,6 +261,7 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   hasLayers: { de: 'Ebenen vorhanden', en: 'Has layers' },
   palette: { de: 'Palette', en: 'Palette' },
   removeColor: { de: 'Entfernen', en: 'Remove' },
+  recentColors: { de: 'Zuletzt genutzt', en: 'Recently used' },
   paletteEmpty: { de: 'Noch keine Farben', en: 'No colours yet' },
   paintFinish: { de: 'Lack-Finish', en: 'Paint Finish' },
   baseColor: { de: 'Grundfarbe', en: 'Base Color' },
