@@ -22,7 +22,7 @@ const PORT = 9340;
 const W = 1280;
 const H = 720;
 const FPS = 30;
-const BLUR = 2.5; // px at W
+const BLUR = 1; // px at W
 const SHOT = 126; // frames, including the dissolve into the next shot
 const DISSOLVE = 24;
 
