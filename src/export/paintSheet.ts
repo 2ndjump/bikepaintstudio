@@ -104,11 +104,21 @@ export async function exportPaintSheet(scope: SheetScope, onProgress: (done: num
   y += 5;
   if (scope !== 'frame') {
     doc.text(`${t('rims')}: ${t('depth')} ${rim.depth} mm, ${t('width')} ${rim.width} mm, ${rim.spokeCount} ${t('spokes')}`, M, y);
-    y += 5;
   }
-  font(8.5, false, true);
-  doc.text(wrap(t('sheetColorNote'), INNER), M, y);
-  y += LINE;
+  // The colour warning: a red box beside the title.
+  const boxX = 114;
+  font(10, true);
+  const note = wrap(t('sheetColorNote'), W - M - boxX - 8);
+  const boxH = note.length * LINE + 5;
+  const thin = doc.getLineWidth();
+  doc.setFillColor(255, 214, 214);
+  doc.setDrawColor(220, 0, 20);
+  doc.setLineWidth(1);
+  doc.rect(boxX + 0.5, M + 0.5, W - M - boxX - 1, boxH - 1, 'FD');
+  doc.setLineWidth(thin);
+  doc.setTextColor(0);
+  doc.text(note, boxX + 4, M + 5.8);
+  y = M + Math.max(boxH, 18) + 5;
   const [hero, ...rest] = images;
   image(hero, M, y, INNER);
   y += (INNER * SHOT_H) / SHOT_W + 6;
