@@ -38,6 +38,7 @@ export function HelpTour() {
       ...(galleryOpen ? [{ target: 'templates', title: 'templates', text: 'tourTemplates' } as const] : []),
       { target: 'paint', title: 'tourPaint', text: 'tourPaintText', beside: true },
       { target: 'zones', title: 'tourZones', text: 'tourZonesText', beside: true },
+      { target: 'dividers', title: 'dividers', text: 'tourDividers', beside: true },
       { target: 'layers', title: 'layers', text: 'tourLayers', beside: true },
       { target: 'wheels', title: 'modeWheels', text: 'tourWheels' },
       { target: 'parts', title: 'parts', text: 'tourParts' },
@@ -89,7 +90,8 @@ function TourCard({ steps, onClose }: { steps: Step[]; onClose: () => void }) {
       const maxX = innerWidth - c.offsetWidth - GAP;
       const maxY = innerHeight - c.offsetHeight - GAP;
       let x = (innerWidth - c.offsetWidth) / 2;
-      let y = maxY;
+      // No target: under the toolbar, clear of the templates at the bottom.
+      let y = document.querySelector('.toolbar')!.getBoundingClientRect().bottom + GAP;
       ring.current!.hidden = !r;
       if (r) {
         ring.current!.style.cssText = `left:${r.left - PAD}px;top:${r.top - PAD}px;width:${r.width + 2 * PAD}px;height:${r.height + 2 * PAD}px`;

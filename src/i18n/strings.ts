@@ -182,6 +182,7 @@ export type I18nKey =
   | 'tourPaintText'
   | 'tourZones'
   | 'tourZonesText'
+  | 'tourDividers'
   | 'tourLayers'
   | 'tourWheels'
   | 'tourParts'
@@ -415,6 +416,7 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   tourPaintText: { de: 'Gilt für den ganzen Rahmen.', en: 'Applies to the whole frame.' },
   tourZones: { de: 'Einzelne Teile', en: 'Single parts' },
   tourZonesText: { de: 'Wähle ein Teil hier oder direkt am Rad. Das Farbfeld färbt nur dieses Teil.', en: 'Select a part here or on the bike. Its swatch colours only that part.' },
+  tourDividers: { de: 'Färben alles unter einer Linie oder in einer Form, quer über alle Teile. Mit + anlegen, dann die Griffe am Rad ziehen.', en: 'Colour everything below a line or inside a shape, across all parts. Add one with +, then drag its handles on the bike.' },
   tourLayers: { de: 'Muster, Text, Form oder Bild auf das gewählte Teil legen und am Rad zurechtziehen.', en: 'Put a pattern, text, shape or image on the selected part, then drag it into place on the bike.' },
   tourWheels: { de: 'Hier gestaltest du die Felgen.', en: 'Design the rims here.' },
   tourParts: { de: 'Sattel, Lenker und Antrieb ein- und ausblenden.', en: 'Show or hide saddle, handlebar and drivetrain.' },
