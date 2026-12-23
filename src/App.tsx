@@ -87,7 +87,7 @@ export default function App() {
       <section className="m3-section">
         <ZoneSelector barTape />
       </section>
-      <section className="m3-section">
+      <section data-tour="dividers" className="m3-section">
         <DividerPanel />
       </section>
     </>
