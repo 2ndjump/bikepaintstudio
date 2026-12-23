@@ -8,11 +8,13 @@ import { BikeParts } from './BikeParts';
 import { BACKDROP_COLOR, FLOOR_Y, FloorShadow, StudioEnvironment } from './StudioEnvironment';
 import { DividerHandles } from './DividerHandles';
 import { EditControls } from './EditControls';
+import { IntroFlight } from './IntroFlight';
 import { LayerGizmo } from './LayerGizmo';
 import { ZoneHighlight } from './ZoneHighlight';
 import { Turntable } from './Turntable';
 import { Wheel } from './Wheel';
 import { WheelStage } from './WheelStage';
+import { START_POSITION, START_TARGET } from './startView';
 import { useUIStore } from '../../state/uiStore';
 import { isRimZone } from '../../state/types';
 import { useBikeModel } from '../../geometry/bikeModel';
@@ -189,13 +191,15 @@ function Bike() {
 
 export function Viewport() {
   const wheelMode = useDesignStore((s) => isRimZone(s.activeZone));
+  const intro = useUIStore((s) => s.intro);
 
   return (
     <div className="relative w-full h-full">
       <Canvas
         shadows
-        // Straight at the back wall; the bike's start angle gives the 3/4 view.
-        camera={{ position: [0.09, 0.75, 2.48], fov: 33 }}
+        // Behind the start page's video the studio only draws when something changes.
+        frameloop={intro === 'start' ? 'demand' : 'always'}
+        camera={{ position: START_POSITION.toArray(), fov: 33 }}
         gl={{
           antialias: true,
           preserveDrawingBuffer: true,
@@ -218,6 +222,7 @@ export function Viewport() {
         <EditControls />
         <Suspense fallback={<ModelLoading />}>
           <Bike />
+          <IntroFlight />
         </Suspense>
         <PostEffects />
 
@@ -226,6 +231,7 @@ export function Viewport() {
             rotate-drag spins the bike instead (Turntable). */}
         <OrbitControls
           makeDefault
+          enabled={intro === 'studio'}
           // The wheel designer turns the wheel on drag instead; only zoom stays.
           enablePan={!wheelMode}
           enableRotate={!wheelMode}
@@ -235,7 +241,7 @@ export function Viewport() {
           maxAzimuthAngle={0}
           minPolarAngle={0.9}
           maxPolarAngle={1.62}
-          target={[0.09, 0.32, 0]}
+          target={START_TARGET}
           // Swap drag/turn: left mouse pans (drag), right mouse rotates (turn).
           mouseButtons={{
             LEFT: THREE.MOUSE.PAN,
