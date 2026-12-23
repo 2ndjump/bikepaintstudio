@@ -77,11 +77,11 @@ export default function App() {
       <section className="m3-section">
         <VariantPicker />
       </section>
-      <section className="m3-section space-y-3">
+      <section data-tour="paint" className="m3-section space-y-3">
         <FinishPicker />
         <PalettePanel />
       </section>
-      <section className="m3-section">
+      <section data-tour="zones" className="m3-section">
         <ZoneSelector columns={2} />
       </section>
       <section className="m3-section">
@@ -99,7 +99,7 @@ export default function App() {
       <div className="flex flex-col h-full w-full">
         <Toolbar />
         <div className="flex-1 flex flex-col min-h-0 overflow-y-auto">
-          <main className="relative w-full shrink-0 min-h-[55vh]">
+          <main data-tour="view" className="relative w-full shrink-0 min-h-[55vh]">
             <Viewport />
           </main>
           <div className="mx-3 mt-3">
@@ -107,7 +107,7 @@ export default function App() {
           </div>
           <div className="glass m-3 p-3">
             {paintSections}
-            <section className="m3-section">
+            <section data-tour="layers" className="m3-section">
               <LayerStack />
             </section>
           </div>
@@ -135,13 +135,13 @@ export default function App() {
 
       <aside data-overlay="left" className="glass glass-panel left-[var(--glass-gap)]">
         {paintSections}
-        <section className="m3-section lg:hidden">
+        <section data-tour="layers" className="m3-section lg:hidden">
           <LayerStack />
         </section>
       </aside>
 
       <aside data-overlay="right" className="glass glass-panel right-[var(--glass-gap)] hidden lg:block">
-        <section className="m3-section">
+        <section data-tour="layers" className="m3-section">
           <LayerStack />
         </section>
       </aside>

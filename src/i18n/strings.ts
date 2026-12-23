@@ -169,6 +169,23 @@ export type I18nKey =
   | 'layerEditHint'
   | 'layerName'
   | 'zoneClickHint'
+  | 'tour'
+  | 'tourClose'
+  | 'tourBack'
+  | 'tourNext'
+  | 'tourDone'
+  | 'tourView'
+  | 'tourViewMouse'
+  | 'tourViewTouch'
+  | 'tourTemplates'
+  | 'tourPaint'
+  | 'tourPaintText'
+  | 'tourZones'
+  | 'tourZonesText'
+  | 'tourLayers'
+  | 'tourWheels'
+  | 'tourParts'
+  | 'tourSave'
   | 'startTagline'
   | 'startStudio'
   | 'startOver'
@@ -385,6 +402,23 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   layerName: { de: 'Name', en: 'Name' },
   zoneClickHint: { de: 'Tipp: Klicke ein Rahmenteil im Bild an, um es auszuwählen.', en: 'Tip: click a part of the frame to select it.' },
   handleRotate: { de: 'Drehen (Shift: 15°-Schritte)', en: 'Rotate (Shift: 15° steps)' },
+  tour: { de: 'Kurze Tour', en: 'Quick tour' },
+  tourClose: { de: 'Tour beenden', en: 'End tour' },
+  tourBack: { de: 'Zurück', en: 'Back' },
+  tourNext: { de: 'Weiter', en: 'Next' },
+  tourDone: { de: 'Fertig', en: 'Done' },
+  tourView: { de: 'Ansicht', en: 'View' },
+  tourViewMouse: { de: 'Rechte Maustaste dreht, linke verschiebt, Mausrad zoomt.', en: 'Right button turns, left button moves, wheel zooms.' },
+  tourViewTouch: { de: 'Ein Finger dreht, zwei Finger zoomen.', en: 'One finger turns, two fingers zoom.' },
+  tourTemplates: { de: 'Such dir eine aus und bau sie um. Sie ersetzt dein aktuelles Design.', en: 'Pick one and change it. It replaces your current design.' },
+  tourPaint: { de: 'Farbe und Lack', en: 'Colour and finish' },
+  tourPaintText: { de: 'Gilt für den ganzen Rahmen.', en: 'Applies to the whole frame.' },
+  tourZones: { de: 'Einzelne Teile', en: 'Single parts' },
+  tourZonesText: { de: 'Wähle ein Teil hier oder direkt am Rad. Das Farbfeld färbt nur dieses Teil.', en: 'Select a part here or on the bike. Its swatch colours only that part.' },
+  tourLayers: { de: 'Muster, Text, Form oder Bild auf das gewählte Teil legen und am Rad zurechtziehen.', en: 'Put a pattern, text, shape or image on the selected part, then drag it into place on the bike.' },
+  tourWheels: { de: 'Hier gestaltest du die Felgen.', en: 'Design the rims here.' },
+  tourParts: { de: 'Sattel, Lenker und Antrieb ein- und ausblenden.', en: 'Show or hide saddle, handlebar and drivetrain.' },
+  tourSave: { de: 'Beim Neuladen ist dein Design weg. Sichere es hier als Datei oder exportiere ein PNG.', en: 'Reloading the page clears your design. Save it as a file here, or export a PNG.' },
   startTagline: { de: 'Gestalte die Lackierung deines Rads in 3D.', en: 'Design your bike’s paint job in 3D.' },
   startStudio: { de: 'Studio starten', en: 'Start the studio' },
   startOver: { de: 'Neu starten', en: 'Start over' },

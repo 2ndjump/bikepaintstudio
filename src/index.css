@@ -177,6 +177,27 @@ canvas {
 }
 .toolbar:not(.toolbar-floating) { position: relative; z-index: 10; border-radius: 0; padding-top: 0.4rem; padding-bottom: 0.4rem; }
 
+/* Phones: tight enough that undo/redo and the right-hand buttons share a row. */
+.toolbar:not(.toolbar-floating) .history-btn { width: 2.25rem; }
+.toolbar:not(.toolbar-floating) > :last-child { gap: 0.25rem; }
+.toolbar:not(.toolbar-floating) > :last-child .m3-btn-sm { padding: 0 0.45rem; }
+.toolbar:not(.toolbar-floating) > :last-child .m3-seg { padding: 0 0.45rem; }
+
+/* Tour ("?" in the top bar): a ring around the explained control that dims the
+   rest without blocking it, and the card with the text. */
+.tour-ring {
+  position: fixed;
+  z-index: 60;
+  border-radius: var(--glass-radius);
+  border: 2px solid #3f7078;
+  box-shadow: 0 0 0 200vmax rgba(18, 28, 48, 0.32);
+  pointer-events: none;
+}
+.tour-card { position: fixed; z-index: 61; width: 17rem; max-width: calc(100vw - 28px); padding: 0.875rem; }
+.tour-card h2 { padding-right: 1.75rem; font-size: 0.9375rem; font-weight: 600; }
+.tour-card p { margin-top: 0.3rem; font-size: 0.8125rem; line-height: 1.45; color: var(--md-on-surface-variant); }
+.tour-close { position: absolute; top: 0.5rem; right: 0.5rem; }
+
 /* Drop-down of the toolbar's "…" button. */
 .more-menu {
   position: absolute;

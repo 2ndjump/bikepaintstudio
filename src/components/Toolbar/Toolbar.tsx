@@ -3,6 +3,7 @@ import { loadDesignFile, startOver, useDesignStore, type DesignFile } from '../.
 import { isRimZone, type DesignState } from '../../state/types';
 import { useUIStore, type BikePart, type Lang } from '../../state/uiStore';
 import { useT } from '../../i18n/useT';
+import { HelpTour } from './HelpTour';
 import { ModeTabs } from './ModeTabs';
 
 /** Minimal shape of the File System Access API's save picker (not in lib.dom). */
@@ -153,7 +154,9 @@ export function Toolbar({ floating = false }: { floating?: boolean }) {
       </div>
 
       <div className="flex-1 flex items-center justify-end gap-2 min-w-max">
-        <PartsMenu />
+        <div data-tour="parts">
+          <PartsMenu />
+        </div>
         <SegmentedControl>
           {langOptions.map((l) => (
             <SegmentButton key={l} active={lang === l} onClick={() => setLang(l)}>
@@ -162,43 +165,46 @@ export function Toolbar({ floating = false }: { floating?: boolean }) {
           ))}
         </SegmentedControl>
 
-        <DropMenu
-          title={t('more')}
-          className="m3-btn-tonal"
-          icon={
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <circle cx="5" cy="12" r="2" />
-              <circle cx="12" cy="12" r="2" />
-              <circle cx="19" cy="12" r="2" />
-            </svg>
-          }
-        >
-          {(close) => (
-            <>
-              <button
-                role="menuitemcheckbox"
-                aria-checked={galleryOpen}
-                className="menu-item"
-                onClick={() => {
-                  setGalleryOpen(!galleryOpen);
-                  close();
-                }}
-              >
-                {t('templates')}
-                {galleryOpen && <span aria-hidden="true">✓</span>}
-              </button>
-              <button role="menuitem" className="menu-item" onClick={() => { close(); exportPNG(); }}>
-                {t('pngExport')}
-              </button>
-              <button role="menuitem" className="menu-item" onClick={() => { close(); exportJSON(); }}>
-                {t('save')}
-              </button>
-              <button role="menuitem" className="menu-item" onClick={() => { close(); importJSON(); }}>
-                {t('load')}
-              </button>
-            </>
-          )}
-        </DropMenu>
+        <div data-tour="more">
+          <DropMenu
+            title={t('more')}
+            className="m3-btn-tonal"
+            icon={
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="5" cy="12" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="19" cy="12" r="2" />
+              </svg>
+            }
+          >
+            {(close) => (
+              <>
+                <button
+                  role="menuitemcheckbox"
+                  aria-checked={galleryOpen}
+                  className="menu-item"
+                  onClick={() => {
+                    setGalleryOpen(!galleryOpen);
+                    close();
+                  }}
+                >
+                  {t('templates')}
+                  {galleryOpen && <span aria-hidden="true">✓</span>}
+                </button>
+                <button role="menuitem" className="menu-item" onClick={() => { close(); exportPNG(); }}>
+                  {t('pngExport')}
+                </button>
+                <button role="menuitem" className="menu-item" onClick={() => { close(); exportJSON(); }}>
+                  {t('save')}
+                </button>
+                <button role="menuitem" className="menu-item" onClick={() => { close(); importJSON(); }}>
+                  {t('load')}
+                </button>
+              </>
+            )}
+          </DropMenu>
+        </div>
+        <HelpTour />
       </div>
     </header>
   );
