@@ -261,11 +261,10 @@ function PartsMenu() {
       {/* Stays open on a pick, so several can be ticked in one go. */}
       {() =>
         items.map((p) => (
-          <button key={p} role="menuitemcheckbox" aria-checked={parts[p]} className="menu-item menu-check" onClick={() => togglePart(p)}>
-            <span className="menu-check-box" aria-hidden="true">
-              {parts[p] && '✓'}
-            </span>
+          <button key={p} role="menuitemcheckbox" aria-checked={parts[p]} className="menu-item" onClick={() => togglePart(p)}>
             {t(p)}
+            {/* Hidden rather than left out, so the open menu keeps its width. */}
+            <span className={parts[p] ? '' : 'invisible'} aria-hidden="true">✓</span>
           </button>
         ))
       }
