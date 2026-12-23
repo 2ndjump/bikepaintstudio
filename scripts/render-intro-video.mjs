@@ -1,6 +1,7 @@
 // Renders the start page's background video (public/assets/intro.mp4) and its
 // poster (intro.webp) in the running app: camera moves around the complete bikes
-// of a few templates, dissolving into each other, looping.
+// of a few templates, dissolving into each other, looping, with a
+// light blur baked in.
 //
 //   npm run dev        (then, in a second terminal)
 //   node scripts/render-intro-video.mjs [dev-server-url]
@@ -18,9 +19,10 @@ const BLENDER = process.env.BLENDER ?? 'C:/Program Files/Blender Foundation/Blen
 const TEMPLATES = path.resolve(import.meta.dirname, '../src/templates');
 const OUT = path.resolve(import.meta.dirname, '../public/assets');
 const PORT = 9340;
-const W = 1920;
-const H = 1080;
+const W = 2560;
+const H = 1440;
 const FPS = 30;
+const BLUR = 1.5; // px at W
 const SHOT = 126; // frames, including the dissolve into the next shot
 const DISSOLVE = 24;
 
@@ -87,7 +89,7 @@ try {
     window.__store = await import(url('/src/state/designStore.ts'));
     const { useUIStore } = await import(url('/src/state/uiStore.ts'));
     useUIStore.setState({ capturing: true, parts: { saddle: true, cockpit: true, drivetrain: true } });
-    // The dissolves happen on this canvas.
+    // The blur and the dissolves happen on this canvas.
     const out = Object.assign(document.createElement('canvas'), { width: ${W}, height: ${H} });
     const ctx = out.getContext('2d');
     const kept = {};
@@ -114,7 +116,10 @@ try {
         kept[under].close();
       }
       ctx.globalAlpha = alpha;
-      ctx.drawImage(st.gl.domElement, 0, 0);
+      ctx.filter = 'blur(${BLUR}px)';
+      // Slightly larger than the frame: the blur would fade its edges out.
+      ctx.drawImage(st.gl.domElement, -${3 * BLUR}, -${3 * BLUR}, ${W + 6 * BLUR}, ${H + 6 * BLUR});
+      ctx.filter = 'none';
       if (keep) kept[keep] = await createImageBitmap(out);
       return out.toDataURL('image/jpeg', 0.95).slice(23);
     };
