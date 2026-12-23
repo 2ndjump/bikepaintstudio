@@ -932,10 +932,7 @@ input[type="color"] { cursor: pointer; padding: 0; }
 .start-page-leaving video { opacity: 0; }
 .start-page-leaving .start-card { opacity: 0; transform: scale(0.94); }
 
-/* The studio underneath: blurred like the video, sharpening during the flight;
-   its panels come in towards the end. */
-[data-intro] main { filter: blur(1.5px); }
-[data-intro='flight'] main { filter: blur(0); transition: filter 2s ease 0.4s; }
+/* The studio underneath: its panels come in towards the end of the flight. */
 [data-intro] :is(.glass, .viewport-dock) { opacity: 0; }
 [data-intro='flight'] :is(.glass, .viewport-dock) { animation: intro-panels 0.8s ease 2.6s both; }
 @keyframes intro-panels { from { opacity: 0; } to { opacity: 1; } }

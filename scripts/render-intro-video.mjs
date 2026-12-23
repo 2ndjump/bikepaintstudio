@@ -1,7 +1,6 @@
 // Renders the start page's background video (public/assets/intro.mp4) and its
 // poster (intro.webp) in the running app: camera moves around the complete bikes
-// of a few templates, dissolving into each other, looping, with the blur baked in
-// (so the small file and the page stay light).
+// of a few templates, dissolving into each other, looping.
 //
 //   npm run dev        (then, in a second terminal)
 //   node scripts/render-intro-video.mjs [dev-server-url]
@@ -19,10 +18,9 @@ const BLENDER = process.env.BLENDER ?? 'C:/Program Files/Blender Foundation/Blen
 const TEMPLATES = path.resolve(import.meta.dirname, '../src/templates');
 const OUT = path.resolve(import.meta.dirname, '../public/assets');
 const PORT = 9340;
-const W = 1280;
-const H = 720;
+const W = 1920;
+const H = 1080;
 const FPS = 30;
-const BLUR = 1; // px at W
 const SHOT = 126; // frames, including the dissolve into the next shot
 const DISSOLVE = 24;
 
@@ -89,7 +87,7 @@ try {
     window.__store = await import(url('/src/state/designStore.ts'));
     const { useUIStore } = await import(url('/src/state/uiStore.ts'));
     useUIStore.setState({ capturing: true, parts: { saddle: true, cockpit: true, drivetrain: true } });
-    // The blur and the dissolves happen on this canvas.
+    // The dissolves happen on this canvas.
     const out = Object.assign(document.createElement('canvas'), { width: ${W}, height: ${H} });
     const ctx = out.getContext('2d');
     const kept = {};
@@ -111,12 +109,12 @@ try {
       cam.lookAt(...look);
       st.advance(performance.now());
       ctx.globalAlpha = 1;
-      if (under) ctx.drawImage(kept[under], 0, 0);
+      if (under) {
+        ctx.drawImage(kept[under], 0, 0);
+        kept[under].close();
+      }
       ctx.globalAlpha = alpha;
-      ctx.filter = 'blur(${BLUR}px)';
-      // Slightly larger than the frame: the blur would fade its edges out.
-      ctx.drawImage(st.gl.domElement, -${3 * BLUR}, -${3 * BLUR}, ${W + 6 * BLUR}, ${H + 6 * BLUR});
-      ctx.filter = 'none';
+      ctx.drawImage(st.gl.domElement, 0, 0);
       if (keep) kept[keep] = await createImageBitmap(out);
       return out.toDataURL('image/jpeg', 0.95).slice(23);
     };
@@ -182,7 +180,7 @@ r.image_settings.media_type = "VIDEO"
 r.image_settings.file_format = "FFMPEG"
 f = r.ffmpeg
 f.format, f.codec, f.audio_codec = "MPEG4", "H264", "NONE"
-f.constant_rate_factor, f.ffmpeg_preset, f.gopsize = "MEDIUM", "BEST", 60
+f.constant_rate_factor, f.ffmpeg_preset, f.gopsize = "VERYLOW", "BEST", 120
 r.use_file_extension = False
 r.filepath = ${JSON.stringify(path.join(OUT, 'intro.mp4'))}
 bpy.ops.render.render(animation=True)
