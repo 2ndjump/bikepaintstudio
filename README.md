@@ -24,6 +24,10 @@ colour zones, and drag decals straight onto the model.
   camera into the start view. Add `#studio` to the URL to skip it. Re-render the
   video with `node scripts/render-intro-video.mjs`.
 
+### Tour
+- The "?" at the end of the toolbar walks through the controls (texts in
+  `src/i18n/strings.ts`, steps in `src/components/Toolbar/HelpTour.tsx`).
+
 ### Paint zones
 - Paint each part independently: the frame tubes, the fork, and each rim are
   separate zones (the frame shares one global base colour; the rims are their

@@ -147,6 +147,7 @@ export function TemplateGallery({ floating = false }: { floating?: boolean }) {
   return (
     <div
       data-overlay="bottom"
+      data-tour="templates"
       role="region"
       aria-label={t('templates')}
       className={`glass template-strip ${floating ? 'template-strip-floating' : ''} ${open ? '' : 'hidden'}`}
