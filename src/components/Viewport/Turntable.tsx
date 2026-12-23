@@ -2,9 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { dividerUniforms } from '../../rendering/dividers';
-
-/** Start angle: the 3/4 view the orbit camera used to open with. */
-const START_YAW = -0.7;
+import { START_YAW, TURNTABLE } from './startView';
 
 /**
  * Turntable for the bike inside the fixed studio. A
@@ -62,7 +60,7 @@ export function Turntable({
   });
 
   return (
-    <group ref={spin} position={[axisX, 0, 0]} rotation={[0, START_YAW, 0]}>
+    <group ref={spin} name={TURNTABLE} position={[axisX, 0, 0]} rotation={[0, START_YAW, 0]}>
       <group ref={bike} position={[-axisX, 0, 0]}>
         {children}
       </group>
