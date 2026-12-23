@@ -8,7 +8,7 @@ interface Props {
   /** Number of zone buttons per row (1 for the narrow left rail, 2 in the
    *  wider right panel / mobile). */
   columns?: 1 | 2;
-  /** The bar tape on its own (its own section) instead of the frame zones. */
+  /** The add-on parts section (bar tape) instead of the frame zones. */
   barTape?: boolean;
 }
 
@@ -67,7 +67,7 @@ export function ZoneSelector({ columns = 1, barTape = false }: Props) {
           onClick={() => selectZone(z)}
           className="flex-1 min-w-0 flex items-center gap-2 text-left bg-transparent after:absolute after:-inset-px"
         >
-          <span className="flex-1 truncate">{barTape ? t('barTapePaint') : ZONE_LABELS[z]}</span>
+          <span className="flex-1 truncate">{barTape ? t('barTape') : ZONE_LABELS[z]}</span>
           {/* Dot marking zones that carry one or more layers. */}
           {hasLayers && (
             <span
@@ -84,7 +84,7 @@ export function ZoneSelector({ columns = 1, barTape = false }: Props) {
   return (
     <div className="space-y-2">
       <div className="m3-section-title" title={barTape ? undefined : t('zoneClickHint')}>
-        {t(barTape ? 'barTape' : 'zones')}
+        {t(barTape ? 'parts' : 'zones')}
       </div>
       <div className={gridClass}>{shownZones.map(renderZone)}</div>
     </div>
