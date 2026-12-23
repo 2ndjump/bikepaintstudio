@@ -3,7 +3,8 @@ import { FINISHES } from '../components/Sidebar/finishes';
 import type { I18nKey } from '../i18n/strings';
 import { layerFinish } from '../rendering/finish';
 import { isFrameZone, isRimZone, ZONE_LABELS, ZONES_PARAMETRIC } from '../state/types';
-import type { DesignState, Divider, FinishType, Layer, PatternKind } from '../state/types';
+import type { DesignState, Divider, FinishType, Layer, PatternKind, ZoneId } from '../state/types';
+import { dividersOn } from './dividerParts';
 import type { SheetScope } from './sheetShots';
 
 type T = (key: I18nKey) => string;
@@ -20,8 +21,7 @@ export interface PaintSpec {
   /** The finishes in use. */
   finishes: FinishType[];
   /** Per part, from the base coat up. */
-  parts: { name: string; finish: string; lines: SpecLine[] }[];
-  dividers: SpecLine[];
+  parts: { zone: ZoneId; finish: string; lines: SpecLine[] }[];
 }
 
 export const finishName = (f: FinishType, t: T) => t(FINISHES.find((x) => x.value === f)!.labelKey);
@@ -80,6 +80,14 @@ export function paintSpec(design: DesignState, scope: SheetScope, t: T): PaintSp
     const lines: SpecLine[] = [{ text: t('baseColor'), colors: [baseColor] }];
     const flip = { text: t('sheetFlip'), colors: [...chameleonColors] };
     if (finish === 'chameleon') lines.push(flip);
+    // The dividers colour the frame only, over the base coat and under the layers.
+    if (isFrameZone(z)) {
+      for (const d of dividersOn(z, design.dividers)) {
+        const line = dividerLine(d, t);
+        // Several lines often repeat a colour (stripes): once is enough.
+        if (!lines.some((l) => l.text === line.text && l.colors.join() === line.colors.join())) lines.push(line);
+      }
+    }
     for (const l of layers) {
       if (!l.visible || l.opacity === 0) continue;
       const own = layerFinish(l.finish, finish);
@@ -89,17 +97,12 @@ export function paintSpec(design: DesignState, scope: SheetScope, t: T): PaintSp
       if (own === 'chameleon' && finish !== 'chameleon') lines.push(flip);
     }
     for (const l of lines) note(l.colors, ZONE_LABELS[z]);
-    return { name: ZONE_LABELS[z], finish: finishName(finish, t), lines };
+    return { zone: z, finish: finishName(finish, t), lines };
   });
-
-  // Dividers colour the frame only.
-  const dividers = scope === 'wheels' ? [] : design.dividers.map((d) => dividerLine(d, t));
-  for (const d of dividers) note(d.colors, t('dividers'));
 
   return {
     colors: [...colors].map(([hex, uses]) => ({ hex, uses: [...uses] })),
     finishes: [...finishes],
     parts,
-    dividers,
   };
 }
