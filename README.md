@@ -20,7 +20,7 @@ colour zones, and drag decals straight onto the model.
   the camera; pan / zoom, PNG snapshot export.
 
 ### Start page
-- Opens with a blurred camera tour of the templates; starting the studio flies the
+- Opens with a camera tour of the templates; starting the studio flies the
   camera into the start view. Add `#studio` to the URL to skip it. Re-render the
   video with `node scripts/render-intro-video.mjs`.
 
