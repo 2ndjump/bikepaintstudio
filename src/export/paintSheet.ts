@@ -1,6 +1,6 @@
 import { translate, type I18nKey } from '../i18n/strings';
 import { useDesignStore } from '../state/designStore';
-import type { FinishType } from '../state/types';
+import { ZONE_LABELS, type FinishType } from '../state/types';
 import { useUIStore } from '../state/uiStore';
 import { paintSpec, finishName, type SpecLine } from './paintSpec';
 import { SHOT_H, SHOT_W, takeShots, type SheetImage, type SheetScope } from './sheetShots';
@@ -10,7 +10,7 @@ const W = 210;
 const H = 297;
 const M = 14;
 const INNER = W - 2 * M;
-const BOTTOM = H - 16;
+const BOTTOM = H - 14;
 const LINE = 4.4;
 /** Where the colours of a coat or graphic start (room for three). */
 const COLOR_X = 124;
@@ -55,7 +55,7 @@ export async function exportPaintSheet(scope: SheetScope, onProgress: (done: num
   };
   const wrap = (s: string, width: number): string[] => doc.splitTextToSize(latin(s), width);
   const heading = (key: I18nKey, room: number) => {
-    need(12 + room);
+    need(14.5 + room);
     y += 7;
     font(12, true);
     doc.text(t(key), M, y);
@@ -89,8 +89,7 @@ export async function exportPaintSheet(scope: SheetScope, onProgress: (done: num
     doc.setDrawColor(215);
     doc.rect(x, top, w, h);
     font(8.5, false, true);
-    const view = t(img.view);
-    doc.text(img.part ? `${img.part}, ${view[0].toLowerCase()}${view.slice(1)}` : view, x, top + h + 4);
+    doc.text(t(img.view), x, top + h + 4);
   };
 
   // Title and main view.
@@ -107,11 +106,53 @@ export async function exportPaintSheet(scope: SheetScope, onProgress: (done: num
     doc.text(`${t('rims')}: ${t('depth')} ${rim.depth} mm, ${t('width')} ${rim.width} mm, ${rim.spokeCount} ${t('spokes')}`, M, y);
     y += 5;
   }
+  font(8.5, false, true);
+  doc.text(wrap(t('sheetColorNote'), INNER), M, y);
+  y += LINE;
   const [hero, ...rest] = images;
   image(hero, M, y, INNER);
-  y += (INNER * SHOT_H) / SHOT_W + 5;
+  y += (INNER * SHOT_H) / SHOT_W + 6;
 
-  // Colours.
+  // Pictures side by side; keeps a row together.
+  const gap = 5;
+  const width = (cols: number) => (INNER - gap * (cols - 1)) / cols;
+  const rowHeight = (cols: number) => (width(cols) * SHOT_H) / SHOT_W + 7;
+  const grid = (list: SheetImage[], cols: number) => {
+    const cw = width(cols);
+    const rowH = rowHeight(cols);
+    list.forEach((img, i) => {
+      if (i % cols === 0) need(rowH - 2);
+      image(img, M + (i % cols) * (cw + gap), y, cw);
+      if (i % cols === cols - 1 || i === list.length - 1) y += rowH;
+    });
+  };
+  grid(rest.filter((i) => !i.part), 2);
+
+  // Each part: its close-ups, then its colours and graphics from the base coat up.
+  const details = spec.parts.map((part) => {
+    const shots = images.filter((i) => i.part === part.zone);
+    const cols = shots.length > 2 ? 3 : 2;
+    const pictures = Math.ceil(shots.length / cols) * rowHeight(cols);
+    const room = Math.min(BOTTOM - M - 15, 6.5 + pictures + part.lines.length * (LINE + 1));
+    return { part, shots, cols, room };
+  });
+  heading('sheetDetails', details[0].room);
+  for (const { part, shots, cols, room } of details) {
+    need(room);
+    font(10.5, true);
+    doc.text(ZONE_LABELS[part.zone], M, y + 1);
+    const nameWidth = doc.getTextWidth(ZONE_LABELS[part.zone]);
+    font(9, false, true);
+    doc.text(part.finish, M + nameWidth + 4, y + 1);
+    y += 4;
+    grid(shots, cols);
+    y += 2.5;
+    for (const line of part.lines) specLine(line, M);
+    y += 4;
+  }
+
+  // Last page: all colours and finishes at a glance.
+  newPage();
   heading('sheetColors', 12);
   for (const { hex, uses } of spec.colors) {
     font(9);
@@ -126,11 +167,6 @@ export async function exportPaintSheet(scope: SheetScope, onProgress: (done: num
     doc.text(text, 100, y + (text.length > 1 ? 0 : 2));
     y += h;
   }
-  font(8.5, false, true);
-  const note = wrap(t('sheetColorNote'), INNER);
-  need(note.length * LINE);
-  doc.text(note, M, y + 1);
-  y += note.length * LINE;
 
   // Finish.
   heading('paintFinish', 8);
@@ -143,44 +179,6 @@ export async function exportPaintSheet(scope: SheetScope, onProgress: (done: num
     doc.text(text, 50, y);
     y += text.length * LINE + 2;
   }
-
-  // Build-up per part.
-  heading('sheetParts', 14);
-  for (const part of spec.parts) {
-    need(2 * LINE + 1); // name and finish stay together
-    font(9, true);
-    doc.text(part.name, M, y);
-    font(9, false, true);
-    doc.text(part.finish, M, y + LINE);
-    if (part.lines.length === 1) part.lines.push({ text: '', colors: [] }); // as tall as name + finish
-    for (const line of part.lines) specLine(line, 50);
-    y += 2.5;
-  }
-
-  if (spec.dividers.length) {
-    heading('dividers', 18);
-    font(8.5, false, true);
-    doc.text(wrap(t('sheetDividerNote'), INNER), M, y);
-    y += LINE + 2;
-    for (const line of spec.dividers) specLine(line, M);
-  }
-
-  // Views, two per row; the details start on their own page.
-  const gap = 6;
-  const cw = (INNER - gap) / 2;
-  const rowH = (cw * SHOT_H) / SHOT_W + 8;
-  const grid = (title: I18nKey, list: SheetImage[]) => {
-    if (!list.length) return;
-    newPage();
-    heading(title, rowH);
-    list.forEach((img, i) => {
-      if (i % 2 === 0) need(rowH);
-      image(img, M + (i % 2) * (cw + gap), y, cw);
-      if (i % 2 === 1) y += rowH;
-    });
-  };
-  grid('sheetViews', rest.filter((i) => !i.detail));
-  grid('sheetDetails', rest.filter((i) => i.detail));
 
   const pages = doc.getNumberOfPages();
   for (let p = 1; p <= pages; p++) {

@@ -198,13 +198,10 @@ export type I18nKey =
   | 'sheetTitle'
   | 'sheetColors'
   | 'sheetColorNote'
-  | 'sheetParts'
   | 'sheetFlip'
   | 'sheetImageColors'
   | 'sheetDividerLine'
   | 'sheetDividerShape'
-  | 'sheetDividerNote'
-  | 'sheetViews'
   | 'sheetDetails'
   | 'sheetMatte'
   | 'sheetSatin'
@@ -455,7 +452,7 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   tourLayers: { de: 'Muster, Text, Form oder Bild auf das gewählte Teil legen und am Rad zurechtziehen.', en: 'Put a pattern, text, shape or image on the selected part, then drag it into place on the bike.' },
   tourWheels: { de: 'Hier gestaltest du die Felgen.', en: 'Design the rims here.' },
   tourParts: { de: 'Sattel, Lenker und Antrieb ein- und ausblenden.', en: 'Show or hide saddle, handlebar and drivetrain.' },
-  tourSave: { de: 'Sichere dein Design hier als Datei oder exportiere ein PNG.', en: 'Save your design as a file here, or export a PNG.' },
+  tourSave: { de: 'Sichere dein Design hier als Datei oder exportiere ein PNG. Für den Lackierer gibt es ein PDF mit Ansichten, Farben und Finish.', en: 'Save your design as a file here, or export a PNG. For the painter there is a PDF with views, colours and finish.' },
   sheetMenu: { de: 'PDF für den Lackierer', en: 'PDF for the painter' },
   sheetAll: { de: 'Rahmen und Laufräder', en: 'Frame and wheels' },
   sheetFrame: { de: 'Nur Rahmen', en: 'Frame only' },
@@ -464,15 +461,12 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   sheetError: { de: 'Das PDF konnte nicht erstellt werden.', en: 'The PDF could not be created.' },
   sheetFile: { de: 'lackierblatt', en: 'paint-sheet' },
   sheetTitle: { de: 'Lackierblatt', en: 'Paint sheet' },
-  sheetColors: { de: 'Farben', en: 'Colours' },
-  sheetColorNote: { de: 'HEX und RGB sind Bildschirmfarben. Den Lackton mit einem Farbfächer abstimmen.', en: 'HEX and RGB are screen colours. Match the paint against a colour fan.' },
-  sheetParts: { de: 'Aufbau je Teil, von unten nach oben', en: 'Build-up per part, bottom to top' },
+  sheetColors: { de: 'Farbübersicht', en: 'Colour overview' },
+  sheetColorNote: { de: 'HEX und RGB sind Bildschirmfarben. Die Farben immer individuell mit dem Lackierer abstimmen.', en: 'HEX and RGB are screen colours. Always agree the colours individually with the painter.' },
   sheetFlip: { de: 'Farbwechsel', en: 'Colour flip' },
   sheetImageColors: { de: 'Farben siehe Ansichten', en: 'colours: see the views' },
-  sheetDividerLine: { de: 'Alles unter einer Linie', en: 'Everything below a line' },
-  sheetDividerShape: { de: 'Alles in einer Form', en: 'Everything inside a shape' },
-  sheetDividerNote: { de: 'Färben den ganzen Rahmen über die Teile hinweg, der letzte liegt oben. Lage siehe Ansichten.', en: 'Colour the whole frame across the parts, the last one on top. See the views for their position.' },
-  sheetViews: { de: 'Ansichten', en: 'Views' },
+  sheetDividerLine: { de: 'Divider, alles unter einer Linie', en: 'Divider, everything below a line' },
+  sheetDividerShape: { de: 'Divider, alles in einer Form', en: 'Divider, everything inside a shape' },
   sheetDetails: { de: 'Details', en: 'Details' },
   sheetMatte: { de: 'Matter Klarlack, kein Glanz.', en: 'Matte clear coat, no gloss.' },
   sheetSatin: { de: 'Seidenmatter Klarlack, weicher Glanz.', en: 'Satin clear coat, soft sheen.' },

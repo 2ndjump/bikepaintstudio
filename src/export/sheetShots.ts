@@ -4,7 +4,7 @@ import { TURNTABLE } from '../components/Viewport/startView';
 import { FRAME_ZONES } from '../geometry/bikeModel';
 import type { I18nKey } from '../i18n/strings';
 import { useDesignStore } from '../state/designStore';
-import { isRimZone, ZONE_LABELS, type RimZone, type ZoneId } from '../state/types';
+import { isRimZone, type RimZone, type ZoneId } from '../state/types';
 import { useUIStore } from '../state/uiStore';
 
 export type SheetScope = 'all' | 'frame' | 'wheels';
@@ -18,10 +18,9 @@ const FOV = 20;
 const MARGIN = 1.08;
 
 interface Shot {
-  /** Caption: the part (details only) and the view. */
-  part?: string;
+  /** The part a detail belongs to (none = overall view). */
+  part?: ZoneId;
   view: I18nKey;
-  detail?: boolean;
   /** Turntable angle (0 = right side, bike facing right) and tilt towards the
    *  camera (rad; +90° = from above, −90° = from below). */
   yaw: number;
@@ -55,7 +54,7 @@ function shotList(scope: SheetScope): Shot[] {
       { ...show, view: 'viewBottom', yaw: RIGHT, roll: -UP },
     );
     for (const zone of FRAME_ZONES) {
-      const detail = { frame: true, detail: true, zone, part: ZONE_LABELS[zone] };
+      const detail = { frame: true, zone, part: zone };
       shots.push({ ...detail, view: 'viewRight', yaw: RIGHT }, { ...detail, view: 'viewLeft', yaw: LEFT });
       if (zone === 'topTube') shots.push({ ...detail, view: 'viewTop', yaw: RIGHT, roll: UP });
       if (zone === 'downTube') shots.push({ ...detail, view: 'viewBottom', yaw: RIGHT, roll: -UP });
@@ -63,7 +62,7 @@ function shotList(scope: SheetScope): Shot[] {
   }
   if (scope !== 'frame') {
     for (const zone of ['frontRim', 'rearRim'] as const) {
-      const wheel = { wheels: [zone], detail: true, part: ZONE_LABELS[zone] };
+      const wheel = { wheels: [zone], part: zone };
       shots.push(
         { ...wheel, view: 'viewRight', yaw: RIGHT },
         { ...wheel, view: 'viewLeft', yaw: LEFT },
@@ -77,9 +76,8 @@ function shotList(scope: SheetScope): Shot[] {
 }
 
 export interface SheetImage {
-  part?: string;
+  part?: ZoneId;
   view: I18nKey;
-  detail: boolean;
   /** JPEG data URL. */
   data: string;
 }
@@ -192,7 +190,6 @@ export async function takeShots(scope: SheetScope, onProgress: (done: number, to
       images.push({
         part: shot.part,
         view: shot.view,
-        detail: !!shot.detail,
         data: st.gl.domElement.toDataURL('image/jpeg', 0.9),
       });
     }
