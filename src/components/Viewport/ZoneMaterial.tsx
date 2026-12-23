@@ -7,7 +7,7 @@ import { applyDividerShaderMapped } from '../../rendering/dividers';
 import { injectFlakes } from '../../rendering/flakes';
 import { CHAMELEON_HEAD, setOklab } from '../../rendering/chameleon';
 import { SELF_REFLECTION_HEAD, selfReflectionUniforms } from '../../rendering/selfReflection';
-import { DEFAULT_CHAMELEON_COLORS, isRimZone, type ZoneId } from '../../state/types';
+import { DEFAULT_CHAMELEON_COLORS, isFrameZone, type ZoneId } from '../../state/types';
 
 interface Props {
   zone: ZoneId;
@@ -80,8 +80,8 @@ export function ZonePaintedMaterial({ zone, side }: Props) {
     (s) => s.zones[zone]?.chameleonColors ?? DEFAULT_CHAMELEON_COLORS,
   );
   const tex = useZoneTexture(zone);
-  // Global colour dividers apply to the frame only, not the rims/wheels.
-  const dividers = !isRimZone(zone);
+  // Global colour dividers apply to the frame only, not the wheels or bar tape.
+  const dividers = isFrameZone(zone);
 
   const uniforms = useMemo(
     () => ({

@@ -11,6 +11,7 @@ export type I18nKey =
   | 'load'
   | 'pngExport'
   | 'zones'
+  | 'barTape'
   | 'rims'
   | 'hasLayers'
   | 'dividers'
@@ -224,6 +225,7 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   load: { de: 'Laden', en: 'Load' },
   pngExport: { de: 'PNG Export', en: 'Export PNG' },
   zones: { de: 'Zonen', en: 'Zones' },
+  barTape: { de: 'Lenkerband', en: 'Bar tape' },
   rims: { de: 'Felgen', en: 'Rims' },
   dividers: { de: 'Divider', en: 'Dividers' },
   addDivider: { de: 'Divider hinzufügen', en: 'Add divider' },
