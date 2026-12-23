@@ -225,6 +225,19 @@ canvas {
 .menu-item:hover { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); }
 
 .menu-title { padding: 0.4rem 0.65rem; font-size: 0.75rem; color: var(--md-on-surface-variant); white-space: nowrap; }
+.menu-divider { margin-top: 0.3rem; border-top: 1px solid var(--md-outline-variant); }
+/* While the painter's PDF is made (export/paintSheet). */
+.sheet-busy {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: #f6f7f9;
+  font-variant-numeric: tabular-nums;
+}
 @media (min-width: 1024px) {
   .start-menu { right: auto; left: 0; }
 }

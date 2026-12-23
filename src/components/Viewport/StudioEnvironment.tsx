@@ -62,7 +62,7 @@ function getBlobTexture(): THREE.CanvasTexture {
  */
 export function FloorShadow({ x, length, width }: { x: number; length: number; width: number }) {
   return (
-    <mesh position={[x, 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[length, width, 1]}>
+    <mesh name="floorShadow" position={[x, 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[length, width, 1]}>
       <planeGeometry />
       <meshBasicMaterial map={getBlobTexture()} transparent opacity={0.45} depthWrite={false} />
     </mesh>

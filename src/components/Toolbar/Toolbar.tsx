@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { loadDesignFile, startOver, useDesignStore, type DesignFile } from '../../state/designStore';
 import { isRimZone, type DesignState } from '../../state/types';
 import { useUIStore, type BikePart, type Lang } from '../../state/uiStore';
 import { useT } from '../../i18n/useT';
+import type { I18nKey } from '../../i18n/strings';
+import type { SheetScope } from '../../export/sheetShots';
+import { exportPaintSheet } from '../../export/paintSheet';
+import { Spinner } from '../ui/Spinner';
 import { HelpTour } from './HelpTour';
 import { ModeTabs } from './ModeTabs';
 
@@ -17,6 +22,12 @@ type ShowSaveFilePicker = (opts: {
   }>;
 }>;
 
+const SHEET_SCOPES: { scope: SheetScope; labelKey: I18nKey }[] = [
+  { scope: 'all', labelKey: 'sheetAll' },
+  { scope: 'frame', labelKey: 'sheetFrame' },
+  { scope: 'wheels', labelKey: 'sheetWheels' },
+];
+
 /** `floating`: the desktop glass bar over the full-window studio. */
 export function Toolbar({ floating = false }: { floating?: boolean }) {
   const state = useDesignStore();
@@ -29,6 +40,20 @@ export function Toolbar({ floating = false }: { floating?: boolean }) {
   const redo = useDesignStore((s) => s.redo);
   const pastLen = useDesignStore((s) => s.history.past.length);
   const futureLen = useDesignStore((s) => s.history.future.length);
+  /** Progress of the painter's PDF being made (null = none). */
+  const [sheet, setSheet] = useState<string | null>(null);
+
+  async function exportSheet(scope: SheetScope) {
+    setSheet('');
+    try {
+      await exportPaintSheet(scope, (done, total) => setSheet(`${done + 1}/${total}`));
+    } catch (e) {
+      console.error('Paint sheet export failed', e);
+      window.alert(t('sheetError'));
+    } finally {
+      setSheet(null);
+    }
+  }
 
   async function exportJSON() {
     const snapshot: DesignState & { palette: string[] } = {
@@ -200,12 +225,28 @@ export function Toolbar({ floating = false }: { floating?: boolean }) {
                 <button role="menuitem" className="menu-item" onClick={() => { close(); importJSON(); }}>
                   {t('load')}
                 </button>
+                <p className="menu-title menu-divider">{t('sheetMenu')}</p>
+                {SHEET_SCOPES.map(({ scope, labelKey }) => (
+                  <button key={scope} role="menuitem" className="menu-item" onClick={() => { close(); exportSheet(scope); }}>
+                    {t(labelKey)}
+                  </button>
+                ))}
               </>
             )}
           </DropMenu>
         </div>
         <HelpTour />
       </div>
+
+      {sheet !== null &&
+        // Covers the studio, which poses for the pictures meanwhile.
+        createPortal(
+          <div className="sheet-busy" role="status">
+            <Spinner size={22} />
+            {t('sheetBusy')} {sheet}
+          </div>,
+          document.body,
+        )}
     </header>
   );
 }

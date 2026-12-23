@@ -24,7 +24,7 @@ export function BikeFrame({ model }: { model: BikeModel }) {
   useEffect(() => () => steel?.dispose(), [steel]);
 
   return (
-    <group>
+    <group name="frameset">
       {FRAME_ZONES.map((z) => (
         // name `zone:<id>` so the edit tool can raycast + drag decals here.
         <mesh key={z} name={`zone:${z}`} geometry={model.zones[z]} castShadow receiveShadow>
@@ -34,6 +34,7 @@ export function BikeFrame({ model }: { model: BikeModel }) {
       {model.hardware.map((m) => (
         <mesh
           key={m.uuid}
+          name={m.name}
           geometry={m.geometry}
           material={m.name === 'hw_steel' && steel ? steel : m.material}
           castShadow
