@@ -5,6 +5,18 @@ export type Lang = 'de' | 'en';
 /** Starter set of session favourites — freely editable via the Palette panel. */
 export const DEFAULT_PALETTE = ['#1a1a1a', '#e8e8e8', '#c62828', '#1565c0', '#2e7d32', '#f9a825'];
 
+/** Colours used last that aren't in the palette, newest first; one row in the
+ *  ColorPicker, remembered per browser. */
+const RECENT_KEY = 'bps.recentColors';
+const RECENT_MAX = 7;
+function readRecentColors(): string[] {
+  try {
+    return (localStorage.getItem(RECENT_KEY) ?? '').split(',').filter((c) => /^#[0-9a-f]{3,8}$/.test(c)).slice(0, RECENT_MAX);
+  } catch {
+    return [];
+  }
+}
+
 /** The template strip's open/closed choice, remembered per browser. */
 const GALLERY_KEY = 'bps.galleryOpen';
 function readGalleryOpen(): boolean {
@@ -46,6 +58,8 @@ interface UIState {
   lang: Lang;
   /** Session-scoped favourite colours, shown as quick-picks in every ColorPicker. */
   palette: string[];
+  /** Colours used last (not those in the palette), newest first. */
+  recentColors: string[];
   /** Divider currently being edited — only its guide line + handles are shown. */
   activeDividerId: string | null;
   /** Layer (of the active zone) being edited: expanded in the panel, with
@@ -75,6 +89,7 @@ interface UIState {
   addPaletteColor(color: string): void;
   removePaletteColor(color: string): void;
   setPalette(palette: string[]): void;
+  addRecentColor(color: string): void;
   setActiveDividerId(id: string | null): void;
   setSelectedLayerId(id: string | null): void;
   setWheelSpin(on: boolean): void;
@@ -92,6 +107,7 @@ export const useUIStore = create<UIState>((set) => ({
   intro: window.location.hash === '#studio' ? 'studio' : 'start',
   lang: 'de',
   palette: DEFAULT_PALETTE,
+  recentColors: readRecentColors(),
   activeDividerId: null,
   selectedLayerId: null,
   wheelSpin: true,
@@ -148,4 +164,16 @@ export const useUIStore = create<UIState>((set) => ({
   removePaletteColor: (color) =>
     set((s) => ({ palette: s.palette.filter((x) => x.toLowerCase() !== color.toLowerCase()) })),
   setPalette: (palette) => set({ palette }),
+  addRecentColor: (color) =>
+    set((s) => {
+      const c = color.toLowerCase();
+      if (s.palette.some((x) => x.toLowerCase() === c)) return s;
+      const recentColors = [c, ...s.recentColors.filter((x) => x !== c)].slice(0, RECENT_MAX);
+      try {
+        localStorage.setItem(RECENT_KEY, recentColors.join(','));
+      } catch {
+        // storage blocked: the colours just aren't remembered
+      }
+      return { recentColors };
+    }),
 }));
