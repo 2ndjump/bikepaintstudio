@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const URL = process.argv[2] ?? 'http://localhost:5173/';
+const URL = process.argv[2] ?? 'http://localhost:5173/#studio';
 const ONLY = process.argv[3]?.split(',');
 const BROWSER = process.env.BROWSER ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const DIR = path.resolve(import.meta.dirname, '../src/templates');

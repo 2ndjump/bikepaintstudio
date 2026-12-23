@@ -169,6 +169,8 @@ export type I18nKey =
   | 'layerEditHint'
   | 'layerName'
   | 'zoneClickHint'
+  | 'startTagline'
+  | 'startStudio'
   | 'startOver'
   | 'startOverHint'
   | 'startOverWheelsHint'
@@ -383,6 +385,8 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   layerName: { de: 'Name', en: 'Name' },
   zoneClickHint: { de: 'Tipp: Klicke ein Rahmenteil im Bild an, um es auszuwählen.', en: 'Tip: click a part of the frame to select it.' },
   handleRotate: { de: 'Drehen (Shift: 15°-Schritte)', en: 'Rotate (Shift: 15° steps)' },
+  startTagline: { de: 'Gestalte die Lackierung deines Rads in 3D.', en: 'Design your bike’s paint job in 3D.' },
+  startStudio: { de: 'Studio starten', en: 'Start the studio' },
   startOver: { de: 'Neu starten', en: 'Start over' },
   startOverHint: { de: 'Rahmen neu beginnen, auf Wunsch mit Laufrädern (Strg+Z macht es rückgängig).', en: 'Start the frame over, with the wheels if you like (Ctrl+Z undoes it).' },
   startOverWheelsHint: { de: 'Setzt nur die Laufräder zurück (Strg+Z macht es rückgängig).', en: 'Resets only the wheels (Ctrl+Z undoes it).' },

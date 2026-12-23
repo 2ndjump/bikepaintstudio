@@ -41,6 +41,8 @@ function readParts(): Record<BikePart, boolean> {
 }
 
 interface UIState {
+  /** Start page → waiting for the bike → camera flight → studio (Start/StartPage). */
+  intro: 'start' | 'starting' | 'flight' | 'studio';
   lang: Lang;
   /** Session-scoped favourite colours, shown as quick-picks in every ColorPicker. */
   palette: string[];
@@ -68,6 +70,7 @@ interface UIState {
   modelLoading: boolean;
   /** Id of the template being loaded from the strip (null = none). */
   templateLoading: string | null;
+  setIntro(intro: UIState['intro']): void;
   setLang(lang: Lang): void;
   addPaletteColor(color: string): void;
   removePaletteColor(color: string): void;
@@ -86,6 +89,7 @@ interface UIState {
 }
 
 export const useUIStore = create<UIState>((set) => ({
+  intro: window.location.hash === '#studio' ? 'studio' : 'start',
   lang: 'de',
   palette: DEFAULT_PALETTE,
   activeDividerId: null,
@@ -99,6 +103,7 @@ export const useUIStore = create<UIState>((set) => ({
   capturing: false,
   modelLoading: false,
   templateLoading: null,
+  setIntro: (intro) => set({ intro }),
   setLang: (lang) => set({ lang }),
   setActiveDividerId: (activeDividerId) => set({ activeDividerId }),
   setSelectedLayerId: (selectedLayerId) => set({ selectedLayerId }),

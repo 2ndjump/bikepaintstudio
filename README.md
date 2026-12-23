@@ -19,6 +19,11 @@ colour zones, and drag decals straight onto the model.
 - Turntable view: right‑drag spins the bike (the studio stays put) and tilts
   the camera; pan / zoom, PNG snapshot export.
 
+### Start page
+- Opens with a camera tour of the templates; starting the studio flies the
+  camera into the start view. Add `#studio` to the URL to skip it. Re-render the
+  video with `node scripts/render-intro-video.mjs`.
+
 ### Paint zones
 - Paint each part independently: the frame tubes, the fork, and each rim are
   separate zones (the frame shares one global base colour; the rims are their
