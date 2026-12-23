@@ -31,7 +31,7 @@ export function ModeTabs() {
       <button role="tab" aria-selected={!wheels} className={`m3-seg ${!wheels ? 'm3-seg-active' : ''}`} onClick={() => go('frame')}>
         {t('modeFrame')}
       </button>
-      <button role="tab" aria-selected={wheels} className={`m3-seg ${wheels ? 'm3-seg-active' : ''}`} onClick={() => go('wheels')}>
+      <button data-tour="wheels" role="tab" aria-selected={wheels} className={`m3-seg ${wheels ? 'm3-seg-active' : ''}`} onClick={() => go('wheels')}>
         {t('modeWheels')}
       </button>
     </div>
