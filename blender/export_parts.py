@@ -105,6 +105,33 @@ def tape_uvs(ob, rings, s):
             uv[li].uv = ((j + n if wrap and j < n / 2 else j) / n, 1 - v[me.loops[li].vertex_index // n] / v[-1])
 
 
+def upright(F, name, at, rows, round_top=0.003, round_end=0.003, expo=2.6, n=120, ring=40):
+    """Lever part drawn by its side view: rows of (z, x front, x rear, half width, inset) from
+    the top down, one level section per z, both ends rounded off. at = cockpit()'s mapping.
+    Also returns the section (x front, x rear, half width, inset) as a function of z."""
+    a, b = (F["catmull"]([Vector(q) for q in part], 600) for part in ([r[:3] for r in rows], [(r[0], *r[3:]) for r in rows]))
+
+    def section(z):
+        k = next((i for i in range(1, 600) if a[i].x <= z), 599)
+        f = min(1, max(0, (a[k - 1].x - z) / (a[k - 1].x - a[k].x)))
+        p, q = a[k - 1].lerp(a[k], f), b[k - 1].lerp(b[k], f)
+        return p.y, p.z, q.y, q.z
+    top, end, rings = rows[0][0], rows[-1][0], []
+    cap = [1 - math.cos(math.pi / 2 * i / 10) for i in range(10)]
+    zs = ([top - round_top * max(c, 0.002) for c in cap]
+          + [top - round_top + (end + round_end - top + round_top) * i / n for i in range(n + 1)]
+          + [end + round_end * max(c, 0.002) for c in cap[::-1]])
+    for z in zs:
+        xf, xr, w, inset = section(z)
+        d = max(0, 1 - (top - z) / round_top, 1 - (z - end) / round_end)
+        g = math.sqrt(max(0, 1 - d * d))
+        rings.append([at((xf + xr) / 2 + x * g, inset + y * g, z)
+                      for x, y in (F["superellipse"](2 * math.pi * j / ring, (xf - xr) / 2, w, expo) for j in range(ring))])
+    ob = solid(name, rings)
+    F["shade"](ob)
+    return ob, section
+
+
 def fuse(F, name, parts, cuts, tris, **kw):
     ob = F["fuse"](name, parts, cuts, kw.get("voxel", 0.0008), kw.get("fillet", 40), 16, 3, kw.get("melt", 8))
     X["decimate"](ob, tris)
@@ -180,9 +207,9 @@ def cockpit(F, gravel):
     for p, d in ends:
         black.append(turned("plug", p, d, [(0.0148, -0.001), (0.0150, 0.0010), (0.0140, 0.0024), (0.0110, 0.0030), (0.0005, 0.0032)]))
 
-    # brake/shift levers: rubber hoods with a high head; a faceted cover on the head's front,
-    # the metal blade coming out of a notch below it, the shift paddle close behind the blade
-    hoods, covers, notches, blades, paddles, ridges, ribs = [], [], [], [], [], [], []
+    # brake/shift levers: rubber hoods with a high head; the metal blade covers the head's front
+    # and runs down in one piece, the two shift buttons fill the recess in its rear edge
+    hoods, chins, blades, buttons, ridges = [], [], [], [], []
     for s in (1, -1):
         # x from the front of the bar, i inwards; lower points lean out with the flare
         at = lambda x, i, z: clamp + Vector((reach + x, s * (w - i + flare * min(1, max(0, -z / 0.12))), z))
@@ -199,27 +226,35 @@ def cockpit(F, gravel):
                 aim = Vector((0, s * math.cos(a), math.sin(a)))
                 path.append(max(ring, key=lambda p: (p - c).normalized().dot(aim)))
             ridges.append(sweep("groove", None, path, ((0, 0.0006), (0.25, 0.0015), (0.75, 0.0015), (1, 0.0006)), n=30, ring=12, side=Vector((1, 0, 0))))
-        # cover sections (z, half width, half width of the front facet, x of back / flank edge / front)
-        covers.append(solid("leverCover", [[at(x, 0.004 + y, z + 0.35 * max(0, 0.0765 - x)) for x, y in ((xb, -b), (xs, -b), (xf, -a), (xf, a), (xs, b), (xb, b))]
-                                           for z, b, a, xb, xs, xf in ((0.0275, 0.0070, 0.0045, 0.070, 0.0822, 0.0845), (0.0120, 0.0108, 0.0062, 0.064, 0.0812, 0.0862),
-                                                                       (-0.0040, 0.0124, 0.0070, 0.060, 0.0795, 0.0855), (-0.0220, 0.0112, 0.0068, 0.060, 0.0765, 0.0815))]))
-        notches.append(sweep("notch", None, [at(0.0660, 0.004, -0.026), at(0.1000, 0.004, -0.026)], ((0, 0.0082),), wz_keys=((0, 1.95),), expo=3.5, n=6, ring=48))
-        blades.append(sweep("lever", None, [at(0.0745, 0.004, -0.004), at(0.0755, 0.004, -0.016), at(0.0775, 0.0045, -0.031), at(0.0735, 0.003, -0.057), at(0.0635, 0.001, -0.088), at(0.0600, 0, -0.103), at(0.0665, -0.001, -0.117)],
-                            ((0, 0.0100),),
-                            wy_keys=((0, 0.64), (0.14, 0.67), (0.34, 0.84), (0.50, 0.78), (0.70, 0.66), (0.86, 0.62), (0.94, 0.58), (0.975, 0.46), (0.992, 0.28), (1, 0.08)),
-                            wz_keys=((0, 0.58), (0.10, 0.62), (0.32, 0.62), (0.50, 0.56), (0.70, 0.52), (0.86, 0.46), (0.94, 0.38), (0.975, 0.30), (0.992, 0.18), (1, 0.05)), expo=2.4, n=110, ring=36))
-        path = [at(0.0640, 0.001, -0.012), at(0.0645, -0.0005, -0.030), at(0.0590, -0.0015, -0.057), at(0.0505, -0.0025, -0.084), at(0.0475, -0.0030, -0.093)]
-        paddles.append(sweep("shiftPaddle", None, path, ((0, 0.0100),), wy_keys=((0, 0.50), (0.5, 0.60), (0.92, 0.54), (1, 0.34)),
-                             wz_keys=((0, 0.36), (0.25, 0.42), (0.55, 0.78), (0.80, 0.80), (0.94, 0.56), (1, 0.26)), expo=3.0, n=50, ring=40))
-        for k in range(9):                         # ribs on the outer flank, a wider line between the two buttons
-            c, ring = F["SECTIONS"]["shiftPaddle"][20 + 3 * k]
-            m = max(ring, key=lambda p: s * p.y)
-            m = Vector((c.x, m.y, c.z))
-            ribs.append(sweep("rib", None, [m + Vector((-0.011, 0, -0.004)), m + Vector((0.011, 0, 0.004))], ((0, 0.0010 if k == 4 else 0.0006),), n=6, ring=12))
-    tapes.append(fuse(F, "Hoods", hoods, ridges, 12000, fillet=2, melt=2))
-    tapes += [fuse(F, "LeverCovers", covers, notches, 5000, voxel=0.0005, fillet=2, melt=1),
-              fuse(F, "ShiftPaddles", paddles, ribs, 9000, voxel=0.0004, fillet=1, melt=1)]
-    F["shade"](blades[0]), F["shade"](blades[1])
+        # the body under the head that carries the lever
+        chins.append(upright(F, "chin", at, [(0.012, 0.0770, 0.040, 0.0112, 0.004), (-0.006, 0.0765, 0.043, 0.0108, 0.004),
+                                             (-0.018, 0.0755, 0.052, 0.0098, 0.004), (-0.026, 0.0740, 0.060, 0.0082, 0.004)], expo=3.2, n=40)[0])
+        blade, edge = upright(F, "lever", at, [
+            (0.0210, 0.0790, 0.0690, 0.0085, 0.0045), (0.0120, 0.0846, 0.0700, 0.0100, 0.0042), (0.0000, 0.0856, 0.0715, 0.0106, 0.0040),
+            (-0.0160, 0.0846, 0.0700, 0.0100, 0.0040), (-0.0270, 0.0822, 0.0630, 0.0090, 0.0036), (-0.0340, 0.0800, 0.0622, 0.0082, 0.0032),
+            (-0.0440, 0.0768, 0.0602, 0.0076, 0.0024), (-0.0600, 0.0716, 0.0572, 0.0070, 0.0014), (-0.0740, 0.0675, 0.0550, 0.0068, 0.0007),
+            (-0.0840, 0.0650, 0.0538, 0.0068, 0.0003), (-0.0885, 0.0641, 0.0490, 0.0067, 0.0001), (-0.0930, 0.0636, 0.0484, 0.0066, 0),
+            (-0.1010, 0.0638, 0.0512, 0.0063, -0.0003), (-0.1090, 0.0648, 0.0536, 0.0060, -0.0006), (-0.1170, 0.0656, 0.0560, 0.0056, -0.0008)],
+            round_end=0.0065, n=90, ring=36)
+        blades.append(blade)
+        # front button: textured strip along the blade; rear button: smooth wing behind it
+        front, strip = upright(F, "shiftFront", at, [
+            (-0.0290, 0.0660, 0.0605, 0.0058, 0.0034), (-0.0400, 0.0640, 0.0555, 0.0062, 0.0027), (-0.0560, 0.0605, 0.0515, 0.0061, 0.0016),
+            (-0.0720, 0.0575, 0.0494, 0.0058, 0.0008), (-0.0868, 0.0560, 0.0500, 0.0054, 0.0002)], round_top=0.002, round_end=0.0006, expo=4.5, n=36)
+        rear, _ = upright(F, "shiftRear", at, [
+            (-0.0350, 0.0600, 0.0555, 0.0040, 0.0030), (-0.0420, 0.0570, 0.0495, 0.0046, 0.0025), (-0.0520, 0.0540, 0.0442, 0.0048, 0.0019),
+            (-0.0620, 0.0521, 0.0432, 0.0047, 0.0013), (-0.0750, 0.0504, 0.0446, 0.0045, 0.0007), (-0.0866, 0.0506, 0.0474, 0.0042, 0.0002)],
+            round_top=0.003, round_end=0.0010, expo=3.0, n=36)
+        buttons += [front, rear]
+        for k in range(24):                        # grip dots on the strip's outer flank
+            z = -0.0370 - 0.0020 * k
+            xr, hw, inset = strip(z)[1:]
+            xf = edge(z)[1]
+            for q in range(3):
+                x = xr + (xf - xr) * (q + (0.95 if k % 2 else 0.55)) / 3.4
+                out = (at(x, inset - hw - 0.01, z) - at(x, inset - hw, z)).normalized()
+                buttons.append(F["turned"]("dot", at(x, inset - hw, z), out, [(0.00062, -0.0004), (0.00055, 0.00008), (0.0001, 0.00022)], seg=8))
+    tapes += [fuse(F, "Hoods", hoods, ridges, 12000, fillet=2, melt=2), *chins, *buttons]
     return {"carbon": [carbon], "black": black, "alu": alu, "tape": tapes, "barTape": wraps, "gunmetal": blades}
 
 
