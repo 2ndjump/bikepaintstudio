@@ -420,7 +420,7 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   tourLayers: { de: 'Muster, Text, Form oder Bild auf das gewählte Teil legen und am Rad zurechtziehen.', en: 'Put a pattern, text, shape or image on the selected part, then drag it into place on the bike.' },
   tourWheels: { de: 'Hier gestaltest du die Felgen.', en: 'Design the rims here.' },
   tourParts: { de: 'Sattel, Lenker und Antrieb ein- und ausblenden.', en: 'Show or hide saddle, handlebar and drivetrain.' },
-  tourSave: { de: 'Beim Neuladen ist dein Design weg. Sichere es hier als Datei oder exportiere ein PNG.', en: 'Reloading the page clears your design. Save it as a file here, or export a PNG.' },
+  tourSave: { de: 'Sichere dein Design hier als Datei oder exportiere ein PNG.', en: 'Save your design as a file here, or export a PNG.' },
   startTagline: { de: 'Gestalte die Lackierung deines Rads in 3D.', en: 'Design your bike’s paint job in 3D.' },
   startStudio: { de: 'Studio starten', en: 'Start the studio' },
   startOver: { de: 'Neu starten', en: 'Start over' },
