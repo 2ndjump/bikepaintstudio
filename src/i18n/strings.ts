@@ -236,37 +236,7 @@ export type I18nKey =
   | 'catHeritage'
   | 'catClean'
   | 'catChameleon'
-  | 'catAll'
-  | 'tplRace'
-  | 'tplTeamblock'
-  | 'tplCeleste'
-  | 'tplFrontsplit'
-  | 'tplGiallo'
-  | 'tplPolka'
-  | 'tplNumber'
-  | 'tplStealth'
-  | 'tplDigicamo'
-  | 'tplSplatter'
-  | 'tplGlitch'
-  | 'tplWave'
-  | 'tplNightride'
-  | 'tplDoodle'
-  | 'tplFlow'
-  | 'tplSpectrum'
-  | 'tplFade'
-  | 'tplMarble'
-  | 'tplRetro'
-  | 'tplScript'
-  | 'tplThrowback'
-  | 'tplMinimal'
-  | 'tplTopo'
-  | 'tplSage'
-  | 'tplTerracotta'
-  | 'tplLavender'
-  | 'tplChameleon'
-  | 'tplMilkyway'
-  | 'tplAurora'
-  | 'tplMidnight';
+  | 'catAll';
 
 const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   active: { de: 'Aktiv', en: 'Active' },
@@ -505,36 +475,6 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   catClean: { de: 'Clean', en: 'Clean' },
   catChameleon: { de: 'Chamäleon', en: 'Chameleon' },
   catAll: { de: 'Alle', en: 'All' },
-  tplRace: { de: 'Karbon-Verlauf', en: 'Carbon Fade' },
-  tplTeamblock: { de: 'Profiteam', en: 'Pro Team' },
-  tplCeleste: { de: 'Marine & Mint', en: 'Navy & Mint' },
-  tplFrontsplit: { de: 'Signalgabel', en: 'Signal Fork' },
-  tplGiallo: { de: 'Gelbes Trikot', en: 'Yellow Jersey' },
-  tplPolka: { de: 'Bergtrikot', en: 'Polka Dot' },
-  tplNumber: { de: 'Rallye', en: 'Rally' },
-  tplStealth: { de: 'Rohkarbon', en: 'Raw Carbon' },
-  tplDigicamo: { de: 'Digital-Camo', en: 'Digital Camo' },
-  tplSplatter: { de: 'Farbnebel', en: 'Splatter Fade' },
-  tplGlitch: { de: 'Zebra-Pop', en: 'Zebra Pop' },
-  tplWave: { de: 'Kurven', en: 'Curves' },
-  tplNightride: { de: 'Nachtfahrt', en: 'Night Ride' },
-  tplDoodle: { de: 'Kritzelei', en: 'Doodle' },
-  tplFlow: { de: 'Fließende Formen', en: 'Flowing Shapes' },
-  tplSpectrum: { de: 'Spektrum', en: 'Spectrum' },
-  tplFade: { de: 'Morgenhimmel', en: 'Morning Sky' },
-  tplMarble: { de: 'Sandmarmor', en: 'Sand Marble' },
-  tplRetro: { de: 'Renngrün', en: 'Racing Green' },
-  tplScript: { de: 'Schreibschrift', en: 'Script' },
-  tplThrowback: { de: 'Neunziger', en: 'Nineties' },
-  tplMinimal: { de: 'Reinweiß', en: 'Pure White' },
-  tplTopo: { de: 'Höhenlinien', en: 'Contour Lines' },
-  tplSage: { de: 'Salbei & Sand', en: 'Sage & Sand' },
-  tplTerracotta: { de: 'Terrakotta', en: 'Terracotta' },
-  tplLavender: { de: 'Lavendel', en: 'Lavender' },
-  tplChameleon: { de: 'Amethyst', en: 'Amethyst' },
-  tplMilkyway: { de: 'Perlmutt', en: 'Mother of Pearl' },
-  tplAurora: { de: 'Nordlicht', en: 'Aurora' },
-  tplMidnight: { de: 'Mitternacht', en: 'Midnight' },
 };
 
 export function translate(key: I18nKey, lang: Lang): string {
