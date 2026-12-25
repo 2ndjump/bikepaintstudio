@@ -987,8 +987,10 @@ input[type="color"] { cursor: pointer; padding: 0; }
 }
 .start-card p { text-wrap: balance; margin-top: 1rem; font-size: 0.9375rem; color: var(--md-on-surface-variant); }
 .start-card .m3-btn { margin-top: 1.5rem; min-width: 11rem; height: 2.875rem; border-radius: 14px; font-size: 0.9375rem; }
+.start-lang { position: absolute; top: 12px; right: 12px; padding: 6px; border-radius: 16px; transition: opacity 0.5s ease; }
 .start-page-leaving video { opacity: 0; }
 .start-page-leaving .start-card { opacity: 0; transform: scale(0.94); }
+.start-page-leaving .start-lang { opacity: 0; }
 
 /* The studio underneath: soft like the video, sharpening during the flight;
    its panels come in towards the end. */

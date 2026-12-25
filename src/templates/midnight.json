@@ -167,10 +167,10 @@
           "underline": false,
           "strikethrough": false,
           "text": "MN",
-          "finish": "satin",
-          "repeat": 2
+          "finish": "satin"
         }
-      ]
+      ],
+      "repeat": 2
     },
     "rearRim": {
       "finish": "matte",
@@ -219,10 +219,10 @@
           "underline": false,
           "strikethrough": false,
           "text": "MN",
-          "finish": "satin",
-          "repeat": 2
+          "finish": "satin"
         }
-      ]
+      ],
+      "repeat": 2
     }
   },
   "rim": {

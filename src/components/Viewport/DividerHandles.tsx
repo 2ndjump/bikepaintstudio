@@ -28,7 +28,7 @@ type Pt = [number, number, number];
  *  - line: one handle per end of the cut line.
  *  - shape: a classic transform box — centre handle moves, corner handles
  *    resize both axes and edge handles one axis (opposite side stays put),
- *    the handle above the top edge rotates (Shift snaps to 15°).
+ *    the handle above the top edge rotates (Shift snaps to 5°).
  */
 export function DividerHandles() {
   const dividers = useDesignStore((s) => s.dividers);
@@ -103,7 +103,7 @@ export function DividerHandles() {
     startDrag(e, (x, y, ev) => {
       // The rotate handle sits on the box's local +y axis.
       let deg = (Math.atan2(y - cy, x - cx) * 180) / Math.PI - 90;
-      if (ev.shiftKey) deg = Math.round(deg / 15) * 15;
+      if (ev.shiftKey) deg = Math.round(deg / 5) * 5;
       updateDivider(d.id, { rotation: ((Math.round(deg) % 360) + 360) % 360 });
     });
   }

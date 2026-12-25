@@ -102,11 +102,11 @@ export function EditControls() {
       const { w, h } = ZONE_CANVAS_DIMS[zone];
       const px = hit.uv.x * w;
       const py = (1 - hit.uv.y) * h;
-      const layers = useDesignStore.getState().zones[zone]?.layers ?? [];
+      const { layers = [], repeat } = useDesignStore.getState().zones[zone] ?? {};
       const selId = useUIStore.getState().selectedLayerId;
       const sel = layers.find((l) => l.id === selId && l.visible);
       const selBox = sel && layerBox(zone, sel);
-      const layer = sel && selBox && boxContains(zone, selBox, px, py, sel.repeat) ? sel : pickLayer(zone, layers, px, py);
+      const layer = sel && selBox && boxContains(zone, selBox, px, py, repeat) ? sel : pickLayer(zone, layers, px, py, repeat);
       if (!layer || (layer.type !== 'decal' && layer.type !== 'shape' && layer.type !== 'image')) return;
 
       // Grab the layer: select it and keep OrbitControls / turntable / wheel
@@ -174,7 +174,8 @@ export function EditControls() {
         let onLayer = false;
         if (hit?.uv && zone) {
           const { w, h } = ZONE_CANVAS_DIMS[zone];
-          const l = pickLayer(zone, useDesignStore.getState().zones[zone]?.layers ?? [], hit.uv.x * w, (1 - hit.uv.y) * h);
+          const { layers = [], repeat } = useDesignStore.getState().zones[zone] ?? {};
+          const l = pickLayer(zone, layers, hit.uv.x * w, (1 - hit.uv.y) * h, repeat);
           onLayer = !!l && l.type !== 'pattern' && l.type !== 'solid';
         }
         dom.style.cursor = onLayer ? 'move' : zone ? 'pointer' : '';

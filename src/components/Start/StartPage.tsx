@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useUIStore } from '../../state/uiStore';
 import { useT } from '../../i18n/useT';
+import { LangSwitch } from '../ui/LangSwitch';
 import { Spinner } from '../ui/Spinner';
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/`;
@@ -38,6 +39,9 @@ export function StartPage({ children }: { children: ReactNode }) {
                 {intro === 'start' ? t('startStudio') : <Spinner size={18} />}
               </button>
             </main>
+          </div>
+          <div className="glass start-lang">
+            <LangSwitch />
           </div>
         </div>
       )}

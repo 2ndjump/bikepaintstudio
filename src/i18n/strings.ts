@@ -70,7 +70,6 @@ export type I18nKey =
   | 'layerFinish'
   | 'finishInherit'
   | 'layerRepeat'
-  | 'repeatOnce'
   | 'layerFill'
   | 'layerBelowDivider'
   | 'layerOptions'
@@ -80,6 +79,20 @@ export type I18nKey =
   | 'depth'
   | 'width'
   | 'spokes'
+  | 'sidewalls'
+  | 'sidewallBlack'
+  | 'layerRepeatHint'
+  | 'classic'
+  | 'sidewallBrown'
+  | 'sidewallYellow'
+  | 'sidewallCustom'
+  | 'sidewallCustomHint'
+  | 'tireLabel'
+  | 'tireLabelNone'
+  | 'tireLabelModel'
+  | 'tireLabelMaker'
+  | 'tireLabelSize'
+  | 'tireLabelPressure'
   | 'pattern'
   | 'patternHexagons'
   | 'patternStripes'
@@ -319,7 +332,7 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   layerFinish: { de: 'Finish', en: 'Finish' },
   finishInherit: { de: 'Wie Lack', en: 'As paint' },
   layerRepeat: { de: 'Wiederholen', en: 'Repeat' },
-  repeatOnce: { de: 'Einmal', en: 'Once' },
+  layerRepeatHint: { de: 'Wiederholt alle Texte, Formen und Bilder gleichmäßig um das ganze Rad', en: 'Repeats all texts, shapes and images evenly around the whole wheel' },
   layerFill: { de: 'Muster in der Ebene', en: 'Pattern inside' },
   layerBelowDivider: { de: 'Unter dem Divider', en: 'Below divider' },
   layerOptions: { de: 'Optionen', en: 'Options' },
@@ -329,6 +342,19 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   depth: { de: 'Tiefe', en: 'Depth' },
   width: { de: 'Breite', en: 'Width' },
   spokes: { de: 'Speichen', en: 'Spokes' },
+  sidewalls: { de: 'Reifenflanken', en: 'Tyre sidewalls' },
+  sidewallBlack: { de: 'Schwarz', en: 'Black' },
+  sidewallBrown: { de: 'Braun', en: 'Brown' },
+  sidewallYellow: { de: 'Gelb', en: 'Yellow' },
+  sidewallCustom: { de: 'Eigene', en: 'Custom' },
+  sidewallCustomHint: { de: 'Eigene Farbe', en: 'Custom colour' },
+  classic: { de: 'Klassisch', en: 'Classic' },
+  tireLabel: { de: 'Beschriftung', en: 'Lettering' },
+  tireLabelNone: { de: 'Ohne', en: 'None' },
+  tireLabelModel: { de: 'Modell', en: 'Model' },
+  tireLabelMaker: { de: 'Hersteller', en: 'Maker' },
+  tireLabelSize: { de: 'Größe und Bauart', en: 'Size and construction' },
+  tireLabelPressure: { de: 'Luftdruck', en: 'Pressure' },
   pattern: { de: 'Muster', en: 'Pattern' },
   patternHexagons: { de: 'Hexagons', en: 'Hexagons' },
   patternStripes: { de: 'Streifen', en: 'Stripes' },
@@ -429,7 +455,7 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   layerEditHint: { de: 'Auf dem Modell ziehen zum Verschieben, Griffe zum Skalieren und Drehen. Pfeiltasten: fein verschieben, Strg + ←/→: fein drehen (Shift: größere Schritte).', en: 'Drag it on the model to move; use the handles to scale and rotate. Arrow keys: nudge, Ctrl + ←/→: rotate finely (Shift: bigger steps).' },
   layerName: { de: 'Name', en: 'Name' },
   zoneClickHint: { de: 'Tipp: Klicke ein Rahmenteil im Bild an, um es auszuwählen.', en: 'Tip: click a part of the frame to select it.' },
-  handleRotate: { de: 'Drehen (Shift: 15°-Schritte)', en: 'Rotate (Shift: 15° steps)' },
+  handleRotate: { de: 'Drehen (Shift: 5°-Schritte)', en: 'Rotate (Shift: 5° steps)' },
   tour: { de: 'Kurze Tour', en: 'Quick tour' },
   tourClose: { de: 'Tour beenden', en: 'End tour' },
   tourBack: { de: 'Zurück', en: 'Back' },

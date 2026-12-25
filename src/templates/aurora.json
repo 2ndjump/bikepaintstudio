@@ -167,10 +167,10 @@
           "underline": false,
           "strikethrough": false,
           "text": "AURORA",
-          "finish": "matte",
-          "repeat": 2
+          "finish": "matte"
         }
-      ]
+      ],
+      "repeat": 2
     },
     "rearRim": {
       "finish": "satin",
@@ -219,10 +219,10 @@
           "underline": false,
           "strikethrough": false,
           "text": "AURORA",
-          "finish": "matte",
-          "repeat": 2
+          "finish": "matte"
         }
-      ]
+      ],
+      "repeat": 2
     }
   },
   "rim": {

@@ -81,7 +81,7 @@ export function EffectEditor({ layer, zoneId }: Props) {
           unit="°"
           min={0}
           max={360}
-          step={15}
+          step={5}
           value={effect.angle}
           onChange={(v) => updateLayer(zoneId, layer.id, { effect: { ...effect, angle: v } })}
         />
