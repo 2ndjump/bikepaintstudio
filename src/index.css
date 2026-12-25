@@ -975,8 +975,7 @@ input[type="color"] { cursor: pointer; padding: 0; }
   background: var(--md-surface);
   transition: opacity 1.1s ease;
 }
-.start-float { position: relative; animation: start-float 7s ease-in-out infinite; }
-@keyframes start-float { 50% { transform: translateY(-10px); } }
+.start-float { position: relative; }
 .start-card {
   display: flex;
   flex-direction: column;
@@ -998,7 +997,5 @@ input[type="color"] { cursor: pointer; padding: 0; }
 [data-intro] :is(.glass, .viewport-dock) { opacity: 0; }
 [data-intro='flight'] :is(.glass, .viewport-dock) { animation: intro-panels 0.8s ease 2.6s both; }
 @keyframes intro-panels { from { opacity: 0; } to { opacity: 1; } }
-/* Touch devices: floating would redraw the glass over the video at full frame rate. */
-@media (prefers-reduced-motion: reduce), (pointer: coarse) { .start-float { animation: none; } }
 
 } /* end @layer components */
