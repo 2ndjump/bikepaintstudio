@@ -131,6 +131,8 @@ function migrateZone(zone: Partial<ZoneState> | undefined, fallbackColor: string
     layers = layers.slice(1);
   }
   layers = clipsToFills(layers);
+  // Layers below the dividers sit at the bottom of the stack (they could be anywhere once).
+  layers = [...layers.filter((l) => l.belowDivider), ...layers.filter((l) => !l.belowDivider)];
   const wheel = repeatToWheel(layers);
 
   return {
@@ -214,6 +216,41 @@ function buildInitialZones(): Record<ZoneId, ZoneState> {
   ) as Record<ZoneId, ZoneState>;
 }
 
+/** The design the studio opens with: a glossy light blue frame with the app's
+ *  name on both sides of the down tube. ("Start over" gives an unpainted bike.) */
+function buildStartZones(): Record<ZoneId, ZoneState> {
+  const zones = applyFrameOrOwn(buildInitialZones(), 'downTube', (z) => ({
+    ...z,
+    finish: 'glossy',
+    baseColor: '#7cc4ea',
+  }));
+  const wordmark = (x: number, rotation: number): Layer => ({
+    id: newLayerId('decal'),
+    name: 'Text',
+    type: 'decal',
+    text: 'bikepaintstudio',
+    font: 'Pacifico',
+    size: 34,
+    color: '#12304f',
+    outlineColor: '#000000',
+    outlineWidth: 0,
+    letterSpacing: 2,
+    x,
+    y: 0.52,
+    rotation,
+    glyphRotation: 0,
+    bold: false,
+    italic: false,
+    underline: false,
+    strikethrough: false,
+    visible: true,
+    opacity: 1,
+    blendMode: 'normal',
+  });
+  zones.downTube.layers = [wordmark(0.775, 180), wordmark(0.225, 0)];
+  return zones;
+}
+
 interface DesignActions {
   setActiveZone(zone: ZoneId): void;
   setFinish(zone: ZoneId, finish: FinishType): void;
@@ -227,7 +264,9 @@ interface DesignActions {
   updateLayers(zone: ZoneId, patches: Record<string, Partial<Layer>>): void;
   addLayer(zone: ZoneId, layer: Layer): void;
   removeLayer(zone: ZoneId, layerId: string): void;
-  reorderLayer(zone: ZoneId, layerId: string, direction: -1 | 1): void;
+  /** Put a layer at `index` (0 = bottom, counted without it), under or over the
+   *  dividers (absent = like its new neighbours). */
+  moveLayer(zone: ZoneId, layerId: string, index: number, below?: boolean): void;
   duplicateLayer(zone: ZoneId, layerId: string): void;
   setRim(patch: Partial<DesignState['rim']>): void;
   /** Repeat all placed layers of a rim this many times around the wheel. */
@@ -265,7 +304,7 @@ export const useDesignStore = create<Store>((set, get) => {
 
   return {
     activeZone: 'topTube',
-    zones: buildInitialZones(),
+    zones: buildStartZones(),
     rim: DEFAULT_RIM,
     dividers: [],
     variant: DEFAULT_VARIANT,
@@ -387,20 +426,15 @@ export const useDesignStore = create<Store>((set, get) => {
       });
     },
 
-    reorderLayer: (zone, layerId, direction) => {
+    moveLayer: (zone, layerId, index, below) => {
+      const layers = get().zones[zone].layers;
+      const next = movedLayers(layers, layerId, index, below);
+      if (next === layers) return;
       const history = recordHistory();
-      set((s) => {
-        const layers = [...s.zones[zone].layers];
-        const idx = layers.findIndex((l) => l.id === layerId);
-        if (idx < 0) return s;
-        const target = idx + direction;
-        if (target < 0 || target >= layers.length) return s;
-        [layers[idx], layers[target]] = [layers[target], layers[idx]];
-        return {
-          history,
-          zones: { ...s.zones, [zone]: { ...s.zones[zone], layers } },
-        };
-      });
+      set((s) => ({
+        history,
+        zones: { ...s.zones, [zone]: { ...s.zones[zone], layers: next } },
+      }));
     },
 
     setRim: (patch) => {
@@ -586,6 +620,24 @@ export function layerGroup(layers: Layer[], id: string): Layer[] {
   let hi = i;
   while (hi < layers.length - 1 && layers[hi + 1].group) hi++;
   return layers.slice(lo, hi + 1);
+}
+
+/** `layers` with one moved (see moveLayer). The ones below the dividers stay
+ *  together at the bottom; a moved layer leaves its group, or joins the one it
+ *  is put into. Returns `layers` itself when nothing changes. */
+function movedLayers(layers: Layer[], id: string, index: number, below?: boolean): Layer[] {
+  const from = layers.findIndex((l) => l.id === id);
+  if (from < 0) return layers;
+  const layer = layers[from];
+  const next = layers.filter((l) => l !== layer);
+  const isBelow =
+    below ?? (next[index]?.belowDivider || (!!layer.belowDivider && (index === 0 || !!next[index - 1].belowDivider)));
+  if (index === from && isBelow === !!layer.belowDivider) return layers;
+  // The layer that was linked to this one keeps its link only if there is more of the group below.
+  if (next[from]?.group && !layer.group) next[from] = { ...next[from], group: false };
+  next.splice(index, 0, { ...layer, belowDivider: isBelow, group: index > 0 && !!next[index]?.group });
+  // Groups don't reach across the dividers.
+  return next.map((l, i) => (l.group && !!l.belowDivider !== !!next[i - 1]?.belowDivider ? { ...l, group: false } : l));
 }
 
 export function newLayerId(prefix: string): string {

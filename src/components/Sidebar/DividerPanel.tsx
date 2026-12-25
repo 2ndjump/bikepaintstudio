@@ -171,16 +171,15 @@ export function DividerPanel() {
                     />
                   )}
 
-                  <PatternPicker
-                    value={d.pattern}
-                    onChange={(pattern) => updateDivider(d.id, { pattern })}
-                    color={d.patternColor ?? '#0a0a0a'}
-                    background={d.color}
-                    noneLabel={t('dividerPatternNone')}
-                  />
-
-                  {d.pattern && (
+                  {d.pattern ? (
                     <>
+                      <PatternPicker
+                        value={d.pattern}
+                        onChange={(pattern) => updateDivider(d.id, { pattern })}
+                        color={d.patternColor ?? '#0a0a0a'}
+                        background={d.color}
+                        noneLabel={t('dividerPatternNone')}
+                      />
                       <ColorPicker
                         value={d.patternColor ?? '#0a0a0a'}
                         label={t('color')}
@@ -195,6 +194,14 @@ export function DividerPanel() {
                         onChange={(v) => updateDivider(d.id, { patternScale: v })}
                       />
                     </>
+                  ) : (
+                    <button
+                      type="button"
+                      className="m3-btn m3-btn-tonal m3-btn-sm w-full"
+                      onClick={() => updateDivider(d.id, { pattern: 'hexagons' })}
+                    >
+                      {t('addPattern')}
+                    </button>
                   )}
                 </div>
               )}

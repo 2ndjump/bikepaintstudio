@@ -42,7 +42,7 @@ colour zones, and drag decals straight onto the model.
 
 ### Layers (per zone)
 Stack any number of layers, each with its own blend mode, opacity, visibility,
-reordering, and duplicate (with horizontal/vertical mirror):
+reordering (drag and drop, or the arrows), and duplicate (with horizontal/vertical mirror):
 - **Patterns** — hexagons, stripes, carbon, smoke, thread, splashes,
   topographic, marble, voronoi, camo, digital camo, circuit, mesh, forged
   carbon, dots, checkerboard, light dashes, doodles, confetti, blobs, zebra,
@@ -54,6 +54,8 @@ reordering, and duplicate (with horizontal/vertical mirror):
 - **Shapes** — 15 shapes (rectangle, triangle, circle, diamond, pentagon,
   hexagon, star, heart, ring, cross, arrow, lightning, chevron, wave, blob).
 - **Per‑layer effects** — Gaussian, directional, and motion blur.
+- **Advanced settings** — a layer's blend mode and an image's adjustments, folded
+  away until needed.
 - **Clipping masks** — link a layer to the one below so a pattern only shows
   inside a shape.
 
@@ -65,7 +67,8 @@ reordering, and duplicate (with horizontal/vertical mirror):
   projected onto the side profile across all tubes, edited with a transform
   box in the viewport (move, resize from corners/edges, rotate; Shift snaps
   to 5°) or with the panel sliders.
-- Each layer can sit **above or below** the divider.
+- Each layer can sit **above or below** the dividers: drag it across the dashed
+  divider line in the layer list.
 
 ### Direct editing on the model
 - A tool switch in the header toggles between orbiting the bike and editing

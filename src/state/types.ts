@@ -102,7 +102,7 @@ export interface LayerBase {
   fill?: LayerFill;
   /** Sit UNDER the global colour dividers: the divider colour paints over this
    *  layer (below its line) instead of leaving it on top. Default (absent) =
-   *  above the dividers. */
+   *  above the dividers. These layers are always the bottom ones of the stack. */
   belowDivider?: boolean;
 }
 
