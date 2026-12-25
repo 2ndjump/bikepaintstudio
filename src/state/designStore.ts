@@ -216,6 +216,41 @@ function buildInitialZones(): Record<ZoneId, ZoneState> {
   ) as Record<ZoneId, ZoneState>;
 }
 
+/** The design the studio opens with: a glossy light blue frame with the app's
+ *  name on both sides of the down tube. ("Start over" gives an unpainted bike.) */
+function buildStartZones(): Record<ZoneId, ZoneState> {
+  const zones = applyFrameOrOwn(buildInitialZones(), 'downTube', (z) => ({
+    ...z,
+    finish: 'glossy',
+    baseColor: '#7cc4ea',
+  }));
+  const wordmark = (x: number, rotation: number): Layer => ({
+    id: newLayerId('decal'),
+    name: 'Text',
+    type: 'decal',
+    text: 'bikepaintstudio',
+    font: 'Pacifico',
+    size: 34,
+    color: '#12304f',
+    outlineColor: '#000000',
+    outlineWidth: 0,
+    letterSpacing: 2,
+    x,
+    y: 0.52,
+    rotation,
+    glyphRotation: 0,
+    bold: false,
+    italic: false,
+    underline: false,
+    strikethrough: false,
+    visible: true,
+    opacity: 1,
+    blendMode: 'normal',
+  });
+  zones.downTube.layers = [wordmark(0.775, 180), wordmark(0.225, 0)];
+  return zones;
+}
+
 interface DesignActions {
   setActiveZone(zone: ZoneId): void;
   setFinish(zone: ZoneId, finish: FinishType): void;
@@ -269,7 +304,7 @@ export const useDesignStore = create<Store>((set, get) => {
 
   return {
     activeZone: 'topTube',
-    zones: buildInitialZones(),
+    zones: buildStartZones(),
     rim: DEFAULT_RIM,
     dividers: [],
     variant: DEFAULT_VARIANT,
