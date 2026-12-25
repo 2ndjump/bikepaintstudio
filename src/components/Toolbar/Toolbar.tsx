@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { loadDesignFile, startOver, useDesignStore, type DesignFile } from '../../state/designStore';
 import { isRimZone, type DesignState } from '../../state/types';
-import { useUIStore, type BikePart, type Lang } from '../../state/uiStore';
+import { useUIStore, type BikePart } from '../../state/uiStore';
 import { useT } from '../../i18n/useT';
 import type { I18nKey } from '../../i18n/strings';
 import type { SheetScope } from '../../export/sheetShots';
 import { exportPaintSheet } from '../../export/paintSheet';
+import { LangSwitch } from '../ui/LangSwitch';
 import { Spinner } from '../ui/Spinner';
 import { HelpTour } from './HelpTour';
 import { ModeTabs } from './ModeTabs';
@@ -32,8 +33,6 @@ const SHEET_SCOPES: { scope: SheetScope; labelKey: I18nKey }[] = [
 export function Toolbar({ floating = false }: { floating?: boolean }) {
   const state = useDesignStore();
   const t = useT();
-  const lang = useUIStore((s) => s.lang);
-  const setLang = useUIStore((s) => s.setLang);
   const galleryOpen = useUIStore((s) => s.galleryOpen);
   const setGalleryOpen = useUIStore((s) => s.setGalleryOpen);
   const undo = useDesignStore((s) => s.undo);
@@ -141,8 +140,6 @@ export function Toolbar({ floating = false }: { floating?: boolean }) {
     }, 'image/png');
   }
 
-  const langOptions: Lang[] = ['de', 'en'];
-
   return (
     <header
       data-overlay="top"
@@ -182,13 +179,7 @@ export function Toolbar({ floating = false }: { floating?: boolean }) {
         <div data-tour="parts">
           <PartsMenu />
         </div>
-        <SegmentedControl>
-          {langOptions.map((l) => (
-            <SegmentButton key={l} active={lang === l} onClick={() => setLang(l)}>
-              {l.toUpperCase()}
-            </SegmentButton>
-          ))}
-        </SegmentedControl>
+        <LangSwitch />
 
         <div data-tour="more">
           <DropMenu
@@ -371,29 +362,5 @@ function DropMenu({
         </div>
       )}
     </div>
-  );
-}
-
-function SegmentedControl({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="m3-segmented" role="group">
-      {children}
-    </div>
-  );
-}
-
-function SegmentButton({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button onClick={onClick} className={`m3-seg ${active ? 'm3-seg-active' : ''}`}>
-      {children}
-    </button>
   );
 }
