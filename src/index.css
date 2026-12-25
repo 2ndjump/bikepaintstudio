@@ -982,6 +982,7 @@ input[type="color"] { cursor: pointer; padding: 0; }
 [data-intro] :is(.glass, .viewport-dock) { opacity: 0; }
 [data-intro='flight'] :is(.glass, .viewport-dock) { animation: intro-panels 0.8s ease 2.6s both; }
 @keyframes intro-panels { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .start-float { animation: none; } }
+/* Touch devices: floating would redraw the glass over the video at full frame rate. */
+@media (prefers-reduced-motion: reduce), (pointer: coarse) { .start-float { animation: none; } }
 
 } /* end @layer components */
