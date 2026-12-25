@@ -21,7 +21,7 @@ colour zones, and drag decals straight onto the model.
 
 ### Start page
 - Opens with a camera tour of the templates; starting the studio flies the
-  camera into the start view. Add `#studio` to the URL to skip it. Re-render the
+  camera into the start view. Add `?start=0` (or `#studio`) to the URL to skip it. Re-render the
   video with `node scripts/render-intro-video.mjs`.
 
 ### Tour

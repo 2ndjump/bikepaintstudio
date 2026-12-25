@@ -10,7 +10,7 @@ const ASSETS = `${import.meta.env.BASE_URL}assets/`;
  * The start page over the studio (`children`): a softly blurred video of the templates
  * (scripts/render-intro-video.mjs) and a floating card that starts the studio.
  * The studio already loads underneath; starting fades the video out while the
- * live camera flies to the start view (Viewport/IntroFlight). `#studio` in the
+ * live camera flies to the start view (Viewport/IntroFlight). `?start=0` (or `#studio`) in the
  * URL skips it all.
  */
 export function StartPage({ children }: { children: ReactNode }) {
