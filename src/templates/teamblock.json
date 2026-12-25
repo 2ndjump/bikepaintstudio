@@ -3,17 +3,33 @@
   "zones": {
     "headTube": {
       "finish": "glossy",
-      "baseColor": "#00a3e0",
+      "baseColor": "#f4f4f1",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
         "#22d3ee"
       ],
-      "layers": []
+      "layers": [
+        {
+          "id": "shape-t3f",
+          "name": "Collar",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#e0262e",
+          "x": 0.5,
+          "y": 0.95,
+          "width": 1,
+          "height": 0.1,
+          "rotation": 0
+        }
+      ]
     },
     "topTube": {
       "finish": "glossy",
-      "baseColor": "#00a3e0",
+      "baseColor": "#f4f4f1",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -23,7 +39,7 @@
     },
     "downTube": {
       "finish": "glossy",
-      "baseColor": "#00a3e0",
+      "baseColor": "#f4f4f1",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -31,48 +47,48 @@
       ],
       "layers": [
         {
-          "letterSpacing": 4,
-          "glyphRotation": 0,
-          "id": "decal-t21",
-          "name": "Wordmark",
+          "id": "decal-t3b",
+          "name": "VELTRIX",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "VELTRIX",
-          "font": "Exo 2",
-          "size": 40,
-          "color": "#ffffff",
+          "font": "Archivo Black",
+          "size": 31,
+          "color": "#e0262e",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 2,
           "x": 0.25,
-          "y": 0.7,
+          "y": 0.64,
           "rotation": 0,
-          "bold": true,
-          "italic": true,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
           "underline": false,
           "strikethrough": false
         },
         {
-          "letterSpacing": 4,
-          "glyphRotation": 0,
-          "id": "decal-t22",
-          "name": "Wordmark (L)",
+          "id": "decal-t3c",
+          "name": "VELTRIX (L)",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "VELTRIX",
-          "font": "Exo 2",
-          "size": 40,
-          "color": "#ffffff",
+          "font": "Archivo Black",
+          "size": 31,
+          "color": "#e0262e",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 2,
           "x": 0.75,
-          "y": 0.7,
+          "y": 0.64,
           "rotation": 180,
-          "bold": true,
-          "italic": true,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
           "underline": false,
           "strikethrough": false
         }
@@ -80,17 +96,33 @@
     },
     "seatTube": {
       "finish": "glossy",
-      "baseColor": "#00a3e0",
+      "baseColor": "#f4f4f1",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
         "#22d3ee"
       ],
-      "layers": []
+      "layers": [
+        {
+          "id": "shape-t3e",
+          "name": "Cap",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffc91f",
+          "x": 0.5,
+          "y": 0.03,
+          "width": 1,
+          "height": 0.08,
+          "rotation": 0
+        }
+      ]
     },
     "seatStays": {
       "finish": "glossy",
-      "baseColor": "#00a3e0",
+      "baseColor": "#f4f4f1",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -100,7 +132,7 @@
     },
     "chainStays": {
       "finish": "glossy",
-      "baseColor": "#00a3e0",
+      "baseColor": "#f4f4f1",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -110,17 +142,7 @@
     },
     "fork": {
       "finish": "glossy",
-      "baseColor": "#00a3e0",
-      "chameleonColors": [
-        "#3b82f6",
-        "#c026d3",
-        "#22d3ee"
-      ],
-      "layers": []
-    },
-    "frontRim": {
-      "finish": "glossy",
-      "baseColor": "#111111",
+      "baseColor": "#f4f4f1",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -128,25 +150,51 @@
       ],
       "layers": [
         {
-          "letterSpacing": 4,
-          "glyphRotation": 0,
-          "id": "decal-t2d",
-          "name": "Rim 1",
+          "id": "shape-t3d",
+          "name": "Tip",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffc91f",
+          "x": 0.5,
+          "y": 0.86,
+          "width": 1,
+          "height": 0.28,
+          "rotation": 0
+        }
+      ]
+    },
+    "frontRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t3h",
+          "name": "VELTRIX",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "VELTRIX",
-          "font": "Exo 2",
-          "size": 50,
-          "color": "#ff2d87",
+          "font": "Archivo Black",
+          "size": 40,
+          "color": "#f4f4f1",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 3,
           "x": 0.25,
           "y": 0.5,
           "rotation": 0,
-          "bold": true,
-          "italic": true,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
           "underline": false,
           "strikethrough": false,
           "repeat": 2
@@ -155,7 +203,7 @@
     },
     "rearRim": {
       "finish": "glossy",
-      "baseColor": "#111111",
+      "baseColor": "#121212",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -163,30 +211,40 @@
       ],
       "layers": [
         {
-          "letterSpacing": 4,
-          "glyphRotation": 0,
-          "id": "decal-t2h",
-          "name": "Rim 1",
+          "id": "decal-t3i",
+          "name": "VELTRIX",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "VELTRIX",
-          "font": "Exo 2",
-          "size": 50,
-          "color": "#ff2d87",
+          "font": "Archivo Black",
+          "size": 40,
+          "color": "#f4f4f1",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 3,
           "x": 0.25,
           "y": 0.5,
           "rotation": 0,
-          "bold": true,
-          "italic": true,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
           "underline": false,
           "strikethrough": false,
           "repeat": 2
         }
       ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
     }
   },
   "rim": {
@@ -196,21 +254,21 @@
   },
   "dividers": [
     {
-      "id": "div-t26",
-      "color": "#ff2d87",
-      "ax": -0.6,
-      "ay": 0.33,
-      "bx": 0.8,
-      "by": 0.2,
+      "id": "div-t39",
+      "color": "#1b46c2",
+      "ax": 0.39,
+      "ay": -0.3,
+      "bx": -0.21,
+      "by": 0.7,
       "softness": 0
     },
     {
-      "id": "div-t27",
-      "color": "#111111",
-      "ax": -0.6,
-      "ay": 0.312,
-      "bx": 0.8,
-      "by": 0.18200000000000002,
+      "id": "div-t3a",
+      "color": "#0f2a7a",
+      "ax": 0.21,
+      "ay": -0.3,
+      "bx": -0.39,
+      "by": 0.7,
       "softness": 0
     }
   ],
@@ -219,9 +277,10 @@
     "style": "aero"
   },
   "palette": [
-    "#00a3e0",
-    "#111111",
-    "#ff2d87",
-    "#ffffff"
+    "#f4f4f1",
+    "#1b46c2",
+    "#0f2a7a",
+    "#e0262e",
+    "#ffc91f"
   ]
 }

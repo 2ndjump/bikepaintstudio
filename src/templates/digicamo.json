@@ -1,0 +1,462 @@
+{
+  "activeZone": "topTube",
+  "zones": {
+    "headTube": {
+      "finish": "satin",
+      "baseColor": "#c9ccd0",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t327",
+          "name": "Camo mid",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "digicamo",
+          "color": "#8b9097",
+          "scale": 46,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "pattern-t328",
+          "name": "Camo dark",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "digicamo",
+          "color": "#33373d",
+          "scale": 46,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 180,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "topTube": {
+      "finish": "satin",
+      "baseColor": "#c9ccd0",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t329",
+          "name": "Camo mid",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "digicamo",
+          "color": "#8b9097",
+          "scale": 46,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "pattern-t32a",
+          "name": "Camo dark",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "digicamo",
+          "color": "#33373d",
+          "scale": 46,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 180,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "downTube": {
+      "finish": "satin",
+      "baseColor": "#c9ccd0",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t32b",
+          "name": "Camo mid",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "digicamo",
+          "color": "#8b9097",
+          "scale": 46,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "pattern-t32c",
+          "name": "Camo dark",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "digicamo",
+          "color": "#33373d",
+          "scale": 46,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 180,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "decal-t32o",
+          "name": "PHALANX",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "PHALANX",
+          "font": "Chakra Petch",
+          "size": 44,
+          "color": "#ffffff",
+          "outlineColor": "#15171a",
+          "outlineWidth": 4,
+          "letterSpacing": 4,
+          "x": 0.25,
+          "y": 0.55,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false
+        },
+        {
+          "id": "decal-t32p",
+          "name": "PHALANX (L)",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "PHALANX",
+          "font": "Chakra Petch",
+          "size": 44,
+          "color": "#ffffff",
+          "outlineColor": "#15171a",
+          "outlineWidth": 4,
+          "letterSpacing": 4,
+          "x": 0.75,
+          "y": 0.55,
+          "rotation": 180,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false
+        }
+      ]
+    },
+    "seatTube": {
+      "finish": "satin",
+      "baseColor": "#c9ccd0",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t32d",
+          "name": "Camo mid",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "digicamo",
+          "color": "#8b9097",
+          "scale": 46,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "pattern-t32e",
+          "name": "Camo dark",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "digicamo",
+          "color": "#33373d",
+          "scale": 46,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 180,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "seatStays": {
+      "finish": "satin",
+      "baseColor": "#c9ccd0",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t32f",
+          "name": "Camo mid",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "digicamo",
+          "color": "#8b9097",
+          "scale": 46,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "pattern-t32g",
+          "name": "Camo dark",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "digicamo",
+          "color": "#33373d",
+          "scale": 46,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 180,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "chainStays": {
+      "finish": "satin",
+      "baseColor": "#c9ccd0",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t32h",
+          "name": "Camo mid",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "digicamo",
+          "color": "#8b9097",
+          "scale": 46,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "pattern-t32i",
+          "name": "Camo dark",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "digicamo",
+          "color": "#33373d",
+          "scale": 46,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 180,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "fork": {
+      "finish": "satin",
+      "baseColor": "#c9ccd0",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t32j",
+          "name": "Camo mid",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "digicamo",
+          "color": "#8b9097",
+          "scale": 46,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "pattern-t32k",
+          "name": "Camo dark",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "digicamo",
+          "color": "#33373d",
+          "scale": 46,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 180,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "frontRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t32m",
+          "name": "PHALANX",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "PHALANX",
+          "font": "Chakra Petch",
+          "size": 46,
+          "color": "#c9ccd0",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 5,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "rearRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t32n",
+          "name": "PHALANX",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "PHALANX",
+          "font": "Chakra Petch",
+          "size": 46,
+          "color": "#c9ccd0",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 5,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    }
+  },
+  "rim": {
+    "depth": 60,
+    "width": 25,
+    "spokeCount": 20
+  },
+  "dividers": [],
+  "variant": {
+    "discipline": "road",
+    "style": "aero"
+  },
+  "palette": [
+    "#c9ccd0",
+    "#8b9097",
+    "#33373d",
+    "#e8002a"
+  ]
+}

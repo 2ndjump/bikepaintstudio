@@ -3,7 +3,7 @@
   "zones": {
     "headTube": {
       "finish": "glossy",
-      "baseColor": "#8fd1c4",
+      "baseColor": "#121b46",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -11,25 +11,25 @@
       ],
       "layers": [
         {
-          "id": "shape-t264",
-          "name": "Band",
+          "id": "shape-t3o",
+          "name": "Collar",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "shape",
           "shape": "rectangle",
-          "color": "#1b2a4a",
+          "color": "#7fdcc6",
           "x": 0.5,
-          "y": 0.5,
+          "y": 0.03,
           "width": 1,
-          "height": 0.06,
+          "height": 0.07,
           "rotation": 0
         }
       ]
     },
     "topTube": {
       "finish": "glossy",
-      "baseColor": "#8fd1c4",
+      "baseColor": "#121b46",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -39,7 +39,7 @@
     },
     "downTube": {
       "finish": "glossy",
-      "baseColor": "#8fd1c4",
+      "baseColor": "#121b46",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -47,93 +47,48 @@
       ],
       "layers": [
         {
-          "id": "shape-t25u",
-          "name": "Panel",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "rectangle",
-          "color": "#1b2a4a",
-          "x": 0.5,
-          "y": 0.52,
-          "width": 1,
-          "height": 0.4,
-          "rotation": 0
-        },
-        {
-          "id": "shape-t25v",
-          "name": "Pinstripe low",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "rectangle",
-          "color": "#ffffff",
-          "x": 0.5,
-          "y": 0.31,
-          "width": 1,
-          "height": 0.01,
-          "rotation": 0
-        },
-        {
-          "id": "shape-t25w",
-          "name": "Pinstripe high",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "rectangle",
-          "color": "#ffffff",
-          "x": 0.5,
-          "y": 0.73,
-          "width": 1,
-          "height": 0.01,
-          "rotation": 0
-        },
-        {
-          "letterSpacing": 4,
-          "glyphRotation": 0,
-          "id": "decal-t25x",
-          "name": "Wordmark",
+          "id": "decal-t3j",
+          "name": "LEGGERA",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "LEGGERA",
-          "font": "Alfa Slab One",
-          "size": 30,
-          "color": "#8fd1c4",
+          "font": "Barlow Condensed",
+          "size": 46,
+          "color": "#f3f6f5",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 4,
           "x": 0.25,
-          "y": 0.52,
+          "y": 0.55,
           "rotation": 0,
-          "bold": false,
-          "italic": false,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": true,
           "underline": false,
           "strikethrough": false
         },
         {
-          "letterSpacing": 4,
-          "glyphRotation": 0,
-          "id": "decal-t25y",
-          "name": "Wordmark (L)",
+          "id": "decal-t3k",
+          "name": "LEGGERA (L)",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "LEGGERA",
-          "font": "Alfa Slab One",
-          "size": 30,
-          "color": "#8fd1c4",
+          "font": "Barlow Condensed",
+          "size": 46,
+          "color": "#f3f6f5",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 4,
           "x": 0.75,
-          "y": 0.52,
+          "y": 0.55,
           "rotation": 180,
-          "bold": false,
-          "italic": false,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": true,
           "underline": false,
           "strikethrough": false
         }
@@ -141,7 +96,17 @@
     },
     "seatTube": {
       "finish": "glossy",
-      "baseColor": "#8fd1c4",
+      "baseColor": "#121b46",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "seatStays": {
+      "finish": "glossy",
+      "baseColor": "#121b46",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -149,85 +114,25 @@
       ],
       "layers": [
         {
-          "id": "shape-t25z",
-          "name": "Panel",
+          "id": "shape-t3m",
+          "name": "Mint",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "shape",
           "shape": "rectangle",
-          "color": "#1b2a4a",
+          "color": "#7fdcc6",
           "x": 0.5,
-          "y": 0.28,
+          "y": 0.16,
           "width": 1,
-          "height": 0.18,
-          "rotation": 0
-        },
-        {
-          "id": "shape-t260",
-          "name": "Pinstripe top",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "rectangle",
-          "color": "#ffffff",
-          "x": 0.5,
-          "y": 0.185,
-          "width": 1,
-          "height": 0.01,
-          "rotation": 0
-        },
-        {
-          "id": "shape-t261",
-          "name": "Pinstripe bottom",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "rectangle",
-          "color": "#ffffff",
-          "x": 0.5,
-          "y": 0.375,
-          "width": 1,
-          "height": 0.01,
+          "height": 0.34,
           "rotation": 0
         }
       ]
     },
-    "seatStays": {
-      "finish": "glossy",
-      "baseColor": "#8fd1c4",
-      "chameleonColors": [
-        "#3b82f6",
-        "#c026d3",
-        "#22d3ee"
-      ],
-      "layers": []
-    },
     "chainStays": {
       "finish": "glossy",
-      "baseColor": "#8fd1c4",
-      "chameleonColors": [
-        "#3b82f6",
-        "#c026d3",
-        "#22d3ee"
-      ],
-      "layers": []
-    },
-    "fork": {
-      "finish": "glossy",
-      "baseColor": "#8fd1c4",
-      "chameleonColors": [
-        "#3b82f6",
-        "#c026d3",
-        "#22d3ee"
-      ],
-      "layers": []
-    },
-    "frontRim": {
-      "finish": "glossy",
-      "baseColor": "#151a26",
+      "baseColor": "#121b46",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -235,25 +140,77 @@
       ],
       "layers": [
         {
-          "letterSpacing": 4,
-          "glyphRotation": 0,
-          "id": "decal-t268",
-          "name": "Rim 1",
+          "id": "shape-t3l",
+          "name": "Mint",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#7fdcc6",
+          "x": 0.5,
+          "y": 0.3,
+          "width": 1,
+          "height": 0.62,
+          "rotation": 0
+        }
+      ]
+    },
+    "fork": {
+      "finish": "glossy",
+      "baseColor": "#121b46",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t3n",
+          "name": "Mint",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#7fdcc6",
+          "x": 0.5,
+          "y": 0.8,
+          "width": 1,
+          "height": 0.44,
+          "rotation": 0
+        }
+      ]
+    },
+    "frontRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t3q",
+          "name": "LEGGERA",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "LEGGERA",
-          "font": "Alfa Slab One",
-          "size": 46,
-          "color": "#8fd1c4",
+          "font": "Barlow Condensed",
+          "size": 50,
+          "color": "#7fdcc6",
           "outlineColor": "#000000",
           "outlineWidth": 0,
-          "x": 0,
+          "letterSpacing": 4,
+          "x": 0.25,
           "y": 0.5,
           "rotation": 0,
-          "bold": false,
-          "italic": false,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": true,
           "underline": false,
           "strikethrough": false,
           "repeat": 2
@@ -262,7 +219,7 @@
     },
     "rearRim": {
       "finish": "glossy",
-      "baseColor": "#151a26",
+      "baseColor": "#121212",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -270,45 +227,56 @@
       ],
       "layers": [
         {
-          "letterSpacing": 4,
-          "glyphRotation": 0,
-          "id": "decal-t26b",
-          "name": "Rim 1",
+          "id": "decal-t3r",
+          "name": "LEGGERA",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "LEGGERA",
-          "font": "Alfa Slab One",
-          "size": 46,
-          "color": "#8fd1c4",
+          "font": "Barlow Condensed",
+          "size": 50,
+          "color": "#7fdcc6",
           "outlineColor": "#000000",
           "outlineWidth": 0,
-          "x": 0,
+          "letterSpacing": 4,
+          "x": 0.25,
           "y": 0.5,
           "rotation": 0,
-          "bold": false,
-          "italic": false,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": true,
           "underline": false,
           "strikethrough": false,
           "repeat": 2
         }
       ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
     }
   },
   "rim": {
-    "depth": 35,
+    "depth": 50,
     "width": 25,
     "spokeCount": 20
   },
   "dividers": [],
   "variant": {
     "discipline": "road",
-    "style": "classic"
+    "style": "aero"
   },
   "palette": [
-    "#8fd1c4",
-    "#1b2a4a",
-    "#ffffff"
+    "#121b46",
+    "#7fdcc6",
+    "#f3f6f5",
+    "#2a3a86"
   ]
 }

@@ -3,27 +3,7 @@
   "zones": {
     "headTube": {
       "finish": "glossy",
-      "baseColor": "#0c0c10",
-      "chameleonColors": [
-        "#3b82f6",
-        "#c026d3",
-        "#22d3ee"
-      ],
-      "layers": []
-    },
-    "topTube": {
-      "finish": "glossy",
-      "baseColor": "#0c0c10",
-      "chameleonColors": [
-        "#3b82f6",
-        "#c026d3",
-        "#22d3ee"
-      ],
-      "layers": []
-    },
-    "downTube": {
-      "finish": "glossy",
-      "baseColor": "#0c0c10",
+      "baseColor": "#e8321f",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -31,48 +11,154 @@
       ],
       "layers": [
         {
-          "letterSpacing": 4,
-          "glyphRotation": 0,
-          "id": "decal-t23z",
-          "name": "Wordmark",
+          "id": "image-t334",
+          "name": "Brush",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "image",
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1024' height='1024' viewBox='0 0 155 150' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cg id='a'%3E%3Cpath fill='%23ffffff' d='M0 97.2L9.7 95.3L19.4 93.4L29.1 91.8L38.8 90.6L48.4 90.1L58.1 90.4L67.8 91.3L77.5 92.8L87.2 94.7L96.9 96.6L106.6 98.2L116.3 99.4L125.9 99.9L135.6 99.6L145.3 98.7L155 97.2L155 106.1L145.3 108L135.6 109.6L125.9 110.7L116.3 111.2L106.6 110.9L96.9 109.9L87.2 108.3L77.5 106.5L67.8 104.6L58.1 103L48.4 101.8L38.8 101.4L29.1 101.7L19.4 102.7L9.7 104.2L0 106.1Z'/%3E%3Cpath fill='%23ffffff' d='M0 119.9L9.7 118.6L19.4 116.9L29.1 115.3L38.8 113.8L48.4 112.8L58.1 112.4L67.8 112.6L77.5 113.4L87.2 114.8L96.9 116.4L106.6 118.1L116.3 119.5L125.9 120.6L135.6 121L145.3 120.8L155 119.9L155 129.4L145.3 130.8L135.6 131.8L125.9 132.3L116.3 132L106.6 131.1L96.9 129.8L87.2 128.1L77.5 126.5L67.8 125L58.1 124L48.4 123.6L38.8 123.9L29.1 124.7L19.4 126.1L9.7 127.7L0 129.4Z'/%3E%3Cpath fill='%23ffffff' d='M0 134.3L9.7 135.7L19.4 137.6L29.1 139.6L38.8 141.4L48.4 142.7L58.1 143.3L67.8 143.2L77.5 142.4L87.2 140.9L96.9 139.1L106.6 137.1L116.3 135.3L125.9 134L135.6 133.3L145.3 133.4L155 134.3L155 147.5L145.3 145.9L135.6 144.9L125.9 144.5L116.3 145L106.6 146.2L96.9 147.8L87.2 149.8L77.5 151.7L67.8 153.3L58.1 154.3L48.4 154.7L38.8 154.2L29.1 153L19.4 151.4L9.7 149.4L0 147.5Z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' x='155'/%3E%3Cuse href='%23a' x='-155'/%3E%3C/svg%3E",
+          "x": 0.5,
+          "y": 0.5,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "brightness": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "hueShift": 0,
+          "dodge": 0,
+          "burn": 0,
+          "levelsBlack": 0,
+          "levelsGamma": 1,
+          "levelsWhite": 1
+        }
+      ]
+    },
+    "topTube": {
+      "finish": "glossy",
+      "baseColor": "#e8321f",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t335",
+          "name": "Yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffd000",
+          "x": 0.5,
+          "y": 0.14,
+          "width": 1,
+          "height": 0.36,
+          "rotation": 0
+        },
+        {
+          "id": "image-t336",
+          "name": "Brush",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "image",
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='1024' viewBox='0 0 83 530' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cg id='a'%3E%3Cpath fill='%23131313' d='M0 65.9L5.2 64.2L10.4 61.9L15.6 59.3L20.8 56.8L25.9 54.8L31.1 53.6L36.3 53.3L41.5 54.1L46.7 55.8L51.9 58.1L57.1 60.7L62.3 63.2L67.4 65.2L72.6 66.4L77.8 66.7L83 65.9L83 75.1L77.8 77L72.6 78L67.4 78.1L62.3 77.2L57.1 75.4L51.9 73L46.7 70.4L41.5 67.9L36.3 66L31.1 65L25.9 64.9L20.8 65.9L15.6 67.7L10.4 70.1L5.2 72.7L0 75.1Z'/%3E%3Cpath fill='%23131313' d='M0 77.1L5.2 77.4L10.4 78.4L15.6 80L20.8 81.9L25.9 83.8L31.1 85.5L36.3 86.7L41.5 87.2L46.7 86.9L51.9 85.9L57.1 84.3L62.3 82.4L67.4 80.5L72.6 78.8L77.8 77.6L83 77.1L83 89.1L77.8 88.6L72.6 88.9L67.4 89.9L62.3 91.5L57.1 93.4L51.9 95.3L46.7 97L41.5 98.2L36.3 98.7L31.1 98.4L25.9 97.4L20.8 95.8L15.6 93.9L10.4 92L5.2 90.3L0 89.1Z'/%3E%3Cpath fill='%23131313' d='M0 107.9L5.2 106.9L10.4 105.5L15.6 104L20.8 102.4L25.9 101.2L31.1 100.4L36.3 100.2L41.5 100.7L46.7 101.7L51.9 103L57.1 104.6L62.3 106.1L67.4 107.4L72.6 108.1L77.8 108.3L83 107.9L83 118.1L77.8 119.2L72.6 119.8L67.4 119.8L62.3 119.1L57.1 118L51.9 116.5L46.7 115L41.5 113.5L36.3 112.4L31.1 111.8L25.9 111.8L20.8 112.5L15.6 113.6L10.4 115.1L5.2 116.6L0 118.1Z'/%3E%3Cpath fill='%23131313' d='M0 131.5L5.2 130.1L10.4 128.2L15.6 126L20.8 123.8L25.9 122.1L31.1 121L36.3 120.7L41.5 121.3L46.7 122.7L51.9 124.7L57.1 126.9L62.3 129L67.4 130.8L72.6 131.8L77.8 132.1L83 131.5L83 141.2L77.8 142.7L72.6 143.5L67.4 143.5L62.3 142.6L57.1 141.1L51.9 139L46.7 136.8L41.5 134.7L36.3 133.2L31.1 132.3L25.9 132.4L20.8 133.2L15.6 134.8L10.4 136.9L5.2 139.1L0 141.2Z'/%3E%3Cpath fill='%23131313' d='M0 146L5.2 147.2L10.4 148.6L15.6 150L20.8 151.2L25.9 152L31.1 152.3L36.3 152L41.5 151.2L46.7 150L51.9 148.6L57.1 147.2L62.3 146L67.4 145.2L72.6 144.9L77.8 145.2L83 146L83 159L77.8 157.8L72.6 156.8L67.4 156.4L62.3 156.5L57.1 157.2L51.9 158.3L46.7 159.7L41.5 161.1L36.3 162.4L31.1 163.3L25.9 163.8L20.8 163.6L15.6 163L10.4 161.9L5.2 160.5L0 159Z'/%3E%3Cpath fill='%23131313' d='M0 170L5.2 168.5L10.4 167.3L15.6 166.7L20.8 166.7L25.9 167.3L31.1 168.4L36.3 169.9L41.5 171.5L46.7 173L51.9 174.1L57.1 174.7L62.3 174.8L67.4 174.2L72.6 173L77.8 171.6L83 170L83 179.6L77.8 181L72.6 182.6L67.4 184.2L62.3 185.4L57.1 186.2L51.9 186.3L46.7 185.9L41.5 184.8L36.3 183.4L31.1 181.8L25.9 180.3L20.8 179L15.6 178.3L10.4 178.1L5.2 178.6L0 179.6Z'/%3E%3Cpath fill='%23131313' d='M0 194.8L5.2 197.1L10.4 198.6L15.6 199.3L20.8 199.1L25.9 197.8L31.1 195.8L36.3 193.4L41.5 190.9L46.7 188.7L51.9 187.1L57.1 186.4L62.3 186.7L67.4 187.9L72.6 189.9L77.8 192.3L83 194.8L83 209.1L77.8 207L72.6 204.5L67.4 202L62.3 199.9L57.1 198.4L51.9 197.9L46.7 198.3L41.5 199.7L36.3 201.7L31.1 204.2L25.9 206.7L20.8 208.9L15.6 210.3L10.4 210.9L5.2 210.4L0 209.1Z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' x='83'/%3E%3Cuse href='%23a' x='-83'/%3E%3C/svg%3E",
+          "x": 0.5,
+          "y": 0.5,
+          "scaleX": 4,
+          "scaleY": 4,
+          "rotation": 0,
+          "brightness": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "hueShift": 0,
+          "dodge": 0,
+          "burn": 0,
+          "levelsBlack": 0,
+          "levelsGamma": 1,
+          "levelsWhite": 1
+        }
+      ]
+    },
+    "downTube": {
+      "finish": "glossy",
+      "baseColor": "#131313",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "image-t33b",
+          "name": "Brush",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "image",
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='1024' viewBox='0 0 164 580' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cg id='a'%3E%3Cpath fill='%23e8321f' d='M0 447.2L10.3 448.8L20.5 451.4L30.8 454.6L41 457.8L51.3 460.5L61.5 462.5L71.8 463.3L82 462.8L92.3 461.2L102.5 458.6L112.8 455.4L123 452.2L133.3 449.5L143.5 447.5L153.8 446.7L164 447.2L164 465.7L153.8 463.8L143.5 463L133.3 463.4L123 465.1L112.8 467.7L102.5 470.8L92.3 474L82 476.8L71.8 478.7L61.5 479.5L51.3 479.1L41 477.4L30.8 474.8L20.5 471.7L10.3 468.5L0 465.7Z'/%3E%3Cpath fill='%23e8321f' d='M0 487L10.3 488.8L20.5 490.2L30.8 491L41 491.1L51.3 490.4L61.5 489.2L71.8 487.4L82 485.5L92.3 483.7L102.5 482.3L112.8 481.5L123 481.4L133.3 482.1L143.5 483.3L153.8 485.1L164 487L164 505.4L153.8 503.7L143.5 501.8L133.3 500L123 498.6L112.8 497.8L102.5 497.7L92.3 498.3L82 499.6L71.8 501.3L61.5 503.2L51.3 505L41 506.4L30.8 507.2L20.5 507.3L10.3 506.7L0 505.4Z'/%3E%3Cpath fill='%23e8321f' d='M0 522.6L10.3 522.8L20.5 522.3L30.8 520.9L41 519.1L51.3 517L61.5 515L71.8 513.4L82 512.4L92.3 512.2L102.5 512.7L112.8 514.1L123 515.9L133.3 518L143.5 520L153.8 521.6L164 522.6L164 539L153.8 539L143.5 538.2L133.3 536.7L123 534.8L112.8 532.7L102.5 530.8L92.3 529.3L82 528.5L71.8 528.5L61.5 529.3L51.3 530.8L41 532.7L30.8 534.8L20.5 536.7L10.3 538.2L0 539Z'/%3E%3Cpath fill='%23e8321f' d='M0 540.9L10.3 540.9L20.5 542.1L30.8 544.3L41 547.2L51.3 550.3L61.5 553.2L71.8 555.4L82 556.6L92.3 556.6L102.5 555.4L112.8 553.2L123 550.3L133.3 547.2L143.5 544.3L153.8 542.1L164 540.9L164 557.4L153.8 557.1L143.5 557.9L133.3 559.9L123 562.7L112.8 565.7L102.5 568.7L92.3 571.1L82 572.6L71.8 572.9L61.5 572.1L51.3 570.1L41 567.3L30.8 564.3L20.5 561.3L10.3 558.9L0 557.4Z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' x='164'/%3E%3Cuse href='%23a' x='-164'/%3E%3C/svg%3E",
+          "x": 0.5,
+          "y": 0.5,
+          "scaleX": 3.2,
+          "scaleY": 3.2,
+          "rotation": 0,
+          "brightness": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "hueShift": 0,
+          "dodge": 0,
+          "burn": 0,
+          "levelsBlack": 0,
+          "levelsGamma": 1,
+          "levelsWhite": 1
+        },
+        {
+          "id": "decal-t33c",
+          "name": "SYNTAX",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "SYNTAX",
-          "font": "Rubik Glitch",
-          "size": 46,
-          "color": "#f2f2f2",
+          "font": "Archivo Black",
+          "size": 37,
+          "color": "#ffffff",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 2,
           "x": 0.25,
-          "y": 0.5,
+          "y": 0.42,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": false,
-          "italic": false,
+          "italic": true,
           "underline": false,
           "strikethrough": false
         },
         {
-          "letterSpacing": 4,
-          "glyphRotation": 0,
-          "id": "decal-t240",
-          "name": "Wordmark (L)",
+          "id": "decal-t33d",
+          "name": "SYNTAX (L)",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "SYNTAX",
-          "font": "Rubik Glitch",
-          "size": 46,
-          "color": "#f2f2f2",
+          "font": "Archivo Black",
+          "size": 37,
+          "color": "#ffffff",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 2,
           "x": 0.75,
-          "y": 0.5,
+          "y": 0.42,
           "rotation": 180,
+          "glyphRotation": 0,
           "bold": false,
-          "italic": false,
+          "italic": true,
           "underline": false,
           "strikethrough": false
         }
@@ -80,37 +166,124 @@
     },
     "seatTube": {
       "finish": "glossy",
-      "baseColor": "#0c0c10",
+      "baseColor": "#131313",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
         "#22d3ee"
       ],
-      "layers": []
+      "layers": [
+        {
+          "id": "shape-t337",
+          "name": "Yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffd000",
+          "x": 0.5,
+          "y": 0.17,
+          "width": 1,
+          "height": 0.34,
+          "rotation": 0
+        },
+        {
+          "id": "image-t338",
+          "name": "Brush",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "image",
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='1024' viewBox='0 0 115 540' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cg id='a'%3E%3Cpath fill='%23131313' d='M0 100.6L7.2 100.6L14.4 99.7L21.6 98.1L28.8 96L35.9 93.8L43.1 91.8L50.3 90.2L57.5 89.4L64.7 89.4L71.9 90.3L79.1 91.9L86.3 94L93.4 96.2L100.6 98.2L107.8 99.8L115 100.6L115 113L107.8 113.2L100.6 112.6L93.4 111.3L86.3 109.3L79.1 107.1L71.9 105L64.7 103.2L57.5 102.2L50.3 101.9L43.1 102.5L35.9 103.9L28.8 105.8L21.6 108L14.4 110.1L7.2 111.9L0 113Z'/%3E%3Cpath fill='%23131313' d='M0 121.2L7.2 118.9L14.4 116.6L21.6 114.8L28.8 113.6L35.9 113.2L43.1 113.8L50.3 115.2L57.5 117.1L64.7 119.4L71.9 121.7L79.1 123.6L86.3 124.8L93.4 125.1L100.6 124.6L107.8 123.2L115 121.2L115 130.8L107.8 133.1L100.6 135.3L93.4 136.8L86.3 137.6L79.1 137.5L71.9 136.5L64.7 134.8L57.5 132.6L50.3 130.3L43.1 128.2L35.9 126.6L28.8 125.9L21.6 126L14.4 126.9L7.2 128.6L0 130.8Z'/%3E%3Cpath fill='%23131313' d='M0 140.2L7.2 139.5L14.4 139.3L21.6 139.7L28.8 140.7L35.9 142.1L43.1 143.7L50.3 145.2L57.5 146.4L64.7 147.2L71.9 147.4L79.1 146.9L86.3 145.9L93.4 144.6L100.6 143L107.8 141.5L115 140.2L115 151.9L107.8 152.5L100.6 153.7L93.4 155.1L86.3 156.7L79.1 158.2L71.9 159.3L64.7 159.9L57.5 159.9L50.3 159.3L43.1 158.1L35.9 156.7L28.8 155.1L21.6 153.6L14.4 152.5L7.2 151.9L0 151.9Z'/%3E%3Cpath fill='%23131313' d='M0 162L7.2 164.1L14.4 166.7L21.6 169.5L28.8 171.9L35.9 173.7L43.1 174.5L50.3 174.2L57.5 173L64.7 170.9L71.9 168.3L79.1 165.5L86.3 163.1L93.4 161.3L100.6 160.5L107.8 160.8L115 162L115 177.4L107.8 175.1L100.6 173.6L93.4 173L86.3 173.6L79.1 175.1L71.9 177.4L64.7 180.1L57.5 182.8L50.3 185L43.1 186.6L35.9 187.1L28.8 186.6L21.6 185L14.4 182.8L7.2 180.1L0 177.4Z'/%3E%3Cpath fill='%23131313' d='M0 189.2L7.2 187.2L14.4 185.8L21.6 185.3L28.8 185.8L35.9 187.2L43.1 189.2L50.3 191.7L57.5 194.1L64.7 196.2L71.9 197.6L79.1 198L86.3 197.6L93.4 196.2L100.6 194.1L107.8 191.7L115 189.2L115 199.3L107.8 201.2L100.6 203.5L93.4 206L86.3 208.2L79.1 209.8L71.9 210.6L64.7 210.3L57.5 209.2L50.3 207.3L43.1 204.9L35.9 202.4L28.8 200.2L21.6 198.6L14.4 197.9L7.2 198.1L0 199.3Z'/%3E%3Cpath fill='%23131313' d='M0 219.8L7.2 218.8L14.4 217.4L21.6 215.7L28.8 214L35.9 212.6L43.1 211.7L50.3 211.4L57.5 211.8L64.7 212.8L71.9 214.3L79.1 216L86.3 217.6L93.4 219L100.6 220L107.8 220.2L115 219.8L115 231L107.8 232.2L100.6 232.8L93.4 232.7L86.3 231.9L79.1 230.6L71.9 229L64.7 227.3L57.5 225.8L50.3 224.6L43.1 224L35.9 224.1L28.8 224.9L21.6 226.2L14.4 227.8L7.2 229.5L0 231Z'/%3E%3Cpath fill='%23ffffff' d='M0 336.9L7.2 335.6L14.4 333.4L21.6 330.7L28.8 327.9L35.9 325.4L43.1 323.6L50.3 322.8L57.5 323.1L64.7 324.4L71.9 326.6L79.1 329.3L86.3 332.1L93.4 334.6L100.6 336.4L107.8 337.2L115 336.9L115 352.4L107.8 354L100.6 354.6L93.4 354L86.3 352.5L79.1 350.2L71.9 347.4L64.7 344.7L57.5 342.3L50.3 340.7L43.1 340.1L35.9 340.6L28.8 342.2L21.6 344.5L14.4 347.2L7.2 350L0 352.4Z'/%3E%3Cpath fill='%23ffffff' d='M0 368.2L7.2 365L14.4 361.6L21.6 358.5L28.8 356.1L35.9 354.8L43.1 354.8L50.3 356.1L57.5 358.5L64.7 361.6L71.9 365L79.1 368.2L86.3 370.6L93.4 371.9L100.6 371.9L107.8 370.6L115 368.2L115 381.4L107.8 384.7L100.6 387.4L93.4 389L86.3 389.3L79.1 388.4L71.9 386.2L64.7 383.3L57.5 379.9L50.3 376.6L43.1 374L35.9 372.4L28.8 372L21.6 373L14.4 375.1L7.2 378.1L0 381.4Z'/%3E%3Cpath fill='%23ffffff' d='M0 391.9L7.2 394.3L14.4 397.1L21.6 399.9L28.8 402.1L35.9 403.5L43.1 403.9L50.3 403.2L57.5 401.5L64.7 399L71.9 396.2L79.1 393.4L86.3 391.2L93.4 389.8L100.6 389.4L107.8 390.2L115 391.9L115 412.4L107.8 409.8L100.6 407.9L93.4 406.8L86.3 406.9L79.1 408.1L71.9 410.1L64.7 412.7L57.5 415.6L50.3 418.2L43.1 420.1L35.9 421.2L28.8 421.1L21.6 419.9L14.4 417.9L7.2 415.3L0 412.4Z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' x='115'/%3E%3Cuse href='%23a' x='-115'/%3E%3C/svg%3E",
+          "x": 0.5,
+          "y": 0.5,
+          "scaleX": 4,
+          "scaleY": 4,
+          "rotation": 0,
+          "brightness": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "hueShift": 0,
+          "dodge": 0,
+          "burn": 0,
+          "levelsBlack": 0,
+          "levelsGamma": 1,
+          "levelsWhite": 1
+        }
+      ]
     },
     "seatStays": {
       "finish": "glossy",
-      "baseColor": "#0c0c10",
+      "baseColor": "#1f4fe0",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
         "#22d3ee"
       ],
-      "layers": []
+      "layers": [
+        {
+          "id": "image-t339",
+          "name": "Brush",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "image",
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='1024' viewBox='0 0 51 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cg id='a'%3E%3Cpath fill='%23ffffff' d='M0 228.5L3.2 228.5L6.4 229.5L9.6 231.3L12.8 233.7L15.9 236.3L19.1 238.7L22.3 240.5L25.5 241.5L28.7 241.5L31.9 240.5L35.1 238.7L38.3 236.3L41.4 233.7L44.6 231.3L47.8 229.5L51 228.5L51 242.3L47.8 242.1L44.6 242.8L41.4 244.4L38.3 246.6L35.1 249.2L31.9 251.7L28.7 253.7L25.5 255L22.3 255.2L19.1 254.5L15.9 252.9L12.8 250.7L9.6 248.1L6.4 245.6L3.2 243.6L0 242.3Z'/%3E%3Cpath fill='%23ffffff' d='M0 256.5L3.2 257.8L6.4 259.6L9.6 261.7L12.8 263.7L15.9 265.4L19.1 266.4L22.3 266.6L25.5 266L28.7 264.7L31.9 262.9L35.1 260.8L38.3 258.8L41.4 257.1L44.6 256.1L47.8 255.9L51 256.5L51 271.9L47.8 270.4L44.6 269.6L41.4 269.6L38.3 270.4L35.1 271.9L31.9 273.9L28.7 276L25.5 277.9L22.3 279.4L19.1 280.2L15.9 280.2L12.8 279.4L9.6 277.9L6.4 275.9L3.2 273.8L0 271.9Z'/%3E%3Cpath fill='%23ffffff' d='M0 279.3L3.2 280.1L6.4 282.1L9.6 284.8L12.8 288L15.9 291L19.1 293.6L22.3 295.2L25.5 295.7L28.7 294.9L31.9 292.9L35.1 290.2L38.3 287L41.4 284L44.6 281.4L47.8 279.8L51 279.3L51 294.2L47.8 293.1L44.6 293.2L41.4 294.5L38.3 296.8L35.1 299.8L31.9 303L28.7 305.9L25.5 308.1L22.3 309.2L19.1 309.1L15.9 307.8L12.8 305.5L9.6 302.5L6.4 299.3L3.2 296.4L0 294.2Z'/%3E%3Cpath fill='%23ffffff' d='M0 318.5L3.2 320.1L6.4 320.6L9.6 320.2L12.8 318.7L15.9 316.5L19.1 313.9L22.3 311.2L25.5 309L28.7 307.4L31.9 306.9L35.1 307.3L38.3 308.8L41.4 311L44.6 313.6L47.8 316.3L51 318.5L51 334L47.8 332.7L44.6 330.6L41.4 328L38.3 325.3L35.1 323L31.9 321.3L28.7 320.5L25.5 320.8L22.3 322.1L19.1 324.2L15.9 326.8L12.8 329.5L9.6 331.8L6.4 333.5L3.2 334.3L0 334Z'/%3E%3Crect y='344' width='51' height='56' fill='%23131313'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' x='51'/%3E%3Cuse href='%23a' x='-51'/%3E%3C/svg%3E",
+          "x": 0.5,
+          "y": 0.5,
+          "scaleX": 6.4,
+          "scaleY": 6.4,
+          "rotation": 0,
+          "brightness": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "hueShift": 0,
+          "dodge": 0,
+          "burn": 0,
+          "levelsBlack": 0,
+          "levelsGamma": 1,
+          "levelsWhite": 1
+        }
+      ]
     },
     "chainStays": {
       "finish": "glossy",
-      "baseColor": "#0c0c10",
+      "baseColor": "#1f4fe0",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
         "#22d3ee"
       ],
-      "layers": []
+      "layers": [
+        {
+          "id": "image-t33a",
+          "name": "Brush",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "image",
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='224' height='1024' viewBox='0 0 74 420' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cg id='a'%3E%3Cpath fill='%23131313' d='M0 302.4L4.6 304.8L9.3 306.3L13.9 307L18.5 306.5L23.1 305.1L27.8 302.9L32.4 300.2L37 297.6L41.6 295.2L46.3 293.7L50.9 293L55.5 293.5L60.1 294.9L64.8 297.1L69.4 299.8L74 302.4L74 320.9L69.4 318.7L64.8 316.1L60.1 313.4L55.5 311L50.9 309.4L46.3 308.6L41.6 309L37 310.3L32.4 312.5L27.8 315.1L23.1 317.8L18.5 320.2L13.9 321.8L9.3 322.6L4.6 322.2L0 320.9Z'/%3E%3Cpath fill='%23131313' d='M0 325.3L4.6 325L9.3 325.4L13.9 326.5L18.5 328.2L23.1 330.1L27.8 332L32.4 333.6L37 334.7L41.6 335L46.3 334.6L50.9 333.5L55.5 331.8L60.1 329.9L64.8 328L69.4 326.4L74 325.3L74 340.6L69.4 340.7L64.8 341.6L60.1 343.1L55.5 344.9L50.9 346.9L46.3 348.7L41.6 350L37 350.6L32.4 350.5L27.8 349.6L23.1 348.1L18.5 346.3L13.9 344.3L9.3 342.5L4.6 341.2L0 340.6Z'/%3E%3Cpath fill='%23131313' d='M0 353.4L4.6 353.9L9.3 355.4L13.9 357.5L18.5 360L23.1 362.5L27.8 364.6L32.4 366.1L37 366.6L41.6 366.1L46.3 364.6L50.9 362.5L55.5 360L60.1 357.5L64.8 355.4L69.4 353.9L74 353.4L74 369.8L69.4 369.1L64.8 369.3L60.1 370.5L55.5 372.5L50.9 374.9L46.3 377.4L41.6 379.7L37 381.4L32.4 382.1L27.8 381.9L23.1 380.7L18.5 378.7L13.9 376.3L9.3 373.8L4.6 371.5L0 369.8Z'/%3E%3Cpath fill='%23131313' d='M0 395.7L4.6 395.9L9.3 395.2L13.9 393.7L18.5 391.7L23.1 389.4L27.8 387.1L32.4 385.3L37 384.3L41.6 384.1L46.3 384.8L50.9 386.3L55.5 388.3L60.1 390.6L64.8 392.9L69.4 394.7L74 395.7L74 411.4L69.4 411.5L64.8 410.6L60.1 409L55.5 406.9L50.9 404.6L46.3 402.4L41.6 400.7L37 399.8L32.4 399.7L27.8 400.6L23.1 402.2L18.5 404.3L13.9 406.6L9.3 408.8L4.6 410.5L0 411.4Z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' x='74'/%3E%3Cuse href='%23a' x='-74'/%3E%3C/svg%3E",
+          "x": 0.5,
+          "y": 0.5,
+          "scaleX": 4.571428571428571,
+          "scaleY": 4.571428571428571,
+          "rotation": 0,
+          "brightness": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "hueShift": 0,
+          "dodge": 0,
+          "burn": 0,
+          "levelsBlack": 0,
+          "levelsGamma": 1,
+          "levelsWhite": 1
+        }
+      ]
     },
     "fork": {
       "finish": "glossy",
-      "baseColor": "#0c0c10",
+      "baseColor": "#f5f5f3",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -120,7 +293,7 @@
     },
     "frontRim": {
       "finish": "glossy",
-      "baseColor": "#0c0c10",
+      "baseColor": "#121212",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -128,41 +301,25 @@
       ],
       "layers": [
         {
-          "id": "rim-glitch-f0",
-          "name": "Rim accent",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "rotation": 0,
-          "shape": "rectangle",
-          "color": "#ff2bd6",
-          "x": 0,
-          "y": 0.5,
-          "width": 0.05,
-          "height": 0.1,
-          "repeat": 2
-        },
-        {
-          "letterSpacing": 4,
-          "glyphRotation": 0,
-          "id": "decal-t249",
-          "name": "Rim 1",
+          "id": "decal-t33f",
+          "name": "SYNTAX",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "SYNTAX",
-          "font": "Rubik Glitch",
-          "size": 52,
-          "color": "#00f0ff",
+          "font": "Archivo Black",
+          "size": 40,
+          "color": "#f5f5f3",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 3,
           "x": 0.25,
           "y": 0.5,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": false,
-          "italic": false,
+          "italic": true,
           "underline": false,
           "strikethrough": false,
           "repeat": 2
@@ -171,7 +328,7 @@
     },
     "rearRim": {
       "finish": "glossy",
-      "baseColor": "#0c0c10",
+      "baseColor": "#121212",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -179,91 +336,57 @@
       ],
       "layers": [
         {
-          "id": "rim-glitch-r0",
-          "name": "Rim accent",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "rotation": 0,
-          "shape": "rectangle",
-          "color": "#ff2bd6",
-          "x": 0,
-          "y": 0.5,
-          "width": 0.05,
-          "height": 0.1,
-          "repeat": 2
-        },
-        {
-          "letterSpacing": 4,
-          "glyphRotation": 0,
-          "id": "decal-t24c",
-          "name": "Rim 1",
+          "id": "decal-t33g",
+          "name": "SYNTAX",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "SYNTAX",
-          "font": "Rubik Glitch",
-          "size": 52,
-          "color": "#00f0ff",
+          "font": "Archivo Black",
+          "size": 40,
+          "color": "#f5f5f3",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 3,
           "x": 0.25,
           "y": 0.5,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": false,
-          "italic": false,
+          "italic": true,
           "underline": false,
           "strikethrough": false,
           "repeat": 2
         }
       ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
     }
   },
   "rim": {
-    "depth": 45,
+    "depth": 50,
     "width": 25,
     "spokeCount": 20
   },
-  "dividers": [
-    {
-      "id": "div-t241",
-      "color": "#0c0c10",
-      "ax": -0.6,
-      "ay": 0.16,
-      "bx": 0.8,
-      "by": 0.16,
-      "softness": 0,
-      "pattern": "digicamo",
-      "patternColor": "#3b1d5c",
-      "patternScale": 14
-    },
-    {
-      "id": "div-t243",
-      "kind": "shape",
-      "color": "#ff00a8",
-      "ax": 0,
-      "ay": 0,
-      "bx": 0,
-      "by": 0,
-      "shape": "rectangle",
-      "cx": 0.05,
-      "cy": 0.43,
-      "w": 1.4,
-      "h": 0.03,
-      "rotation": 0
-    }
-  ],
+  "dividers": [],
   "variant": {
-    "discipline": "gravel",
-    "style": "classic"
+    "discipline": "road",
+    "style": "aero"
   },
   "palette": [
-    "#0c0c10",
-    "#00f0ff",
-    "#ff00a8",
-    "#3b1d5c",
-    "#f2f2f2"
+    "#131313",
+    "#f5f5f3",
+    "#e8321f",
+    "#ffd000",
+    "#1f4fe0"
   ]
 }

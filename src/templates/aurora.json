@@ -34,28 +34,12 @@
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
-          "id": "shape-chamd",
-          "type": "shape",
-          "name": "Band",
-          "shape": "rectangle",
-          "color": "#ececec",
-          "x": 0.5,
-          "y": 0.5,
-          "width": 1,
-          "height": 0.42,
-          "rotation": 0,
-          "finish": "matte"
-        },
-        {
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
           "id": "decal-chame",
           "type": "decal",
           "name": "AURORA",
           "font": "Exo 2",
           "size": 40,
-          "color": "#6e6e6e",
+          "color": "#dfe9e8",
           "outlineColor": "#000000",
           "outlineWidth": 0,
           "letterSpacing": 10,
@@ -68,7 +52,7 @@
           "underline": false,
           "strikethrough": false,
           "text": "AURORA",
-          "finish": "chameleon"
+          "finish": "satin"
         },
         {
           "visible": true,
@@ -79,7 +63,7 @@
           "name": "AURORA (L)",
           "font": "Exo 2",
           "size": 40,
-          "color": "#6e6e6e",
+          "color": "#dfe9e8",
           "outlineColor": "#000000",
           "outlineWidth": 0,
           "letterSpacing": 10,
@@ -92,7 +76,7 @@
           "underline": false,
           "strikethrough": false,
           "text": "AURORA",
-          "finish": "chameleon"
+          "finish": "satin"
         }
       ]
     },
