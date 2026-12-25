@@ -360,6 +360,22 @@ canvas {
   cursor: grab;
 }
 .gizmo-handle-rot:hover { background: var(--md-primary); filter: brightness(1.15); }
+/* Touch: a larger invisible target around each handle, shifted outwards
+   (--out-x/y, set by LayerGizmo) so the layer itself stays free to drag. */
+@media (pointer: coarse) {
+  .gizmo-handle::before {
+    --hit: 44px;
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--hit);
+    height: var(--hit);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) translate(calc(var(--out-x, 0) * 14px), calc(var(--out-y, 0) * 14px));
+  }
+  .gizmo-handle-edge::before { --hit: 32px; }
+}
 .gizmo-label {
   position: absolute;
   left: 0;

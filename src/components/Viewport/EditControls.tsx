@@ -89,7 +89,8 @@ export function EditControls() {
         if (e.isPrimary) touches.clear();
         else startTwoFingers();
         touches.set(e.pointerId, e);
-        if (!e.isPrimary) return;
+        // Not trusted: a finger passed on by a gizmo handle, only there for the view.
+        if (!e.isPrimary || !e.isTrusted) return;
       }
       const primary = e.button === 0 || (e.pointerType === 'touch' && e.isPrimary);
       if (!primary) return;
