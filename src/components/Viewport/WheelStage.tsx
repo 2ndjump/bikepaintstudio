@@ -60,12 +60,13 @@ export function WheelStage({ zone, model }: { zone: RimZone; model: BikeModel })
       return Math.atan2(-(e.clientY - hy), e.clientX - hx); // y up, like the wheel
     };
     const onDown = (e: PointerEvent) => {
+      if (!e.isPrimary) return onUp(); // second finger: zoom only
       if (e.button !== 0 && e.button !== 2) return;
       last = hubAngle(e);
       dragging.current = true;
     };
     const onMove = (e: PointerEvent) => {
-      if (last === null || !spin.current) return;
+      if (last === null || !spin.current || !e.isPrimary) return;
       const a = hubAngle(e);
       let d = a - last;
       if (d > Math.PI) d -= 2 * Math.PI;
