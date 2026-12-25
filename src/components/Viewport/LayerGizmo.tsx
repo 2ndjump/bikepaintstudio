@@ -323,21 +323,24 @@ export function LayerGizmo() {
       stem.current?.setAttribute('y1', String(top?.[1] ?? 0));
       stem.current?.setAttribute('x2', String(rot?.[0] ?? 0));
       stem.current?.setAttribute('y2', String(rot?.[1] ?? 0));
-      const place = (id: string, p: V2 | null, resize?: V2) => {
+      const place = (id: string, p: V2 | null, out: V2, resize?: V2) => {
         const hEl = el.querySelector<HTMLElement>(`[data-h="${id}"]`);
         if (!hEl) return;
         hEl.style.display = p ? '' : 'none';
         if (!p) return;
         hEl.style.transform = `translate(${p[0]}px, ${p[1]}px)`;
         hEl.style.pointerEvents = f.hidden ? 'none' : 'auto';
+        hEl.style.setProperty('--out-x', String(out[0] / (len(out) || 1)));
+        hEl.style.setProperty('--out-y', String(out[1] / (len(out) || 1)));
         if (resize) hEl.style.cursor = resizeCursor(resize);
       };
       // Corners point along the bisector of their edges, however long the box is.
       const ux = add([0, 0], f.ax, 1 / len(f.ax));
       const uy = add([0, 0], f.ay, 1 / len(f.ay));
-      CORNERS.forEach(([sx, sy], i) => place(`c${sx}${sy}`, corners[i], add(add([0, 0], ux, sx), uy, sy)));
-      EDGES.forEach(([sx, sy], i) => place(`e${sx}${sy}`, edges[i], sx ? f.ax : f.ay));
-      place('rot', rot);
+      const outward = (sx: number, sy: number) => add(add([0, 0], ux, sx), uy, sy);
+      CORNERS.forEach(([sx, sy], i) => place(`c${sx}${sy}`, corners[i], outward(sx, sy), outward(sx, sy)));
+      EDGES.forEach(([sx, sy], i) => place(`e${sx}${sy}`, edges[i], outward(sx, sy), sx ? f.ax : f.ay));
+      place('rot', rot, dir);
       if (label.current) {
         const spots = [...corners, ...edges].filter((p) => p !== null);
         const ys = spots.map((p) => p[1]);
@@ -380,8 +383,14 @@ export function LayerGizmo() {
 
   if (!placeable || !layer || capturing) return null;
 
-  /** Drag a handle: `apply` gets the pointer (screen px, canvas-relative). */
-  function startDrag(e: React.PointerEvent, apply: (p: V2, f: Frame, ev: PointerEvent) => void) {
+  /** Pass a finger on to the canvas, for the two-finger view gestures. */
+  function toCanvas(e: PointerEvent) {
+    viewportState()?.gl.domElement.dispatchEvent(new PointerEvent('pointerdown', e));
+  }
+
+  /** Drag a handle: `apply` gets the pointer (screen px, canvas-relative).
+   *  A second finger undoes the drag of `members` and moves the view instead. */
+  function startDrag(e: React.PointerEvent, members: Layer[], apply: (p: V2, f: Frame, ev: PointerEvent) => void) {
     const f = frame.current;
     if (!f) return;
     e.stopPropagation();
@@ -391,12 +400,25 @@ export function LayerGizmo() {
     const rect = (root.current!.parentElement as HTMLElement).getBoundingClientRect();
     const ui = useUIStore.getState();
     ui.setSpinHold(true);
-    const move = (ev: PointerEvent) => apply([ev.clientX - rect.left, ev.clientY - rect.top], f, ev);
+    let last: PointerEvent | null = null;
+    const move = (ev: PointerEvent) => {
+      if (ev.pointerId !== e.pointerId) return;
+      last = ev;
+      apply([ev.clientX - rect.left, ev.clientY - rect.top], f, ev);
+    };
+    const second = (ev: PointerEvent) => {
+      if (ev.pointerType !== 'touch' || ev.isPrimary) return;
+      up();
+      if (last) useDesignStore.getState().updateLayers(zone, Object.fromEntries(members.map((l) => [l.id, l])));
+      toCanvas(last ?? e.nativeEvent);
+    };
     const up = () => {
+      window.removeEventListener('pointerdown', second, true);
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
       useUIStore.getState().setSpinHold(false);
     };
+    window.addEventListener('pointerdown', second, true);
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
   }
@@ -436,7 +458,7 @@ export function LayerGizmo() {
     // A uniform scale takes the whole group along, about this layer's centre;
     // stretching one axis stays with this layer.
     const members = axis ? [l0] : groupOf(zone, l0);
-    startDrag(e, (p) => {
+    startDrag(e, members, (p) => {
       const q = toBox(f, zone, p);
       if (!q) return;
       const k = Math.max(0.02, 1 + ((q[0] - start[0]) * wx + (q[1] - start[1]) * wy) / (wx * (sx - ox) + wy * (sy - oy)));
@@ -459,7 +481,7 @@ export function LayerGizmo() {
     const a0 = Math.atan2(e.clientY - rect.top - f.c[1], e.clientX - rect.left - f.c[0]);
     const r0 = l0.rotation;
     const members = groupOf(zone, l0);
-    startDrag(e, (p, _f, ev) => {
+    startDrag(e, members, (p, _f, ev) => {
       const a = Math.atan2(p[1] - f.c[1], p[0] - f.c[0]);
       let deg = r0 + (((a - a0) * 180) / Math.PI) * f.flip;
       if (ev.shiftKey) deg = Math.round(deg / 15) * 15;
@@ -476,7 +498,17 @@ export function LayerGizmo() {
   });
 
   return (
-    <div ref={root} className="gizmo" style={{ display: 'none' }}>
+    <div
+      ref={root}
+      className="gizmo"
+      style={{ display: 'none' }}
+      onPointerDownCapture={(e) => {
+        // A second finger never grabs a handle.
+        if (e.pointerType !== 'touch' || e.isPrimary) return;
+        e.stopPropagation();
+        toCanvas(e.nativeEvent);
+      }}
+    >
       <svg className="absolute inset-0 w-full h-full overflow-visible">
         <path ref={line} className="gizmo-box" />
         <line ref={stem} className="gizmo-stem" />
