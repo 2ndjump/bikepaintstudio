@@ -1,13 +1,13 @@
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import { useDesignStore, newLayerId } from '../../state/designStore';
-import { ZONE_LABELS, isFrameZone, isRimZone, type BlendMode, type FinishType, type Layer } from '../../state/types';
+import { ZONE_LABELS, isFrameZone, isRimZone, type BlendMode, type FinishType, type Layer, type ZoneId } from '../../state/types';
 import { useUIStore } from '../../state/uiStore';
 import { visibleSpot } from '../Viewport/viewportBridge';
 import { ColorPicker } from '../ui/ColorPicker';
 import { Slider } from '../ui/Slider';
 import type { I18nKey } from '../../i18n/strings';
 import { PatternLayerEditor } from '../LayerTypes/PatternLayer';
-import { ImageLayerEditor } from '../LayerTypes/ImageLayer';
+import { ImageAdjustments, ImageLayerEditor } from '../LayerTypes/ImageLayer';
 import { DecalLayerEditor } from '../LayerTypes/DecalLayer';
 import { ShapeLayerEditor } from '../LayerTypes/ShapeLayer';
 import { layerLabel } from '../LayerTypes/layerKinds';
@@ -97,6 +97,7 @@ const EYE_OFF =
 const UP = 'M12 19V5M5 12l7-7 7 7';
 const DOWN = 'M12 5v14M19 12l-7 7-7-7';
 const COPY = 'M9 9h11v11H9zM5 15H4V4h11v1';
+const CHEVRON = 'm6 9 6 6 6-6';
 const TRASH = 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3';
 
 /** Six dots: drag here. */
@@ -162,6 +163,49 @@ const BLEND_MODES: BlendMode[] = [
   'colorDodge',
   'colorBurn',
 ];
+
+/** What is seldom needed, closed at first: the blend mode and an image's corrections. */
+function AdvancedSettings({ layer, zoneId }: { layer: Layer; zoneId: ZoneId }) {
+  const updateLayer = useDesignStore((s) => s.updateLayer);
+  const [open, setOpen] = useState(false);
+  const t = useT();
+  return (
+    <div className="space-y-3">
+      <button
+        type="button"
+        className="m3-btn m3-btn-tonal m3-btn-sm w-full"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        {t('layerAdvanced')}
+        <span className={open ? 'rotate-180' : ''}>
+          <RowIcon d={CHEVRON} />
+        </span>
+      </button>
+      {open && (
+        <>
+          <label className="m3-label flex flex-col gap-1">
+            {t('blend')}
+            <select
+              value={layer.blendMode}
+              onChange={(e) =>
+                updateLayer(zoneId, layer.id, { blendMode: e.target.value as BlendMode })
+              }
+              className="m3-field"
+            >
+              {BLEND_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {m}
+                </option>
+              ))}
+            </select>
+          </label>
+          {layer.type === 'image' && <ImageAdjustments layer={layer} zoneId={zoneId} />}
+        </>
+      )}
+    </div>
+  );
+}
 
 /**
  * The active zone's layer stack (top layer first). Each row has visibility,
@@ -447,32 +491,18 @@ export function LayerStack() {
                     ))}
                   </select>
                 </label>
-                <label className="m3-label flex flex-col gap-1">
-                  {t('blend')}
-                  <select
-                    value={layer.blendMode}
-                    onChange={(e) =>
-                      updateLayer(activeZone, layer.id, { blendMode: e.target.value as BlendMode })
-                    }
-                    className="m3-field"
-                  >
-                    {BLEND_MODES.map((m) => (
-                      <option key={m} value={m}>
-                        {m}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <Slider
-                  label={t('opacity')}
-                  unit="%"
-                  scale={100}
-                  min={0}
-                  max={1}
-                  step={0.01}
-                  value={layer.opacity}
-                  onChange={(v) => updateLayer(activeZone, layer.id, { opacity: v })}
-                />
+                <div className="col-span-2">
+                  <Slider
+                    label={t('opacity')}
+                    unit="%"
+                    scale={100}
+                    min={0}
+                    max={1}
+                    step={0.01}
+                    value={layer.opacity}
+                    onChange={(v) => updateLayer(activeZone, layer.id, { opacity: v })}
+                  />
+                </div>
               </div>
             </div>
           );
@@ -585,6 +615,7 @@ export function LayerStack() {
                       {placeable && <FillEditor layer={layer} zoneId={activeZone} />}
                       <EffectEditor layer={layer} zoneId={activeZone} />
                     </div>
+                    <AdvancedSettings layer={layer} zoneId={activeZone} />
                   </div>
                 )}
               </div>
