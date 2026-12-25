@@ -104,7 +104,7 @@ interface UIState {
 }
 
 export const useUIStore = create<UIState>((set) => ({
-  intro: window.location.hash === '#studio' ? 'studio' : 'start',
+  intro: new URLSearchParams(window.location.search).get('start') === '0' || window.location.hash === '#studio' ? 'studio' : 'start',
   lang: 'de',
   palette: DEFAULT_PALETTE,
   recentColors: readRecentColors(),
