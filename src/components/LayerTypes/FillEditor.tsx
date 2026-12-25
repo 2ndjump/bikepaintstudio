@@ -50,7 +50,7 @@ export function FillEditor({ layer, zoneId }: { layer: Layer; zoneId: ZoneId }) 
         unit="°"
         min={0}
         max={360}
-        step={15}
+        step={5}
         value={fill.rotation}
         onChange={(v) => set({ rotation: v })}
       />

@@ -55,7 +55,7 @@ export function PatternLayerEditor({ layer, zoneId, children }: Props) {
         unit="°"
         min={0}
         max={360}
-        step={15}
+        step={5}
         value={layer.rotation}
         onChange={(v) => updateLayer(zoneId, layer.id, { rotation: v })}
       />
@@ -64,7 +64,7 @@ export function PatternLayerEditor({ layer, zoneId, children }: Props) {
         unit="°"
         min={-75}
         max={75}
-        step={15}
+        step={5}
         value={layer.rotationX ?? 0}
         onChange={(v) => updateLayer(zoneId, layer.id, { rotationX: v })}
       />
@@ -73,7 +73,7 @@ export function PatternLayerEditor({ layer, zoneId, children }: Props) {
         unit="°"
         min={-75}
         max={75}
-        step={15}
+        step={5}
         value={layer.rotationY ?? 0}
         onChange={(v) => updateLayer(zoneId, layer.id, { rotationY: v })}
       />

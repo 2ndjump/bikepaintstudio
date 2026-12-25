@@ -272,7 +272,7 @@ function nudgeStep(zone: ZoneId, layer: Layer, dir: V2): V2 {
 /**
  * Transform handles for the selected layer, drawn over the canvas: an outline
  * of its box on the model, corner handles (scale), edge handles (stretch one
- * axis — shapes and images) and a rotate handle (Shift snaps to 15°). Moving
+ * axis — shapes and images) and a rotate handle (Shift snaps to 5°). Moving
  * is done by dragging the layer itself (EditControls). Arrow keys nudge it,
  * Ctrl + left/right turns it by 1° (Shift: bigger steps). Tracks the layer every
  * frame, so it follows the turntable and the spinning wheel.
@@ -364,7 +364,7 @@ export function LayerGizmo() {
       e.preventDefault();
       const members = groupOf(zone, l0);
       if (e.ctrlKey) {
-        if (dir[0]) useDesignStore.getState().updateLayers(zone, turned(zone, l0, members, dir[0] * (e.shiftKey ? 15 : 1)));
+        if (dir[0]) useDesignStore.getState().updateLayers(zone, turned(zone, l0, members, dir[0] * (e.shiftKey ? 5 : 1)));
         return;
       }
       const [dx, dy] = nudgeStep(zone, l0, dir);
@@ -484,7 +484,7 @@ export function LayerGizmo() {
     startDrag(e, members, (p, _f, ev) => {
       const a = Math.atan2(p[1] - f.c[1], p[0] - f.c[0]);
       let deg = r0 + (((a - a0) * 180) / Math.PI) * f.flip;
-      if (ev.shiftKey) deg = Math.round(deg / 15) * 15;
+      if (ev.shiftKey) deg = Math.round(deg / 5) * 5;
       deg = Math.round(deg);
       useDesignStore.getState().updateLayers(zone, turned(zone, l0, members, deg - r0));
     });
