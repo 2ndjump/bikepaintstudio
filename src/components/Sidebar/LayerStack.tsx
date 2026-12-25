@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { useDesignStore, newLayerId } from '../../state/designStore';
-import { ZONE_LABELS, isRimZone, type BlendMode, type FinishType, type Layer } from '../../state/types';
+import { ZONE_LABELS, isFrameZone, isRimZone, type BlendMode, type FinishType, type Layer } from '../../state/types';
 import { useUIStore } from '../../state/uiStore';
 import { visibleSpot } from '../Viewport/viewportBridge';
 import { ColorPicker } from '../ui/ColorPicker';
@@ -14,6 +14,7 @@ import { layerLabel } from '../LayerTypes/layerKinds';
 import { EffectEditor } from '../LayerTypes/EffectEditor';
 import { FillEditor } from '../LayerTypes/FillEditor';
 import { FINISHES } from './finishes';
+import { useListDrag } from './layerDrag';
 import { useT } from '../../i18n/useT';
 
 const EMPTY_LAYERS: Layer[] = [];
@@ -98,6 +99,23 @@ const DOWN = 'M12 5v14M19 12l-7 7-7-7';
 const COPY = 'M9 9h11v11H9zM5 15H4V4h11v1';
 const TRASH = 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3';
 
+/** Six dots: drag here. */
+function GripIcon() {
+  return (
+    <svg width="8" height="14" viewBox="0 0 8 14" fill="currentColor" aria-hidden="true">
+      {[2, 7, 12].map((y) => (
+        <Fragment key={y}>
+          <circle cx="2" cy={y} r="1.1" />
+          <circle cx="6" cy={y} r="1.1" />
+        </Fragment>
+      ))}
+    </svg>
+  );
+}
+
+/** The dividers' place among the layers in the list (no layer id looks like it). */
+const DIVIDER = 'divider';
+
 const TYPE_ICON: Record<Layer['type'], () => React.ReactElement> = {
   pattern: PatternIcon,
   image: ImageIcon,
@@ -111,7 +129,7 @@ function LayerChip({ layer, icon: Icon }: { layer: Layer; icon: () => React.Reac
   if (layer.type === 'image') {
     return (
       <span className="layer-chip">
-        <img src={layer.src} alt="" />
+        <img src={layer.src} alt="" draggable={false} />
       </span>
     );
   }
@@ -150,7 +168,9 @@ const BLEND_MODES: BlendMode[] = [
  * reorder, duplicate and delete at hand; clicking a row (or the layer on the
  * model) selects it, which expands its full editor below the row and shows
  * move/scale/rotate handles on the model. New layers are placed on the side of
- * the part facing the camera and selected right away.
+ * the part facing the camera and selected right away. Rows are dragged to
+ * reorder them; once there are dividers, a dashed line among the rows marks
+ * their place, and layers go over or under them by crossing it.
  */
 export function LayerStack() {
   const activeZone = useDesignStore((s) => s.activeZone);
@@ -160,12 +180,38 @@ export function LayerStack() {
   const updateLayer = useDesignStore((s) => s.updateLayer);
   const addLayer = useDesignStore((s) => s.addLayer);
   const removeLayer = useDesignStore((s) => s.removeLayer);
-  const reorderLayer = useDesignStore((s) => s.reorderLayer);
+  const moveLayer = useDesignStore((s) => s.moveLayer);
   const duplicateLayer = useDesignStore((s) => s.duplicateLayer);
-  const hasDividers = useDesignStore((s) => s.dividers.length > 0);
+  const dividers = useDesignStore((s) => s.dividers);
   const selectedId = useUIStore((s) => s.selectedLayerId);
   const select = useUIStore((s) => s.setSelectedLayerId);
   const t = useT();
+
+  // The list from top to bottom; dividers colour the frame only.
+  const items = [...layers].reverse().map((l) => l.id);
+  const showDivider = dividers.length > 0 && isFrameZone(activeZone) && layers.length > 0;
+  const dividerAt = showDivider ? layers.filter((l) => !l.belowDivider).length : -1;
+  if (showDivider) items.splice(dividerAt, 0, DIVIDER);
+
+  /** Move a layer to where `gap` of the other entries are above it. */
+  function place(layerId: string, gap: number) {
+    const others = items.filter((id) => id !== layerId);
+    const below = showDivider ? others.indexOf(DIVIDER) < gap : undefined;
+    const above = others.slice(0, gap).filter((id) => id !== DIVIDER).length;
+    moveLayer(activeZone, layerId, layers.length - 1 - above, below);
+  }
+  const { listRef, drag, startDrag } = useListDrag(place);
+
+  const dividerRow = (
+    <div data-item={DIVIDER} className="layer-divider" title={t('layerDividerHint')}>
+      <span className="flex items-center gap-1">
+        {dividers.map((d) => (
+          <span key={d.id} className="layer-divider-dot" style={{ background: d.color }} />
+        ))}
+      </span>
+      {t('dividerLabel')}
+    </div>
+  );
 
   function addAndSelect(layer: Layer) {
     addLayer(activeZone, layer);
@@ -333,15 +379,18 @@ export function LayerStack() {
         </div>
       )}
 
-      <div>
+      <div ref={listRef} className="relative">
+        {drag && <div className="layer-drop-line" style={{ top: drag.line }} />}
         {[...layers].reverse().map((layer, ri, rev) => {
           // A layer can group with the one below it unless it's the bottom layer.
           const hasBelow = ri < rev.length - 1;
           const inGroup = (!!layer.group && hasBelow) || (ri > 0 && !!rev[ri - 1].group);
           const placeable = layer.type !== 'pattern' && layer.type !== 'solid';
-          const selected = layer.id === selectedId;
+          const isSelected = layer.id === selectedId;
+          // Editors close while dragging, so the rows are close together.
+          const selected = isSelected && !drag;
           const Icon = TYPE_ICON[layer.type];
-          const idx = layers.length - 1 - ri;
+          const pos = items.indexOf(layer.id);
           // What every layer has, below the object's own settings: where it sits, then its look.
           const common = (
             <div className="space-y-3 py-1">
@@ -429,24 +478,35 @@ export function LayerStack() {
           );
           return (
             <Fragment key={layer.id}>
+              {ri === dividerAt && dividerRow}
               <div
+                data-item={layer.id}
                 className={`list-row layer-row ${selected ? 'list-row-selected' : ''} ${
                   inGroup ? 'list-row-rail' : ''
-                }`}
+                } ${drag?.id === layer.id ? 'layer-row-dragged' : ''}`}
               >
                 <div className="flex items-center gap-0.5">
-                  <button
-                    type="button"
-                    onClick={() => select(selected ? null : layer.id)}
-                    aria-expanded={selected}
-                    title={layer.type !== 'pattern' ? t('layerEditHint') : undefined}
-                    className={`flex-1 min-w-0 flex items-center gap-2.5 text-left text-sm py-2 ${
-                      selected ? 'font-medium' : ''
-                    } ${layer.visible ? '' : 'opacity-45'}`}
+                  {/* Drag by the grip, with a mouse also by the name. */}
+                  <div
+                    className="flex-1 min-w-0 flex items-center gap-1 select-none"
+                    onPointerDown={(e) => startDrag(e, layer.id)}
                   >
-                    <LayerChip layer={layer} icon={Icon} />
-                    <span className="truncate">{layerLabel(layer, t)}</span>
-                  </button>
+                    <span className="layer-grip" title={t('layerDrag')}>
+                      <GripIcon />
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => select(selected ? null : layer.id)}
+                      aria-expanded={selected}
+                      title={layer.type !== 'pattern' ? t('layerEditHint') : undefined}
+                      className={`flex-1 min-w-0 flex items-center gap-2.5 text-left text-sm py-2 ${
+                        selected ? 'font-medium' : ''
+                      } ${layer.visible ? '' : 'opacity-45'}`}
+                    >
+                      <LayerChip layer={layer} icon={Icon} />
+                      <span className="truncate">{layerLabel(layer, t)}</span>
+                    </button>
+                  </div>
                   <button
                     type="button"
                     className="m3-icon-btn m3-icon-btn-sm"
@@ -459,8 +519,8 @@ export function LayerStack() {
                   <button
                     type="button"
                     className="m3-icon-btn m3-icon-btn-sm"
-                    onClick={() => reorderLayer(activeZone, layer.id, 1)}
-                    disabled={idx === layers.length - 1}
+                    onClick={() => place(layer.id, pos - 1)}
+                    disabled={pos === 0}
                     title={t('tooltipMoveUp')}
                   >
                     <RowIcon d={UP} />
@@ -468,8 +528,8 @@ export function LayerStack() {
                   <button
                     type="button"
                     className="m3-icon-btn m3-icon-btn-sm"
-                    onClick={() => reorderLayer(activeZone, layer.id, -1)}
-                    disabled={idx === 0}
+                    onClick={() => place(layer.id, pos + 1)}
+                    disabled={pos === items.length - 1}
                     title={t('tooltipMoveDown')}
                   >
                     <RowIcon d={DOWN} />
@@ -525,19 +585,6 @@ export function LayerStack() {
                       {placeable && <FillEditor layer={layer} zoneId={activeZone} />}
                       <EffectEditor layer={layer} zoneId={activeZone} />
                     </div>
-
-                    {hasDividers && (
-                      <div className="pt-2 border-t border-[var(--md-outline-variant)]">
-                        <label className="flex items-center gap-2 m3-label cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={!!layer.belowDivider}
-                            onChange={(e) => updateLayer(activeZone, layer.id, { belowDivider: e.target.checked })}
-                          />
-                          {t('layerBelowDivider')}
-                        </label>
-                      </div>
-                    )}
                   </div>
                 )}
               </div>
@@ -545,8 +592,8 @@ export function LayerStack() {
               {/* Link connector to the layer below: groups the two (moved,
                   scaled and rotated together). Accent when linked; grouped rows
                   get an accent rail (inGroup). */}
-              {hasBelow && (
-                <div className="relative flex justify-center -my-1.5">
+              {hasBelow && (ri + 1 !== dividerAt || layer.group) && (
+                <div className={`relative flex justify-center -my-1.5 ${drag ? 'invisible' : ''}`}>
                   <button
                     type="button"
                     onClick={() => updateLayer(activeZone, layer.id, { group: !layer.group })}
@@ -565,6 +612,7 @@ export function LayerStack() {
             </Fragment>
           );
         })}
+        {dividerAt === layers.length && dividerRow}
       </div>
     </div>
   );
