@@ -11,27 +11,99 @@
       ],
       "layers": [
         {
-          "id": "image-t34q",
-          "name": "Spectrum",
+          "id": "shape-t35h",
+          "name": "Cyan",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
-          "type": "image",
-          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1024' height='1024' viewBox='0 0 155 150' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2300e0ff'/%3E%3Cstop offset='.28' stop-color='%233d3bff'/%3E%3Cstop offset='.52' stop-color='%23ff1fa8'/%3E%3Cstop offset='.76' stop-color='%23ff7a00'/%3E%3Cstop offset='1' stop-color='%23ffe600'/%3E%3C/linearGradient%3E%3Cg id='a'%3E%3Crect y='96' width='155' height='54' fill='url(%23g)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' x='155'/%3E%3Cuse href='%23a' x='-155'/%3E%3C/svg%3E",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#00e0ff",
           "x": 0.5,
-          "y": 0.5,
-          "scaleX": 1,
-          "scaleY": 1,
+          "y": 0.82,
+          "width": 1,
+          "height": 0.36,
+          "rotation": 0
+        },
+        {
+          "id": "shape-t35i",
+          "name": "Blue",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#3d3bff",
+          "x": 0.5,
+          "y": 0.856,
+          "width": 1,
+          "height": 0.288,
           "rotation": 0,
-          "brightness": 0,
-          "contrast": 0,
-          "saturation": 0,
-          "hueShift": 0,
-          "dodge": 0,
-          "burn": 0,
-          "levelsBlack": 0,
-          "levelsGamma": 1,
-          "levelsWhite": 1
+          "effect": {
+            "kind": "gaussian",
+            "amount": 34,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35j",
+          "name": "Magenta",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff1fa8",
+          "x": 0.5,
+          "y": 0.892,
+          "width": 1,
+          "height": 0.216,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 34,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35k",
+          "name": "Orange",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff7a00",
+          "x": 0.5,
+          "y": 0.928,
+          "width": 1,
+          "height": 0.144,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 34,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35l",
+          "name": "Yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffe600",
+          "x": 0.5,
+          "y": 0.964,
+          "width": 1,
+          "height": 0.072,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 34,
+            "angle": 0
+          }
         }
       ]
     },
@@ -45,27 +117,121 @@
       ],
       "layers": [
         {
-          "id": "image-t34r",
-          "name": "Spectrum",
+          "id": "shape-t35m",
+          "name": "Cyan",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
-          "type": "image",
-          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='1024' viewBox='0 0 83 530' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2300e0ff'/%3E%3Cstop offset='.28' stop-color='%233d3bff'/%3E%3Cstop offset='.52' stop-color='%23ff1fa8'/%3E%3Cstop offset='.76' stop-color='%23ff7a00'/%3E%3Cstop offset='1' stop-color='%23ffe600'/%3E%3C/linearGradient%3E%3Cg id='a'%3E%3Crect y='0' width='83' height='150' fill='url(%23g)'/%3E%3Cg fill='%230c0c0e'%3E%3Crect y='150' width='83' height='5.8'/%3E%3Crect y='156' width='83' height='5.6'/%3E%3Crect y='162' width='83' height='5.4'/%3E%3Crect y='168' width='83' height='5.2'/%3E%3Crect y='174' width='83' height='4.9'/%3E%3Crect y='180' width='83' height='4.7'/%3E%3Crect y='186' width='83' height='4.5'/%3E%3Crect y='192' width='83' height='4.3'/%3E%3Crect y='198' width='83' height='4.1'/%3E%3Crect y='204' width='83' height='3.9'/%3E%3Crect y='210' width='83' height='3.6'/%3E%3Crect y='216' width='83' height='3.4'/%3E%3Crect y='222' width='83' height='3.2'/%3E%3Crect y='228' width='83' height='3'/%3E%3Crect y='234' width='83' height='2.8'/%3E%3Crect y='240' width='83' height='2.6'/%3E%3Crect y='246' width='83' height='2.3'/%3E%3Crect y='252' width='83' height='2.1'/%3E%3Crect y='258' width='83' height='1.9'/%3E%3Crect y='264' width='83' height='1.7'/%3E%3Crect y='270' width='83' height='1.5'/%3E%3Crect y='276' width='83' height='1.3'/%3E%3Crect y='282' width='83' height='1'/%3E%3Crect y='288' width='83' height='0.8'/%3E%3Crect y='294' width='83' height='0.6'/%3E%3C/g%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' x='83'/%3E%3Cuse href='%23a' x='-83'/%3E%3C/svg%3E",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#00e0ff",
           "x": 0.5,
-          "y": 0.5,
-          "scaleX": 4,
-          "scaleY": 4,
+          "y": 0.125,
+          "width": 1,
+          "height": 0.25,
+          "rotation": 0
+        },
+        {
+          "id": "shape-t35n",
+          "name": "Blue",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#3d3bff",
+          "x": 0.5,
+          "y": 0.15,
+          "width": 1,
+          "height": 0.2,
           "rotation": 0,
-          "brightness": 0,
-          "contrast": 0,
-          "saturation": 0,
-          "hueShift": 0,
-          "dodge": 0,
-          "burn": 0,
-          "levelsBlack": 0,
-          "levelsGamma": 1,
-          "levelsWhite": 1
+          "effect": {
+            "kind": "gaussian",
+            "amount": 23,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35o",
+          "name": "Magenta",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff1fa8",
+          "x": 0.5,
+          "y": 0.175,
+          "width": 1,
+          "height": 0.15,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 23,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35p",
+          "name": "Orange",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff7a00",
+          "x": 0.5,
+          "y": 0.2,
+          "width": 1,
+          "height": 0.1,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 23,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35q",
+          "name": "Yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffe600",
+          "x": 0.5,
+          "y": 0.225,
+          "width": 1,
+          "height": 0.05,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 23,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35r",
+          "name": "Speed lines",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#f3f4f6",
+          "x": 0.5,
+          "y": 0.375,
+          "width": 1,
+          "height": 0.25,
+          "rotation": 0,
+          "fill": {
+            "pattern": "speedlines",
+            "color": "#0c0c0e",
+            "scale": 32,
+            "rotation": 180,
+            "intensity": 1
+          }
         }
       ]
     },
@@ -79,30 +245,124 @@
       ],
       "layers": [
         {
-          "id": "image-t34s",
-          "name": "Spectrum",
+          "id": "shape-t35s",
+          "name": "Speed lines",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
-          "type": "image",
-          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='1024' viewBox='0 0 164 580' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2300e0ff'/%3E%3Cstop offset='.28' stop-color='%233d3bff'/%3E%3Cstop offset='.52' stop-color='%23ff1fa8'/%3E%3Cstop offset='.76' stop-color='%23ff7a00'/%3E%3Cstop offset='1' stop-color='%23ffe600'/%3E%3C/linearGradient%3E%3Cg id='a'%3E%3Cg fill='%230c0c0e'%3E%3Crect y='0' width='164' height='5.8'/%3E%3Crect y='6' width='164' height='5.5'/%3E%3Crect y='12' width='164' height='5.3'/%3E%3Crect y='18' width='164' height='5'/%3E%3Crect y='24' width='164' height='4.7'/%3E%3Crect y='30' width='164' height='4.5'/%3E%3Crect y='36' width='164' height='4.2'/%3E%3Crect y='42' width='164' height='3.9'/%3E%3Crect y='48' width='164' height='3.6'/%3E%3Crect y='54' width='164' height='3.4'/%3E%3Crect y='60' width='164' height='3.1'/%3E%3Crect y='66' width='164' height='2.8'/%3E%3Crect y='72' width='164' height='2.6'/%3E%3Crect y='78' width='164' height='2.3'/%3E%3Crect y='84' width='164' height='2'/%3E%3Crect y='90' width='164' height='1.8'/%3E%3Crect y='96' width='164' height='1.5'/%3E%3Crect y='102' width='164' height='1.2'/%3E%3Crect y='108' width='164' height='0.9'/%3E%3Crect y='114' width='164' height='0.7'/%3E%3C/g%3E%3Crect y='440' width='164' height='140' fill='url(%23g)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' x='164'/%3E%3Cuse href='%23a' x='-164'/%3E%3C/svg%3E",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#f3f4f6",
           "x": 0.5,
-          "y": 0.5,
-          "scaleX": 3.2,
-          "scaleY": 3.2,
+          "y": 0.098,
+          "width": 1,
+          "height": 0.195,
           "rotation": 0,
-          "brightness": 0,
-          "contrast": 0,
-          "saturation": 0,
-          "hueShift": 0,
-          "dodge": 0,
-          "burn": 0,
-          "levelsBlack": 0,
-          "levelsGamma": 1,
-          "levelsWhite": 1
+          "fill": {
+            "pattern": "speedlines",
+            "color": "#0c0c0e",
+            "scale": 25,
+            "rotation": 180,
+            "intensity": 1
+          }
         },
         {
-          "id": "decal-t34t",
+          "id": "shape-t35t",
+          "name": "Cyan",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#00e0ff",
+          "x": 0.5,
+          "y": 0.88,
+          "width": 1,
+          "height": 0.24,
+          "rotation": 0
+        },
+        {
+          "id": "shape-t35u",
+          "name": "Blue",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#3d3bff",
+          "x": 0.5,
+          "y": 0.904,
+          "width": 1,
+          "height": 0.192,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 22,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35v",
+          "name": "Magenta",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff1fa8",
+          "x": 0.5,
+          "y": 0.928,
+          "width": 1,
+          "height": 0.144,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 22,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35w",
+          "name": "Orange",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff7a00",
+          "x": 0.5,
+          "y": 0.952,
+          "width": 1,
+          "height": 0.096,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 22,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35x",
+          "name": "Yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffe600",
+          "x": 0.5,
+          "y": 0.976,
+          "width": 1,
+          "height": 0.048,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 22,
+            "angle": 0
+          }
+        },
+        {
+          "id": "decal-t35y",
           "name": "KINETIC",
           "visible": true,
           "opacity": 1,
@@ -125,7 +385,7 @@
           "strikethrough": false
         },
         {
-          "id": "decal-t34u",
+          "id": "decal-t35z",
           "name": "KINETIC (L)",
           "visible": true,
           "opacity": 1,
@@ -159,27 +419,41 @@
       ],
       "layers": [
         {
-          "id": "image-t34v",
-          "name": "Spectrum",
+          "id": "shape-t360",
+          "name": "Speed lines",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
-          "type": "image",
-          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='1024' viewBox='0 0 115 540' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2300e0ff'/%3E%3Cstop offset='.28' stop-color='%233d3bff'/%3E%3Cstop offset='.52' stop-color='%23ff1fa8'/%3E%3Cstop offset='.76' stop-color='%23ff7a00'/%3E%3Cstop offset='1' stop-color='%23ffe600'/%3E%3C/linearGradient%3E%3Cg id='a'%3E%3Cg fill='%230c0c0e'%3E%3Crect y='60' width='115' height='0.4'/%3E%3Crect y='66' width='115' height='0.6'/%3E%3Crect y='72' width='115' height='0.8'/%3E%3Crect y='78' width='115' height='1'/%3E%3Crect y='84' width='115' height='1.3'/%3E%3Crect y='90' width='115' height='1.5'/%3E%3Crect y='96' width='115' height='1.7'/%3E%3Crect y='102' width='115' height='1.9'/%3E%3Crect y='108' width='115' height='2.1'/%3E%3Crect y='114' width='115' height='2.3'/%3E%3Crect y='120' width='115' height='2.6'/%3E%3Crect y='126' width='115' height='2.8'/%3E%3Crect y='132' width='115' height='3'/%3E%3Crect y='138' width='115' height='3.2'/%3E%3Crect y='144' width='115' height='3.4'/%3E%3Crect y='150' width='115' height='3.6'/%3E%3Crect y='156' width='115' height='3.9'/%3E%3Crect y='162' width='115' height='4.1'/%3E%3Crect y='168' width='115' height='4.3'/%3E%3Crect y='174' width='115' height='4.5'/%3E%3Crect y='180' width='115' height='4.7'/%3E%3Crect y='186' width='115' height='4.9'/%3E%3Crect y='192' width='115' height='5.2'/%3E%3Crect y='198' width='115' height='5.4'/%3E%3Crect y='204' width='115' height='5.6'/%3E%3C/g%3E%3Crect y='210' width='115' height='330' fill='%230c0c0e'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' x='115'/%3E%3Cuse href='%23a' x='-115'/%3E%3C/svg%3E",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#f3f4f6",
           "x": 0.5,
-          "y": 0.5,
-          "scaleX": 4,
-          "scaleY": 4,
+          "y": 0.293,
+          "width": 1,
+          "height": 0.195,
           "rotation": 0,
-          "brightness": 0,
-          "contrast": 0,
-          "saturation": 0,
-          "hueShift": 0,
-          "dodge": 0,
-          "burn": 0,
-          "levelsBlack": 0,
-          "levelsGamma": 1,
-          "levelsWhite": 1
+          "fill": {
+            "pattern": "speedlines",
+            "color": "#0c0c0e",
+            "scale": 25,
+            "rotation": 0,
+            "intensity": 1
+          }
+        },
+        {
+          "id": "shape-t361",
+          "name": "Black",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#0c0c0e",
+          "x": 0.5,
+          "y": 0.695,
+          "width": 1,
+          "height": 0.609,
+          "rotation": 0
         }
       ]
     },
@@ -193,27 +467,114 @@
       ],
       "layers": [
         {
-          "id": "image-t34w",
-          "name": "Spectrum",
+          "id": "shape-t362",
+          "name": "Cyan",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
-          "type": "image",
-          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='1024' viewBox='0 0 51 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2300e0ff'/%3E%3Cstop offset='.28' stop-color='%233d3bff'/%3E%3Cstop offset='.52' stop-color='%23ff1fa8'/%3E%3Cstop offset='.76' stop-color='%23ff7a00'/%3E%3Cstop offset='1' stop-color='%23ffe600'/%3E%3C/linearGradient%3E%3Cg id='a'%3E%3Crect y='0' width='51' height='344' fill='url(%23g)'/%3E%3Crect y='344' width='51' height='56' fill='%230c0c0e'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' x='51'/%3E%3Cuse href='%23a' x='-51'/%3E%3C/svg%3E",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#00e0ff",
           "x": 0.5,
-          "y": 0.5,
-          "scaleX": 6.4,
-          "scaleY": 6.4,
+          "y": 0.43,
+          "width": 1,
+          "height": 0.86,
+          "rotation": 0
+        },
+        {
+          "id": "shape-t363",
+          "name": "Blue",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#3d3bff",
+          "x": 0.5,
+          "y": 0.516,
+          "width": 1,
+          "height": 0.688,
           "rotation": 0,
-          "brightness": 0,
-          "contrast": 0,
-          "saturation": 0,
-          "hueShift": 0,
-          "dodge": 0,
-          "burn": 0,
-          "levelsBlack": 0,
-          "levelsGamma": 1,
-          "levelsWhite": 1
+          "effect": {
+            "kind": "gaussian",
+            "amount": 40,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t364",
+          "name": "Magenta",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff1fa8",
+          "x": 0.5,
+          "y": 0.602,
+          "width": 1,
+          "height": 0.516,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 40,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t365",
+          "name": "Orange",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff7a00",
+          "x": 0.5,
+          "y": 0.688,
+          "width": 1,
+          "height": 0.344,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 40,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t366",
+          "name": "Yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffe600",
+          "x": 0.5,
+          "y": 0.774,
+          "width": 1,
+          "height": 0.172,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 40,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t367",
+          "name": "Joint",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#0c0c0e",
+          "x": 0.5,
+          "y": 0.93,
+          "width": 1,
+          "height": 0.14,
+          "rotation": 0
         }
       ]
     },
@@ -237,27 +598,41 @@
       ],
       "layers": [
         {
-          "id": "image-t34x",
-          "name": "Spectrum",
+          "id": "shape-t368",
+          "name": "Speed lines",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
-          "type": "image",
-          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='1024' viewBox='0 0 100 370' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2300e0ff'/%3E%3Cstop offset='.28' stop-color='%233d3bff'/%3E%3Cstop offset='.52' stop-color='%23ff1fa8'/%3E%3Cstop offset='.76' stop-color='%23ff7a00'/%3E%3Cstop offset='1' stop-color='%23ffe600'/%3E%3C/linearGradient%3E%3Cg id='a'%3E%3Cg fill='%230c0c0e'%3E%3Crect y='120' width='100' height='0.4'/%3E%3Crect y='126' width='100' height='0.6'/%3E%3Crect y='132' width='100' height='0.9'/%3E%3Crect y='138' width='100' height='1.1'/%3E%3Crect y='144' width='100' height='1.4'/%3E%3Crect y='150' width='100' height='1.6'/%3E%3Crect y='156' width='100' height='1.9'/%3E%3Crect y='162' width='100' height='2.1'/%3E%3Crect y='168' width='100' height='2.4'/%3E%3Crect y='174' width='100' height='2.6'/%3E%3Crect y='180' width='100' height='2.9'/%3E%3Crect y='186' width='100' height='3.1'/%3E%3Crect y='192' width='100' height='3.3'/%3E%3Crect y='198' width='100' height='3.6'/%3E%3Crect y='204' width='100' height='3.8'/%3E%3Crect y='210' width='100' height='4.1'/%3E%3Crect y='216' width='100' height='4.3'/%3E%3Crect y='222' width='100' height='4.6'/%3E%3Crect y='228' width='100' height='4.8'/%3E%3Crect y='234' width='100' height='5.1'/%3E%3Crect y='240' width='100' height='5.3'/%3E%3Crect y='246' width='100' height='5.6'/%3E%3C/g%3E%3Crect y='250' width='100' height='120' fill='%230c0c0e'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' x='100'/%3E%3Cuse href='%23a' x='-100'/%3E%3C/svg%3E",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#f3f4f6",
           "x": 0.5,
-          "y": 0.5,
-          "scaleX": 4,
-          "scaleY": 4,
+          "y": 0.498,
+          "width": 1,
+          "height": 0.332,
           "rotation": 0,
-          "brightness": 0,
-          "contrast": 0,
-          "saturation": 0,
-          "hueShift": 0,
-          "dodge": 0,
-          "burn": 0,
-          "levelsBlack": 0,
-          "levelsGamma": 1,
-          "levelsWhite": 1
+          "fill": {
+            "pattern": "speedlines",
+            "color": "#0c0c0e",
+            "scale": 42.5,
+            "rotation": 0,
+            "intensity": 1
+          }
+        },
+        {
+          "id": "shape-t369",
+          "name": "Black",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#0c0c0e",
+          "x": 0.5,
+          "y": 0.832,
+          "width": 1,
+          "height": 0.336,
+          "rotation": 0
         }
       ]
     },
@@ -271,7 +646,7 @@
       ],
       "layers": [
         {
-          "id": "decal-t34z",
+          "id": "decal-t36b",
           "name": "KINETIC",
           "visible": true,
           "opacity": 1,
@@ -306,7 +681,7 @@
       ],
       "layers": [
         {
-          "id": "decal-t350",
+          "id": "decal-t36c",
           "name": "KINETIC",
           "visible": true,
           "opacity": 1,
@@ -358,6 +733,7 @@
     "#00e0ff",
     "#3d3bff",
     "#ff1fa8",
+    "#ff7a00",
     "#ffe600"
   ]
 }

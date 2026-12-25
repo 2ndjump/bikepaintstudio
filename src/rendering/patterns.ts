@@ -71,6 +71,15 @@ function drawPatternTile(ctx: CanvasRenderingContext2D, size: number, layer: Pat
   else if (layer.pattern === 'circuit') drawCircuit(ctx, size, layer);
   else if (layer.pattern === 'mesh') drawMesh(ctx, size, layer);
   else if (layer.pattern === 'forged') drawForged(ctx, size, layer);
+  else if (layer.pattern === 'dots') drawDots(ctx, size, layer);
+  else if (layer.pattern === 'checker') drawChecker(ctx, size, layer);
+  else if (layer.pattern === 'dashes') drawDashes(ctx, size, layer);
+  else if (layer.pattern === 'doodles') drawDoodles(ctx, size, layer);
+  else if (layer.pattern === 'confetti') drawConfetti(ctx, size, layer);
+  else if (layer.pattern === 'blobs') drawBlobs(ctx, size, layer);
+  else if (layer.pattern === 'zebra') drawZebra(ctx, size, layer);
+  else if (layer.pattern === 'contours') drawContours(ctx, size, layer);
+  else if (layer.pattern === 'speedlines') drawSpeedlines(ctx, size, layer);
 }
 
 const thumbCache = new Map<PatternKind, string>();
@@ -546,4 +555,211 @@ function drawMesh(ctx: CanvasRenderingContext2D, size: number, layer: PatternLay
     ctx.lineTo(size, p);
     ctx.stroke();
   }
+}
+
+/* ------------------------------------------------------------------ *
+ * Graphic patterns: one colour each, made to be stacked in several
+ * ------------------------------------------------------------------ */
+
+/** Smooth closed path through the points (begins the path, doesn't fill it). */
+export function smoothClosedPath(ctx: CanvasRenderingContext2D, pts: number[][]): void {
+  const n = pts.length;
+  ctx.beginPath();
+  ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 0; i < n; i++) {
+    const [a, b, c, d] = [-1, 0, 1, 2].map((k) => pts[(i + k + n) % n]);
+    ctx.bezierCurveTo(
+      b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6,
+      c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6,
+      c[0], c[1],
+    );
+  }
+  ctx.closePath();
+}
+
+/** Draw the same thing in the eight neighbouring tiles too, so whatever crosses
+ *  an edge continues on the other side. */
+function drawWrapped(ctx: CanvasRenderingContext2D, size: number, draw: () => void): void {
+  for (const dx of [-size, 0, size]) {
+    for (const dy of [-size, 0, size]) {
+      ctx.save();
+      ctx.translate(dx, dy);
+      draw();
+      ctx.restore();
+    }
+  }
+}
+
+/** Polka dots, every other row shifted by half a step. */
+function drawDots(ctx: CanvasRenderingContext2D, size: number, layer: PatternLayer) {
+  ctx.fillStyle = layer.color;
+  const step = size / 2;
+  for (const [x, y] of [[0.5, 0.5], [1.5, 0.5], [0, 1.5], [1, 1.5], [2, 1.5]]) {
+    ctx.beginPath();
+    ctx.arc(x * step, y * step, step * 0.3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawChecker(ctx: CanvasRenderingContext2D, size: number, layer: PatternLayer) {
+  ctx.fillStyle = layer.color;
+  const c = size / 4;
+  for (let y = 0; y < 4; y++) {
+    for (let x = y % 2; x < 4; x += 2) ctx.fillRect(x * c, y * c, c, c);
+  }
+}
+
+/** Rounded dashes and dots in lanes, like lights passing at night. */
+function drawDashes(ctx: CanvasRenderingContext2D, size: number, layer: PatternLayer) {
+  ctx.strokeStyle = layer.color;
+  ctx.lineCap = 'round';
+  const lane = size / 6;
+  ctx.lineWidth = lane * 0.6;
+  // Per lane: start and length, in lane widths.
+  const marks = [[0.4, 1.7], [3.6, 0], [1.9, 2.6], [5, 0.6], [2.7, 0], [4.3, 1.1]];
+  drawWrapped(ctx, size, () => {
+    marks.forEach(([y, len], i) => {
+      ctx.beginPath();
+      ctx.moveTo((i + 0.5) * lane, y * lane);
+      ctx.lineTo((i + 0.5) * lane, (y + len) * lane + 0.01);
+      ctx.stroke();
+    });
+  });
+}
+
+/** Hand-drawn marks, each within ±10. */
+const DOODLES = [
+  'M-8 4Q0 -10 8 4', 'M-8 -4L-3 5L1 -5L5 5L9 -4', 'M-8 6L-9 -5L-4 0L0 -8L4 0L9 -5L8 6Z',
+  'M0 8C-2 2 -8 0 -9 -6M0 8C1 1 7 -1 8 -7M0 8L0 -9',
+  'M-7 0A7 7 0 1 1 7 0A7 7 0 1 1 -7 0M-2 -1L-2 1M2 -1L2 1',
+  'M-9 0Q-5 -7 0 0T9 0', 'M-6 -6L6 6M6 -6L-6 6', 'M0 9C-12 0 -7 -9 0 -3C7 -9 12 0 0 9',
+  'M-3 -9L-5 0L2 -1L-1 9', 'M-9 5Q-4 -8 -1 4Q2 -8 9 -5', 'M-8 -6L-8 6M-3 -7L-3 6M2 -6L2 7', 'M-9 -3L9 -5M-8 3L8 1',
+];
+
+/** One mark per cell of a 3 × 3 grid, turned and nudged at random. */
+function drawDoodles(ctx: CanvasRenderingContext2D, size: number, layer: PatternLayer) {
+  ctx.strokeStyle = layer.color;
+  ctx.lineWidth = 2.2;
+  ctx.lineCap = ctx.lineJoin = 'round';
+  const cell = size / 3;
+  for (let i = 0; i < 9; i++) {
+    const col = i % 3;
+    const row = Math.floor(i / 3);
+    ctx.save();
+    ctx.translate((col + 0.5) * cell, (row + 0.5) * cell);
+    ctx.rotate(hash2(col, row, 131) * Math.PI * 2);
+    const k = (cell / 26) * (0.9 + 0.3 * hash2(col, row, 132));
+    ctx.scale(k, k);
+    ctx.stroke(new Path2D(DOODLES[(i * 5) % DOODLES.length]));
+    ctx.restore();
+  }
+}
+
+/** Nineties confetti: zigzags, triangles and rings, loosely scattered. */
+function drawConfetti(ctx: CanvasRenderingContext2D, size: number, layer: PatternLayer) {
+  ctx.strokeStyle = ctx.fillStyle = layer.color;
+  ctx.lineJoin = 'round';
+  const marks: [string, boolean, number, number, number][] = [
+    ['M-13 3L-8 -4L-3 3L3 -4L8 3L13 -4', false, 0.2, 0.18, 0.4],
+    ['M0 -9L8.5 6L-8.5 6Z', true, 0.7, 0.38, 1.9],
+    ['M5 0A5 5 0 1 1 -5 0A5 5 0 1 1 5 0', false, 0.3, 0.64, 0],
+    ['M-13 3L-8 -4L-3 3L3 -4L8 3L13 -4', false, 0.8, 0.86, 2.2],
+  ];
+  drawWrapped(ctx, size, () => {
+    for (const [d, filled, x, y, angle] of marks) {
+      ctx.save();
+      ctx.translate(x * size, y * size);
+      ctx.rotate(angle);
+      ctx.scale(size / 110, size / 110);
+      ctx.lineWidth = 3.4;
+      if (filled) ctx.fill(new Path2D(d));
+      else ctx.stroke(new Path2D(d));
+      ctx.restore();
+    }
+  });
+}
+
+/** Large organic blobs. */
+function drawBlobs(ctx: CanvasRenderingContext2D, size: number, layer: PatternLayer) {
+  ctx.fillStyle = layer.color;
+  // Centre and radii, as fractions of the tile.
+  const blobs = [[0.28, 0.24, 0.29, 0.2], [0.76, 0.66, 0.22, 0.27], [0.24, 0.8, 0.12, 0.13]];
+  drawWrapped(ctx, size, () => {
+    blobs.forEach(([x, y, rx, ry], b) => {
+      const pts = Array.from({ length: 7 }, (_, i) => {
+        const a = (i / 7) * Math.PI * 2;
+        const k = 0.72 + 0.56 * hash2(i, b, 141);
+        return [(x + rx * k * Math.cos(a)) * size, (y + ry * k * Math.sin(a)) * size];
+      });
+      smoothClosedPath(ctx, pts);
+      ctx.fill();
+    });
+  });
+}
+
+/** Brushed bands across the tile whose edges and thickness wander. */
+function drawZebra(ctx: CanvasRenderingContext2D, size: number, layer: PatternLayer) {
+  ctx.fillStyle = layer.color;
+  const n = 5;
+  const step = size / n;
+  drawWrapped(ctx, size, () => {
+    for (let b = 0; b < n; b++) {
+      const edge = (i: number, side: number) => {
+        const a = (i / 32) * Math.PI * 2;
+        const mid = 0.22 * Math.sin(a + b * 1.9) + 0.07 * Math.sin(2 * a + b * 3.1);
+        const half = 0.25 + 0.1 * Math.sin(a + b * 4.3);
+        ctx.lineTo((i / 32) * size, (b + 0.5 + mid + side * half) * step);
+      };
+      ctx.beginPath();
+      for (let i = 0; i <= 32; i++) edge(i, -1);
+      for (let i = 32; i >= 0; i--) edge(i, 1);
+      ctx.closePath();
+      ctx.fill();
+    }
+  });
+}
+
+/** Even contour lines of gentle hills (topo is the rugged version). */
+function drawContours(ctx: CanvasRenderingContext2D, size: number, layer: PatternLayer) {
+  const img = ctx.getImageData(0, 0, size, size);
+  const [r, g, b] = parseHex(layer.color);
+  // Height field: a sum of waves with whole periods over the tile.
+  const waves = Array.from({ length: 9 }, (_, i) => ({
+    kx: Math.round((hash2(i, 1, 151) - 0.5) * 6),
+    ky: Math.round((hash2(i, 2, 151) - 0.5) * 6) || 1,
+    p: hash2(i, 3, 151) * Math.PI * 2,
+    a: 0.5 + hash2(i, 4, 151),
+  }));
+  const half = Math.max(0.4, size / 190); // half the line width
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      let h = 0;
+      let gx = 0;
+      let gy = 0;
+      for (const w of waves) {
+        const arg = ((w.kx * x + w.ky * y) / size) * Math.PI * 2 + w.p;
+        const c = w.a * Math.cos(arg);
+        h += w.a * Math.sin(arg);
+        gx += c * w.kx;
+        gy += c * w.ky;
+      }
+      const v = h / 1.3;
+      const slope = ((Math.hypot(gx, gy) * Math.PI * 2) / size) / 1.3;
+      const dist = Math.abs(v - Math.round(v)) / Math.max(slope, 1e-3); // px to the line
+      const idx = (y * size + x) * 4;
+      img.data[idx] = r;
+      img.data[idx + 1] = g;
+      img.data[idx + 2] = b;
+      img.data[idx + 3] = Math.round((1 - smoothstep(half - 0.6, half + 0.6, dist)) * layer.intensity * 255);
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+/** Lines across the tile, from hair-thin to nearly solid. */
+function drawSpeedlines(ctx: CanvasRenderingContext2D, size: number, layer: PatternLayer) {
+  ctx.fillStyle = layer.color;
+  const n = 16;
+  const step = size / n;
+  for (let i = 0; i < n; i++) ctx.fillRect(0, i * step, size, step * (0.06 + (0.9 * i) / (n - 1)));
 }

@@ -13,7 +13,7 @@ import type {
 } from '../state/types';
 import { isRimZone } from '../state/types';
 import { finishMapColors, layerFinish } from './finish';
-import { renderPattern, patternRepeat } from './patterns';
+import { renderPattern, patternRepeat, smoothClosedPath } from './patterns';
 import { getZoneAspect } from './zoneMetrics';
 import { ensureFontLoaded } from '../fonts/fontLoader';
 
@@ -29,12 +29,15 @@ function applyEffect(
   const w = canvas.width;
   const h = canvas.height;
 
+  // The canvas wraps around the tube / wheel: with the other end's pixels
+  // beside it, the blur runs across the seam instead of fading out there.
+  const m = Math.min(w, Math.ceil(amount * 3));
   const snap = document.createElement('canvas');
-  snap.width = w;
+  snap.width = w + 2 * m;
   snap.height = h;
   const sctx = snap.getContext('2d');
   if (!sctx) return;
-  sctx.drawImage(canvas, 0, 0);
+  for (const shift of [-w, 0, w]) sctx.drawImage(canvas, m + shift, 0);
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = 'source-over';
@@ -43,7 +46,7 @@ function applyEffect(
 
   if (kind === 'gaussian') {
     ctx.filter = `blur(${amount}px)`;
-    ctx.drawImage(snap, 0, 0);
+    ctx.drawImage(snap, -m, 0);
     ctx.filter = 'none';
   } else {
     const steps = 12;
@@ -54,7 +57,7 @@ function applyEffect(
     for (let i = 0; i < steps; i++) {
       const t = (i / (steps - 1) - 0.5) * 2;
       ctx.filter = kind === 'directional' ? `blur(${Math.max(0.5, amount * 0.1)}px)` : 'none';
-      ctx.drawImage(snap, dx * t * amount, dy * t * amount);
+      ctx.drawImage(snap, dx * t * amount - m, dy * t * amount);
     }
     ctx.globalAlpha = 1;
     ctx.filter = 'none';
@@ -660,6 +663,9 @@ export function getCompositor(zoneId: ZoneId): ZoneCompositor {
   return c;
 }
 
+/** The blob's outline, in units of its half size. */
+const BLOB: [number, number][] = [[1, 0.1], [0.45, 0.62], [-0.1, 0.97], [-0.72, 0.6], [-0.98, -0.1], [-0.42, -0.6], [0.12, -0.98], [0.66, -0.66]];
+
 /**
  * Fill `shape` centred on the origin, spanning sw × sh, with the current
  * fillStyle. Shared by shape layers and the global shape masks (dividers.ts).
@@ -786,6 +792,22 @@ export function fillShape(ctx: CanvasRenderingContext2D, shape: ShapeKind, sw: n
         line(0, 0);
         line(-rx, -ry);
       });
+      break;
+    case 'wave': {
+      // A band whose edges swing once over its width, so at full width it
+      // closes around the tube.
+      const amp = 0.3 * ry;
+      const n = 48;
+      ctx.beginPath();
+      for (let i = 0; i <= n; i++) line(-rx + (sw * i) / n, -ry + amp - amp * Math.sin((2 * Math.PI * i) / n));
+      for (let i = n; i >= 0; i--) line(-rx + (sw * i) / n, ry - amp - amp * Math.sin((2 * Math.PI * i) / n));
+      ctx.closePath();
+      ctx.fill();
+      break;
+    }
+    case 'blob':
+      smoothClosedPath(ctx, BLOB.map(([x, y]) => [x * rx, y * ry]));
+      ctx.fill();
       break;
   }
 }
