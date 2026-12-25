@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useDesignStore } from '../../state/designStore';
 import { SIDEWALL_BLACK, SIDEWALL_BROWN, SIDEWALL_YELLOW } from '../../state/types';
+import { TIRE_TEXTS } from '../../rendering/tire';
 import { useT } from '../../i18n/useT';
 import { ColorPicker } from '../ui/ColorPicker';
 import { Slider } from '../ui/Slider';
@@ -11,7 +12,8 @@ const SIDEWALLS = [
   { color: SIDEWALL_YELLOW, label: 'sidewallYellow' },
 ] as const;
 
-const CLASSIC_LABEL: [string, string] = ['P ZERO', 'PIRELLI'];
+/** The lettering's texts, in the order of TIRE_TEXTS. */
+const LABEL_FIELDS = ['tireLabelModel', 'tireLabelMaker', 'tireLabelSize', 'tireLabelPressure'] as const;
 
 export function RimPanel() {
   const rim = useDesignStore((s) => s.rim);
@@ -25,6 +27,7 @@ export function RimPanel() {
     setRim({ sidewall: color });
   };
   const label = rim.tireLabel;
+  const labelDefaults = TIRE_TEXTS[useDesignStore((s) => s.variant.discipline)];
 
   return (
     <div className="space-y-2.5">
@@ -86,7 +89,7 @@ export function RimPanel() {
       {isCustom && <ColorPicker value={rim.sidewall} onChange={pickCustom} />}
       <div className="m3-label">{t('tireLabel')}</div>
       <div className="m3-segmented w-full" role="group">
-        {([null, CLASSIC_LABEL] as const).map((value) => {
+        {([null, LABEL_FIELDS.map(() => '')]).map((value) => {
           const active = !value === !label;
           return (
             <button
@@ -103,20 +106,17 @@ export function RimPanel() {
       </div>
       {label && (
         <div className="grid grid-cols-2 gap-1.5">
-          <input
-            className="m3-field"
-            aria-label={t('tireLabelTop')}
-            title={t('tireLabelTop')}
-            value={label[0]}
-            onChange={(e) => setRim({ tireLabel: [e.target.value, label[1]] })}
-          />
-          <input
-            className="m3-field"
-            aria-label={t('tireLabelBottom')}
-            title={t('tireLabelBottom')}
-            value={label[1]}
-            onChange={(e) => setRim({ tireLabel: [label[0], e.target.value] })}
-          />
+          {LABEL_FIELDS.map((key, i) => (
+            <label key={key} className={`m3-label flex flex-col gap-1 ${i > 1 ? 'col-span-2' : ''}`}>
+              {t(key)}
+              <input
+                className="m3-field"
+                placeholder={labelDefaults[i]}
+                value={label[i] ?? ''}
+                onChange={(e) => setRim({ tireLabel: LABEL_FIELDS.map((_, k) => (k === i ? e.target.value : (label[k] ?? ''))) })}
+              />
+            </label>
+          ))}
         </div>
       )}
     </div>

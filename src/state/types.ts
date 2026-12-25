@@ -264,11 +264,11 @@ export const SIDEWALL_BLACK = '#353536';
 export const SIDEWALL_BROWN = '#966543';
 export const SIDEWALL_YELLOW = '#d9b45c';
 
-/** Tyres of both wheels: sidewall colour and the two lettered labels on it,
- *  opposite each other (null = no lettering). */
+/** Tyres of both wheels: sidewall colour and the lettering on it: model,
+ *  maker, size, pressure (null = none, an empty text = its default, TIRE_TEXTS). */
 export interface TireParams {
   sidewall: string;
-  tireLabel: [string, string] | null;
+  tireLabel: string[] | null;
 }
 
 /**

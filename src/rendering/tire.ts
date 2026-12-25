@@ -87,7 +87,7 @@ function build(kind: TireKind): TireMaps {
 /** The lettering texture covers the sidewall this far, in units of TREAD_HALF. */
 const LABEL_SPAN = 1.5;
 const LABEL_W = 8192; // once around the wheel
-const LABEL_H = 128;
+const LABEL_H = 256; // one half per side of the tyre
 const LABEL_FONT = 'Michroma';
 
 function makeLabel(): THREE.CanvasTexture {
@@ -103,10 +103,20 @@ const labels: Partial<Record<TireKind, THREE.CanvasTexture>> = {};
 const getLabel = (kind: TireKind) => (labels[kind] ??= makeLabel());
 
 /**
- * Letter the sidewalls (both wheels share the texture): the first text at the
- * top of the wheel, the second opposite, each between two fine lines.
+ * What tyres say on their sidewalls, matching the modelled tyre: model and maker
+ * (no real brands), size (French and ETRTO) with construction, pressure range.
  */
-export async function drawTireLabel(kind: TireKind, wheelRadius: number, texts: [string, string] | null, isStale: () => boolean) {
+export const TIRE_TEXTS: Record<TireKind, string[]> = {
+  road: ['ROAD CLASSIC', 'BIKE PAINT STUDIO', '700 × 28C · 28-622 · TUBELESS READY · 120 TPI', 'MIN 4.0 – MAX 6.5 BAR · 58 – 94 PSI'],
+  gravel: ['GRAVEL CLASSIC', 'BIKE PAINT STUDIO', '700 × 40C · 40-622 · TUBELESS READY · 120 TPI', 'MIN 2.0 – MAX 4.0 BAR · 29 – 58 PSI'],
+};
+
+/**
+ * Letter the sidewalls (both wheels share the texture): model at the top of the
+ * wheel, maker opposite, both between two fine lines; size and pressure small at
+ * the quarters, and the rotation arrow. An empty text shows the default.
+ */
+export async function drawTireLabel(kind: TireKind, wheelRadius: number, texts: string[] | null, isStale: () => boolean) {
   if (texts) await ensureFontLoaded(LABEL_FONT);
   if (isStale()) return;
   const tex = getLabel(kind);
@@ -115,27 +125,50 @@ export async function drawTireLabel(kind: TireKind, wheelRadius: number, texts: 
   ctx.clearRect(0, 0, LABEL_W, LABEL_H);
   tex.needsUpdate = true;
   if (!texts) return;
-  const size = kind === 'road' ? 115 : 145; // font size, 0.1 mm
+  const [model, maker, size, pressure] = TIRE_TEXTS[kind].map((d, i) => texts[i] || d);
+  const big = kind === 'road' ? 115 : 145; // font sizes, 0.1 mm
+  const small = big * 0.62;
   const circ = 2 * Math.PI * (wheelRadius - 0.013) * 1e4;
-  ctx.fillStyle = '#fff';
-  ctx.font = `italic bold ${size}px "${LABEL_FONT}"`;
-  ctx.strokeStyle = '#fff';
-  ctx.lineWidth = size * 0.07;
+  ctx.fillStyle = ctx.strokeStyle = '#fff';
   ctx.lineJoin = 'round';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  // The second text sits on the seam: drawn at both ends.
-  for (const [text, at] of [[texts[0], 0.5], [texts[1], 0], [texts[1], 1]] as const) {
-    if (!text.trim()) continue;
-    // Units: 0.1 mm on the tyre, origin at the text's centre.
-    ctx.setTransform(LABEL_W / circ, 0, 0, LABEL_H / (TREAD_HALF[kind] * LABEL_SPAN * 1e4), at * LABEL_W, 0);
-    ctx.translate(0, kind === 'road' ? 85 : 100);
-    const max = circ * 0.35;
-    const half = Math.min(ctx.measureText(text).width, max) / 2;
-    ctx.fillText(text, 0, 0, max);
-    ctx.strokeText(text, 0, 0, max); // heavier than the font's only weight
-    ctx.fillRect(-half - size * 0.6 - 350, -size * 0.05, 350, size * 0.1);
-    ctx.fillRect(half + size * 0.6, -size * 0.05, 350, size * 0.1);
+  for (const side of [0, 1]) {
+    // Units: 0.1 mm on the tyre, origin at `at` around the wheel, mid-sidewall.
+    const place = (at: number) => {
+      ctx.setTransform(LABEL_W / circ, 0, 0, LABEL_H / 2 / (TREAD_HALF[kind] * LABEL_SPAN * 1e4), at * LABEL_W, (side * LABEL_H) / 2);
+      ctx.translate(0, kind === 'road' ? 85 : 100);
+    };
+    // The maker sits on the seam: drawn at both ends.
+    ctx.font = `italic bold ${big}px "${LABEL_FONT}"`;
+    ctx.lineWidth = big * 0.07;
+    for (const [text, at] of [[model, 0.5], [maker, 0], [maker, 1]] as const) {
+      if (!text.trim()) continue;
+      place(at);
+      const max = circ * 0.16;
+      const half = Math.min(ctx.measureText(text).width, max) / 2;
+      ctx.fillText(text, 0, 0, max);
+      ctx.strokeText(text, 0, 0, max); // heavier than the font's only weight
+      ctx.fillRect(-half - big * 0.6 - 350, -big * 0.05, 350, big * 0.1);
+      ctx.fillRect(half + big * 0.6, -big * 0.05, 350, big * 0.1);
+    }
+    ctx.font = `bold ${small}px "${LABEL_FONT}"`;
+    place(0.25);
+    ctx.fillText(size, 0, 0, circ * 0.18);
+    place(0.75);
+    ctx.fillText(pressure, 0, 0, circ * 0.18);
+    // Rolling forward, the top of the wheel moves right seen from the drive side
+    // (upper half of the canvas) and left from the other.
+    place(0.375);
+    ctx.fillText('ROTATION', 0, 0);
+    ctx.scale(side ? -1 : 1, 1);
+    const x = ctx.measureText('ROTATION').width / 2 + small * 0.6;
+    ctx.fillRect(x, -small * 0.08, small * 2, small * 0.16);
+    ctx.beginPath();
+    ctx.moveTo(x + small * 2, -small * 0.35);
+    ctx.lineTo(x + small * 2.8, 0);
+    ctx.lineTo(x + small * 2, small * 0.35);
+    ctx.fill();
   }
 }
 
@@ -154,7 +187,8 @@ const shaderFor = (kind: TireKind) => (shader: THREE.WebGLProgramParametersWithU
       float wallEdge = fwidth(across);
       float onWall = smoothstep(1.0 - wallEdge, 1.0 + wallEdge, across);
       // Seen from either side the text runs left to right, its top at the tread.
-      vec2 labelUv = vec2(vWall.y > 0.0 ? -vWall.x : vWall.x, 1.0 - (across - 1.0) / ${LABEL_SPAN.toFixed(1)});
+      float down = clamp((across - 1.0) / ${LABEL_SPAN.toFixed(1)}, 0.01, 0.99);
+      vec2 labelUv = vWall.y > 0.0 ? vec2(-vWall.x, 1.0 - down * 0.5) : vec2(vWall.x, 0.5 - down * 0.5);
       float label = texture2D(tireLabel, labelUv).a;
       vec3 ink = dot(diffuse, vec3(0.2126, 0.7152, 0.0722)) > 0.1 ? vec3(0.015) : vec3(0.65);
       diffuseColor.rgb = mix(vColor.rgb, mix(diffuse, ink, label), onWall);`,

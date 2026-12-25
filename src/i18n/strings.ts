@@ -89,8 +89,10 @@ export type I18nKey =
   | 'sidewallCustomHint'
   | 'tireLabel'
   | 'tireLabelNone'
-  | 'tireLabelTop'
-  | 'tireLabelBottom'
+  | 'tireLabelModel'
+  | 'tireLabelMaker'
+  | 'tireLabelSize'
+  | 'tireLabelPressure'
   | 'pattern'
   | 'patternHexagons'
   | 'patternStripes'
@@ -349,8 +351,10 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   classic: { de: 'Klassisch', en: 'Classic' },
   tireLabel: { de: 'Beschriftung', en: 'Lettering' },
   tireLabelNone: { de: 'Ohne', en: 'None' },
-  tireLabelTop: { de: 'Schriftzug oben', en: 'Text at the top' },
-  tireLabelBottom: { de: 'Schriftzug gegenüber', en: 'Text opposite' },
+  tireLabelModel: { de: 'Modell', en: 'Model' },
+  tireLabelMaker: { de: 'Hersteller', en: 'Maker' },
+  tireLabelSize: { de: 'Größe und Bauart', en: 'Size and construction' },
+  tireLabelPressure: { de: 'Luftdruck', en: 'Pressure' },
   pattern: { de: 'Muster', en: 'Pattern' },
   patternHexagons: { de: 'Hexagons', en: 'Hexagons' },
   patternStripes: { de: 'Streifen', en: 'Stripes' },
