@@ -71,7 +71,8 @@ export type I18nKey =
   | 'finishInherit'
   | 'layerRepeat'
   | 'layerFill'
-  | 'layerBelowDivider'
+  | 'layerDrag'
+  | 'layerDividerHint'
   | 'layerOptions'
   | 'blend'
   | 'opacity'
@@ -334,7 +335,11 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   layerRepeat: { de: 'Wiederholen', en: 'Repeat' },
   layerRepeatHint: { de: 'Wiederholt alle Texte, Formen und Bilder gleichmäßig um das ganze Rad', en: 'Repeats all texts, shapes and images evenly around the whole wheel' },
   layerFill: { de: 'Muster in der Ebene', en: 'Pattern inside' },
-  layerBelowDivider: { de: 'Unter dem Divider', en: 'Below divider' },
+  layerDrag: { de: 'Ziehen zum Verschieben', en: 'Drag to reorder' },
+  layerDividerHint: {
+    de: 'Hier liegen die Divider: Ebenen darüber bleiben sichtbar, Ebenen darunter werden von ihnen übermalt.',
+    en: 'The dividers sit here: layers above stay on top, layers below are painted over by them.',
+  },
   layerOptions: { de: 'Optionen', en: 'Options' },
   blend: { de: 'Mischmodus', en: 'Blend' },
   opacity: { de: 'Deckkraft', en: 'Opacity' },
