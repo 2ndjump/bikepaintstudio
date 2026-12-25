@@ -11,7 +11,7 @@ import {
 import { buildTireGeometry } from '../../geometry/tire';
 import type { ZoneId } from '../../state/types';
 import { ZonePaintedMaterial } from './ZoneMaterial';
-import { getTireMaps } from '../../rendering/tire';
+import { getTireMaps, tireShader } from '../../rendering/tire';
 import { brushedMetal } from '../../rendering/brushed';
 
 interface WheelProps {
@@ -28,7 +28,9 @@ interface WheelProps {
 }
 
 export function Wheel({ position, zone, tireWidth = 0.014, wheelRadius = 0.339, hubHalf, cassette = false }: WheelProps) {
-  const rim = useDesignStore((s) => s.rim);
+  const { depth, width, spokeCount, sidewall } = useDesignStore((s) => s.rim);
+  // Geometry only: recolouring the tyres must not rebuild the wheel.
+  const rim = useMemo(() => ({ depth, width, spokeCount }), [depth, width, spokeCount]);
   const driveFlange = cassette ? 0.0155 : undefined;
 
   const rimGeo = useMemo(() => buildRimProfileGeometry(rim), [rim]);
@@ -100,9 +102,11 @@ export function Wheel({ position, zone, tireWidth = 0.014, wheelRadius = 0.339, 
       </mesh>
 
       <mesh geometry={tireGeo} castShadow receiveShadow>
-        {/* Matte rubber, a warm dark grey against the rim's lacquer. */}
+        {/* Matte rubber: dark grey tread, sidewalls in the chosen colour. */}
         <meshStandardMaterial
           vertexColors
+          color={sidewall}
+          onBeforeCompile={tireShader}
           roughness={1}
           roughnessMap={tireMaps.roughnessMap}
           normalMap={tireMaps.normalMap}

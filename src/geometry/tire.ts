@@ -26,12 +26,12 @@ const KNOBS = [
 
 const TREAD = new THREE.Color('#3b3b3c');
 const GROOVE = new THREE.Color('#212122');
-const SIDEWALL = new THREE.Color('#353536');
 
 /**
  * Tyre around the y axis (like the rim lathe): a round casing whose sidewalls
  * run down into the rim between its hooks. Road tyres are slicks, gravel tyres
- * (knobs) carry modelled blocks. Vertex colours tell tread and sidewall apart.
+ * (knobs) carry modelled blocks. Vertex colours shade the tread; the attribute
+ * `wall` passes 1 where the sidewall begins (coloured by rendering/tire.ts).
  * @param minor — half the tyre width
  * @param wheelRadius — outer radius (contact patch)
  */
@@ -66,13 +66,16 @@ export function buildTireGeometry(minor: number, wheelRadius: number, rim: RimPa
   const total = arc[arc.length - 1];
   const uv = geo.attributes.uv;
   const color = new Float32Array(uv.count * 3);
+  const wall = new Float32Array(uv.count);
   const treadHalf = knobs ? 0.0215 : 0.0135;
   for (let i = 0; i < uv.count; i++) {
     const s = arc[i % profile.length];
     uv.setY(i, s / total);
-    (Math.abs(s - total / 2) < treadHalf ? (knobs ? GROOVE : TREAD) : SIDEWALL).toArray(color, i * 3);
+    (knobs ? GROOVE : TREAD).toArray(color, i * 3);
+    wall[i] = Math.abs(s - total / 2) / treadHalf;
   }
   geo.setAttribute('color', new THREE.BufferAttribute(color, 3));
+  geo.setAttribute('wall', new THREE.BufferAttribute(wall, 1));
   if (!knobs) return geo;
   const blocks = buildKnobs(a, c, wheelRadius, total);
   const merged = mergeGeometries([geo, blocks]);
@@ -138,6 +141,7 @@ function buildKnobs(a: number, c: number, wheelRadius: number, total: number): T
   geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
   geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  geo.setAttribute('wall', new THREE.BufferAttribute(new Float32Array(pos.length / 3), 1)); // all tread
   geo.setIndex(idx);
   return geo;
 }

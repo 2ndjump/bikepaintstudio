@@ -80,6 +80,9 @@ export type I18nKey =
   | 'depth'
   | 'width'
   | 'spokes'
+  | 'sidewalls'
+  | 'sidewallBlack'
+  | 'sidewallClassic'
   | 'pattern'
   | 'patternHexagons'
   | 'patternStripes'
@@ -329,6 +332,9 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   depth: { de: 'Tiefe', en: 'Depth' },
   width: { de: 'Breite', en: 'Width' },
   spokes: { de: 'Speichen', en: 'Spokes' },
+  sidewalls: { de: 'Reifenflanken', en: 'Tyre sidewalls' },
+  sidewallBlack: { de: 'Schwarz', en: 'Black' },
+  sidewallClassic: { de: 'Classic (braun)', en: 'Classic (tan)' },
   pattern: { de: 'Muster', en: 'Pattern' },
   patternHexagons: { de: 'Hexagons', en: 'Hexagons' },
   patternStripes: { de: 'Streifen', en: 'Stripes' },

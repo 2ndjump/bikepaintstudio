@@ -83,6 +83,19 @@ function build(kind: TireKind): TireMaps {
   return { normalMap: tex(nCanvas), roughnessMap: tex(rCanvas) };
 }
 
+/** Tyre material hook: vertex colours on the tread, the material's own colour on the sidewalls, with a crisp edge. */
+export function tireShader(shader: THREE.WebGLProgramParametersWithUniforms): void {
+  shader.vertexShader = shader.vertexShader
+    .replace('#include <common>', '#include <common>\nattribute float wall;\nvarying float vWall;')
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWall = wall;');
+  shader.fragmentShader = shader.fragmentShader
+    .replace('#include <common>', '#include <common>\nvarying float vWall;')
+    .replace(
+      '#include <color_fragment>',
+      'float wallEdge = fwidth(vWall);\ndiffuseColor.rgb = mix(vColor.rgb, diffuse, smoothstep(1.0 - wallEdge, 1.0 + wallEdge, vWall));',
+    );
+}
+
 const cache: Partial<Record<TireKind, TireMaps>> = {};
 
 /** Tyre maps of a kind, tiled for the given outer radius (one radius per kind). */
