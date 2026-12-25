@@ -38,10 +38,17 @@ export function useListDrag(onDrop: (id: string, gap: number) => void) {
     const tick = () => {
       const scroller = scrollerOf(list);
       const box = scroller.getBoundingClientRect();
-      if (y < Math.max(box.top, 0) + EDGE) scroller.scrollTop -= 6;
-      else if (y > Math.min(box.bottom, window.innerHeight) - EDGE) scroller.scrollTop += 6;
+      const viewTop = Math.max(box.top, 0) + EDGE;
+      const viewBottom = Math.min(box.bottom, window.innerHeight) - EDGE;
+      // Scroll only while there is more of the list that way.
+      const seen = list.getBoundingClientRect();
+      if (y < viewTop && seen.top < viewTop) scroller.scrollTop -= 6;
+      else if (y > viewBottom && seen.bottom > viewBottom) scroller.scrollTop += 6;
 
-      dy += y - grab - row.getBoundingClientRect().top;
+      // Kept inside the list: sticking out would make the panel longer and longer.
+      const area = list.getBoundingClientRect();
+      const now = row.getBoundingClientRect();
+      dy += Math.max(area.top, Math.min(y - grab, area.bottom - now.height)) - now.top;
       row.style.transform = `translateY(${dy}px)`;
 
       // It passes an entry by covering half of it.
@@ -52,7 +59,7 @@ export function useListDrag(onDrop: (id: string, gap: number) => void) {
       gap = rects.filter((r, i) => (r.top + r.bottom) / 2 < (i < from ? top : bottom)).length;
       const above = rects[gap - 1]?.bottom ?? rects[0].top - 6;
       const below = rects[gap]?.top ?? above + 6;
-      const line = Math.round((above + below) / 2 - list.getBoundingClientRect().top);
+      const line = Math.round((above + below) / 2 - area.top);
       setDrag((d) => (d?.line === line ? d : { id, line }));
 
       frame = requestAnimationFrame(tick);
