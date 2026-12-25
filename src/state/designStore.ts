@@ -3,6 +3,7 @@ import {
   ALL_ZONES,
   DEFAULT_CHAMELEON_COLORS,
   DEFAULT_VARIANT,
+  SIDEWALL_BLACK,
   type BikeVariant,
   type DesignState,
   type Divider,
@@ -135,6 +136,7 @@ function migrateDesign(state: DesignState): DesignState {
       depth: state.rim?.depth ?? 50,
       width: state.rim?.width ?? 25,
       spokeCount: state.rim?.spokeCount ?? 20,
+      sidewall: state.rim?.sidewall ?? SIDEWALL_BLACK,
     },
     dividers: Array.isArray(state.dividers) ? state.dividers : [],
     variant: {
@@ -176,7 +178,7 @@ const DEFAULT_ZONE_COLORS: Record<ZoneId, string> = {
   barTape: '#1a1a1a',
 };
 
-const DEFAULT_RIM: DesignState['rim'] = { depth: 50, width: 25, spokeCount: 20 };
+const DEFAULT_RIM: DesignState['rim'] = { depth: 50, width: 25, spokeCount: 20, sidewall: SIDEWALL_BLACK };
 
 function buildInitialZones(): Record<ZoneId, ZoneState> {
   return Object.fromEntries(

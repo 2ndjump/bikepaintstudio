@@ -259,6 +259,10 @@ export interface RimParams {
   spokeCount: number;
 }
 
+/** Tyre sidewall colours on offer besides a free choice: plain rubber, and tan like Pirelli's "Classic". */
+export const SIDEWALL_BLACK = '#353536';
+export const SIDEWALL_CLASSIC = '#a98460';
+
 /**
  * A global colour divider: a world-space line (in the scene's XY side profile,
  * metres) that tints everything BELOW it across all bike parts — or, with
@@ -303,7 +307,8 @@ export const DEFAULT_VARIANT: BikeVariant = { discipline: 'gravel', style: 'clas
 export interface DesignState {
   activeZone: ZoneId;
   zones: Record<ZoneId, ZoneState>;
-  rim: RimParams;
+  /** Both wheels: rim geometry and the tyres' sidewall colour. */
+  rim: RimParams & { sidewall: string };
   /** Global colour dividers (world-space), applied over every zone's paint. */
   dividers: Divider[];
   /** Frame model; absent in older saved designs (→ DEFAULT_VARIANT). */
