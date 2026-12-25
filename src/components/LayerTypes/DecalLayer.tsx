@@ -142,7 +142,7 @@ export function DecalLayerEditor({ layer, zoneId, children }: Props) {
         unit="°"
         min={-180}
         max={180}
-        step={15}
+        step={5}
         value={layer.glyphRotation}
         onChange={(v) => updateLayer(zoneId, layer.id, { glyphRotation: v })}
       />

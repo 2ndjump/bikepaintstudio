@@ -64,7 +64,7 @@ reordering, and duplicate (with horizontal/vertical mirror):
 - Global **shapes** in the same list: a shape (star, arrow, lightning, …)
   projected onto the side profile across all tubes, edited with a transform
   box in the viewport (move, resize from corners/edges, rotate; Shift snaps
-  to 15°) or with the panel sliders.
+  to 5°) or with the panel sliders.
 - Each layer can sit **above or below** the divider.
 
 ### Direct editing on the model

@@ -435,7 +435,7 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   layerEditHint: { de: 'Auf dem Modell ziehen zum Verschieben, Griffe zum Skalieren und Drehen. Pfeiltasten: fein verschieben, Strg + ←/→: fein drehen (Shift: größere Schritte).', en: 'Drag it on the model to move; use the handles to scale and rotate. Arrow keys: nudge, Ctrl + ←/→: rotate finely (Shift: bigger steps).' },
   layerName: { de: 'Name', en: 'Name' },
   zoneClickHint: { de: 'Tipp: Klicke ein Rahmenteil im Bild an, um es auszuwählen.', en: 'Tip: click a part of the frame to select it.' },
-  handleRotate: { de: 'Drehen (Shift: 15°-Schritte)', en: 'Rotate (Shift: 15° steps)' },
+  handleRotate: { de: 'Drehen (Shift: 5°-Schritte)', en: 'Rotate (Shift: 5° steps)' },
   tour: { de: 'Kurze Tour', en: 'Quick tour' },
   tourClose: { de: 'Tour beenden', en: 'End tour' },
   tourBack: { de: 'Zurück', en: 'Back' },
