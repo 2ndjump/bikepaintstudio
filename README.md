@@ -54,6 +54,8 @@ reordering (drag and drop, or the arrows), and duplicate (with horizontal/vertic
 - **Shapes** — 15 shapes (rectangle, triangle, circle, diamond, pentagon,
   hexagon, star, heart, ring, cross, arrow, lightning, chevron, wave, blob).
 - **Per‑layer effects** — Gaussian, directional, and motion blur.
+- **Advanced settings** — a layer's blend mode and an image's adjustments, folded
+  away until needed.
 - **Clipping masks** — link a layer to the one below so a pattern only shows
   inside a shape.
 

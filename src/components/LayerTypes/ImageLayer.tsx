@@ -41,6 +41,17 @@ export function ImageLayerEditor({ layer, zoneId, children }: Props) {
         />
       </div>
       {children}
+    </div>
+  );
+}
+
+/** Colour and tone corrections of an image (advanced settings). */
+export function ImageAdjustments({ layer, zoneId }: Omit<Props, 'children'>) {
+  const updateLayer = useDesignStore((s) => s.updateLayer);
+  const t = useT();
+
+  return (
+    <div className="space-y-2">
       <div className="grid grid-cols-2 gap-x-3 gap-y-2">
         <Slider
           label={t('brightness')}
