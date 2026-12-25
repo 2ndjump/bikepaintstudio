@@ -36,7 +36,7 @@ export const ENV_GAIN_MAX = 2.5;
  * A finish as three RGB colours (0…1) for the per-texel finish maps the layer
  * compositor paints and the paint shader reads (PaintMaterial):
  * [roughness, metalness, clearcoat], [clearcoat roughness, reflection gain /
- * ENV_GAIN_MAX, sheen] and [chameleon flip, metallic flakes, unused].
+ * ENV_GAIN_MAX, sheen] and [chameleon flip, unused, unused].
  * Kept opaque: canvas alpha is premultiplied and would skew the values.
  */
 export function finishMapColors(finish: FinishType): number[][] {
@@ -44,7 +44,7 @@ export function finishMapColors(finish: FinishType): number[][] {
   return [
     [p.roughness, p.metalness, p.clearcoat],
     [p.clearcoatRoughness, p.envMapIntensity / ENV_GAIN_MAX, p.sheen],
-    [finish === 'chameleon' ? 1 : 0, finish === 'metallic' ? 1 : 0, 0],
+    [finish === 'chameleon' ? 1 : 0, 0, 0],
   ];
 }
 
@@ -103,7 +103,8 @@ export function finishParams(finish: FinishType): FinishParams {
         envMapIntensity: 2.0,
       };
     case 'metallic':
-      // Flake base under a full gloss clear coat, like automotive metallic.
+      // Metallic base under a full gloss clear coat, like automotive metallic;
+      // the pigment is too fine to glitter.
       return {
         roughness: 0.36,
         metalness: 0.85,

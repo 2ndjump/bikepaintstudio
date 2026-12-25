@@ -142,7 +142,7 @@ clearcoatRadiance *= pf1.g;
 iblIrradiance *= PAINT_IRRADIANCE;
 ${dividers ? SELF_REFLECTION : ''}`,
         );
-      injectFlakes(shader, 'pf2.g', 'pf2.r');
+      injectFlakes(shader, 'pf2.r');
       // After injectFlakes, which declares vFlakePos.
       if (dividers) {
         shader.fragmentShader = shader.fragmentShader.replace(
