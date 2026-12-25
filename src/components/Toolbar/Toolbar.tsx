@@ -179,8 +179,6 @@ export function Toolbar({ floating = false }: { floating?: boolean }) {
         <div data-tour="parts">
           <PartsMenu />
         </div>
-        <LangSwitch />
-
         <div data-tour="more">
           <DropMenu
             title={t('more')}
@@ -227,6 +225,7 @@ export function Toolbar({ floating = false }: { floating?: boolean }) {
           </DropMenu>
         </div>
         <HelpTour />
+        <LangSwitch />
       </div>
 
       {sheet !== null &&
