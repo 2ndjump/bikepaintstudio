@@ -20,6 +20,7 @@ interface MoveDrag {
   starts: Record<string, { x: number; y: number }>;
   startU: number;
   startV: number;
+  moved: boolean;
 }
 
 /**
@@ -31,6 +32,7 @@ interface MoveDrag {
  *    backdrop: deselects the layer;
  *  - everything else falls through: left-drag pans, right-drag / one-finger
  *    spins the turntable (or turns the wheel in the wheel designer);
+ *  - two fingers always pan / zoom the view, even when the first one is on a layer;
  *  - Delete removes the selected layer, Escape deselects it.
  * Scale/rotate handles for the selected layer are DOM (LayerGizmo).
  */
@@ -57,8 +59,38 @@ export function EditControls() {
 
     let drag: MoveDrag | null = null;
     let press: { x: number; y: number; zone: ZoneId | null } | null = null;
+    /** Latest event of every finger on the canvas. */
+    const touches = new Map<number, PointerEvent>();
+    let replaying = false;
+
+    /**
+     * A further finger landed: drop the click / layer drag of the first one and
+     * let OrbitControls start over with it where it is now. It may not know that
+     * finger (layer grabbed), or only its old position (the view would jump).
+     */
+    const startTwoFingers = () => {
+      press = null;
+      if (drag) {
+        if (drag.moved) useDesignStore.getState().updateLayers(drag.zone, drag.starts);
+        drag = null;
+        useUIStore.getState().setSpinHold(false);
+      }
+      replaying = true;
+      for (const t of touches.values()) {
+        dom.dispatchEvent(new PointerEvent('pointercancel', t));
+        dom.dispatchEvent(new PointerEvent('pointerdown', t));
+      }
+      replaying = false;
+    };
 
     const onDown = (e: PointerEvent) => {
+      if (replaying) return;
+      if (e.pointerType === 'touch') {
+        if (e.isPrimary) touches.clear();
+        else startTwoFingers();
+        touches.set(e.pointerId, e);
+        if (!e.isPrimary) return;
+      }
       const primary = e.button === 0 || (e.pointerType === 'touch' && e.isPrimary);
       if (!primary) return;
       const hit = raycast(e.clientX, e.clientY, zoneMeshes(get().scene));
@@ -98,6 +130,7 @@ export function EditControls() {
         starts,
         startU: hit.uv.x,
         startV: hit.uv.y,
+        moved: false,
       };
       try {
         dom.setPointerCapture(e.pointerId);
@@ -108,6 +141,7 @@ export function EditControls() {
 
     let hoverFrame = 0;
     const onMove = (e: PointerEvent) => {
+      if (touches.has(e.pointerId)) touches.set(e.pointerId, e);
       if (drag) {
         const hit = raycast(e.clientX, e.clientY, [drag.mesh]);
         if (!hit || !hit.uv) return;
@@ -121,6 +155,7 @@ export function EditControls() {
           patches[id] = { x: x - Math.floor(x), y: p.y - dv };
         }
         useDesignStore.getState().updateLayers(drag.zone, patches);
+        drag.moved = true;
         return;
       }
       if (e.buttons !== 0 || e.target !== dom) {
@@ -146,6 +181,7 @@ export function EditControls() {
     };
 
     const onUp = (e: PointerEvent) => {
+      touches.delete(e.pointerId);
       if (drag) {
         drag = null;
         useUIStore.getState().setSpinHold(false);

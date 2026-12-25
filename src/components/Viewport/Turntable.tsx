@@ -33,6 +33,7 @@ export function Turntable({
     let lastX: number | null = null;
     const onDown = (e: PointerEvent) => {
       if (e.button === 2 || (e.pointerType === 'touch' && e.isPrimary)) lastX = e.clientX;
+      else if (e.pointerType === 'touch') lastX = null; // second finger: pan / zoom only
     };
     const onMove = (e: PointerEvent) => {
       if (lastX === null || !spin.current || !e.isPrimary) return;

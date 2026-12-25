@@ -40,7 +40,8 @@ export function Slider({ label, value, min, max, step, onChange, scale = 1, unit
   }
 
   return (
-    <label className="m3-label flex flex-col gap-0.5">
+    // No <label>: a tap beside the thumb would focus the number field (keyboard).
+    <div className="m3-label flex flex-col gap-0.5">
       <span className="flex items-center justify-between gap-2">
         <span className="truncate">{label}</span>
         <span className="m3-num">
@@ -67,6 +68,7 @@ export function Slider({ label, value, min, max, step, onChange, scale = 1, unit
       </span>
       <input
         type="range"
+        aria-label={label}
         // A curved track runs on positions 0..1, mapped to values below.
         {...(curve ? { min: 0, max: 1, step: 'any', value: pos(value) } : { min, max, step, value })}
         onChange={(e) => {
@@ -85,6 +87,6 @@ export function Slider({ label, value, min, max, step, onChange, scale = 1, unit
           ))}
         </span>
       )}
-    </label>
+    </div>
   );
 }

@@ -800,12 +800,12 @@ select.m3-field { cursor: pointer; }
 .gallery-open .viewport-dock { bottom: calc(var(--glass-gap) * 2 + var(--gallery-h)); }
 
 /* Anchor ticks + values under a slider track (ui/Slider `marks`); positions
-   follow the 16px thumb's centre. */
+   follow the thumb's centre. */
 .m3-marks { position: relative; display: block; height: 1.05rem; margin-top: -0.2rem; }
 .m3-marks > span {
   position: absolute;
   top: 0;
-  left: calc(8px + (100% - 16px) * var(--f));
+  left: calc(var(--range-thumb) / 2 + (100% - var(--range-thumb)) * var(--f));
   transform: translateX(-50%);
   padding-top: 5px;
   font-size: 0.625rem;
@@ -849,6 +849,7 @@ select.m3-field { cursor: pointer; }
 } /* end @layer components */
 
 /* ---- Range slider (element base) ---- */
+:root { --range-thumb: 16px; }
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
@@ -870,9 +871,9 @@ input[type="range"]::-moz-range-track {
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
-  margin-top: -6px;
+  width: var(--range-thumb);
+  height: var(--range-thumb);
+  margin-top: calc(2px - var(--range-thumb) / 2);
   border-radius: 50%;
   background: var(--md-primary);
   border: 2px solid #fff;
@@ -881,11 +882,19 @@ input[type="range"]::-webkit-slider-thumb {
 }
 input[type="range"]::-webkit-slider-thumb:hover { box-shadow: 0 1px 3px rgba(18, 28, 48, 0.35), 0 0 0 6px color-mix(in srgb, var(--md-primary) 18%, transparent); }
 input[type="range"]::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
+  width: var(--range-thumb);
+  height: var(--range-thumb);
   border-radius: 50%;
   background: var(--md-primary);
   border: 2px solid #fff;
+}
+/* Touch: only the (larger) thumb reacts, so a stray tap on the track or a
+   scroll across it doesn't change the value. */
+@media (pointer: coarse) {
+  :root { --range-thumb: 26px; }
+  input[type="range"] { height: 1.75rem; pointer-events: none; touch-action: pan-y; }
+  input[type="range"]::-webkit-slider-thumb { pointer-events: auto; touch-action: pan-y; }
+  input[type="range"]::-moz-range-thumb { pointer-events: auto; touch-action: pan-y; }
 }
 
 input[type="color"] { cursor: pointer; padding: 0; }

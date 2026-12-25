@@ -442,7 +442,7 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   tourDone: { de: 'Fertig', en: 'Done' },
   tourView: { de: 'Ansicht', en: 'View' },
   tourViewMouse: { de: 'Rechte Maustaste dreht, linke verschiebt, Mausrad zoomt.', en: 'Right button turns, left button moves, wheel zooms.' },
-  tourViewTouch: { de: 'Ein Finger dreht, zwei Finger zoomen.', en: 'One finger turns, two fingers zoom.' },
+  tourViewTouch: { de: 'Ein Finger dreht, zwei Finger verschieben und zoomen.', en: 'One finger turns, two fingers move and zoom.' },
   tourTemplates: { de: 'Such dir eine aus und bau sie um. Sie ersetzt dein aktuelles Design.', en: 'Pick one and change it. It replaces your current design.' },
   tourPaint: { de: 'Farbe und Lack', en: 'Colour and finish' },
   tourPaintText: { de: 'Gilt für den ganzen Rahmen.', en: 'Applies to the whole frame.' },
