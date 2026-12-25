@@ -1,0 +1,222 @@
+{
+  "activeZone": "topTube",
+  "zones": {
+    "headTube": {
+      "finish": "chameleon",
+      "baseColor": "#7a7a7a",
+      "chameleonColors": [
+        "#f6f3ff",
+        "#ffd6ea",
+        "#c9fff4"
+      ],
+      "layers": []
+    },
+    "topTube": {
+      "finish": "chameleon",
+      "baseColor": "#7a7a7a",
+      "chameleonColors": [
+        "#f6f3ff",
+        "#ffd6ea",
+        "#c9fff4"
+      ],
+      "layers": []
+    },
+    "downTube": {
+      "finish": "chameleon",
+      "baseColor": "#7a7a7a",
+      "chameleonColors": [
+        "#f6f3ff",
+        "#ffd6ea",
+        "#c9fff4"
+      ],
+      "layers": [
+        {
+          "id": "decal-t382",
+          "name": "PERLMUTT",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "PERLMUTT",
+          "font": "Montserrat",
+          "size": 30,
+          "color": "#3b3e4a",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 6,
+          "x": 0.25,
+          "y": 0.55,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "finish": "satin"
+        },
+        {
+          "id": "decal-t383",
+          "name": "PERLMUTT (L)",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "PERLMUTT",
+          "font": "Montserrat",
+          "size": 30,
+          "color": "#3b3e4a",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 6,
+          "x": 0.75,
+          "y": 0.55,
+          "rotation": 180,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "finish": "satin"
+        }
+      ]
+    },
+    "seatTube": {
+      "finish": "chameleon",
+      "baseColor": "#7a7a7a",
+      "chameleonColors": [
+        "#f6f3ff",
+        "#ffd6ea",
+        "#c9fff4"
+      ],
+      "layers": []
+    },
+    "seatStays": {
+      "finish": "chameleon",
+      "baseColor": "#7a7a7a",
+      "chameleonColors": [
+        "#f6f3ff",
+        "#ffd6ea",
+        "#c9fff4"
+      ],
+      "layers": []
+    },
+    "chainStays": {
+      "finish": "chameleon",
+      "baseColor": "#7a7a7a",
+      "chameleonColors": [
+        "#f6f3ff",
+        "#ffd6ea",
+        "#c9fff4"
+      ],
+      "layers": []
+    },
+    "fork": {
+      "finish": "chameleon",
+      "baseColor": "#7a7a7a",
+      "chameleonColors": [
+        "#f6f3ff",
+        "#ffd6ea",
+        "#c9fff4"
+      ],
+      "layers": []
+    },
+    "frontRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#f6f3ff",
+        "#ffd6ea",
+        "#c9fff4"
+      ],
+      "layers": [
+        {
+          "id": "decal-t385",
+          "name": "PERLMUTT",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "PERLMUTT",
+          "font": "Montserrat",
+          "size": 34,
+          "color": "#c9c9d2",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 7,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2,
+          "finish": "chameleon"
+        }
+      ]
+    },
+    "rearRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#f6f3ff",
+        "#ffd6ea",
+        "#c9fff4"
+      ],
+      "layers": [
+        {
+          "id": "decal-t386",
+          "name": "PERLMUTT",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "PERLMUTT",
+          "font": "Montserrat",
+          "size": 34,
+          "color": "#c9c9d2",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 7,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2,
+          "finish": "chameleon"
+        }
+      ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#f6f3ff",
+        "#ffd6ea",
+        "#c9fff4"
+      ],
+      "layers": []
+    }
+  },
+  "rim": {
+    "depth": 50,
+    "width": 25,
+    "spokeCount": 20
+  },
+  "dividers": [],
+  "variant": {
+    "discipline": "gravel",
+    "style": "aero"
+  },
+  "palette": [
+    "#f6f3ff",
+    "#ffd6ea",
+    "#c9fff4",
+    "#3b3e4a"
+  ]
+}

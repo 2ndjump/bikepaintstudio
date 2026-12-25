@@ -1,0 +1,269 @@
+{
+  "activeZone": "topTube",
+  "zones": {
+    "headTube": {
+      "finish": "glossy",
+      "baseColor": "#eceeef",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "topTube": {
+      "finish": "glossy",
+      "baseColor": "#eceeef",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "downTube": {
+      "finish": "glossy",
+      "baseColor": "#eceeef",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t3u",
+          "name": "CORSARO",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "CORSARO",
+          "font": "Exo 2",
+          "size": 39,
+          "color": "#15171a",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 3,
+          "x": 0.25,
+          "y": 0.45,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": true,
+          "underline": false,
+          "strikethrough": false
+        },
+        {
+          "id": "decal-t3v",
+          "name": "CORSARO (L)",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "CORSARO",
+          "font": "Exo 2",
+          "size": 39,
+          "color": "#15171a",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 3,
+          "x": 0.75,
+          "y": 0.45,
+          "rotation": 180,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": true,
+          "underline": false,
+          "strikethrough": false
+        }
+      ]
+    },
+    "seatTube": {
+      "finish": "glossy",
+      "baseColor": "#eceeef",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t3x",
+          "name": "Cap",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#15171a",
+          "x": 0.5,
+          "y": 0.03,
+          "width": 1,
+          "height": 0.08,
+          "rotation": 0
+        }
+      ]
+    },
+    "seatStays": {
+      "finish": "glossy",
+      "baseColor": "#eceeef",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "chainStays": {
+      "finish": "glossy",
+      "baseColor": "#eceeef",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t3w",
+          "name": "Tip",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff4a1c",
+          "x": 0.5,
+          "y": 0.12,
+          "width": 1,
+          "height": 0.24,
+          "rotation": 0
+        }
+      ]
+    },
+    "fork": {
+      "finish": "glossy",
+      "baseColor": "#eceeef",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "frontRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t3z",
+          "name": "CORSARO",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "CORSARO",
+          "font": "Exo 2",
+          "size": 42,
+          "color": "#eceeef",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 4,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": true,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "rearRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t310",
+          "name": "CORSARO",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "CORSARO",
+          "font": "Exo 2",
+          "size": 42,
+          "color": "#eceeef",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 4,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": true,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    }
+  },
+  "rim": {
+    "depth": 60,
+    "width": 25,
+    "spokeCount": 20
+  },
+  "dividers": [
+    {
+      "id": "div-t3s",
+      "color": "#ff4a1c",
+      "ax": 0.06,
+      "ay": -0.3,
+      "bx": 0.56,
+      "by": 0.7,
+      "softness": 0
+    },
+    {
+      "id": "div-t3t",
+      "color": "#d92812",
+      "ax": 0.2,
+      "ay": -0.3,
+      "bx": 0.7,
+      "by": 0.7,
+      "softness": 0
+    }
+  ],
+  "variant": {
+    "discipline": "road",
+    "style": "aero"
+  },
+  "palette": [
+    "#eceeef",
+    "#ff4a1c",
+    "#d92812",
+    "#15171a"
+  ]
+}

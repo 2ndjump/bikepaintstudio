@@ -3,33 +3,17 @@
   "zones": {
     "headTube": {
       "finish": "glossy",
-      "baseColor": "#f4f4f1",
+      "baseColor": "#f3f2ee",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
         "#22d3ee"
       ],
-      "layers": [
-        {
-          "id": "shape-tpl3s",
-          "name": "Accent",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "rectangle",
-          "color": "#7a9a7e",
-          "x": 0.5,
-          "y": 0.5,
-          "width": 1,
-          "height": 0.05,
-          "rotation": 0
-        }
-      ]
+      "layers": []
     },
     "topTube": {
       "finish": "glossy",
-      "baseColor": "#f4f4f1",
+      "baseColor": "#f3f2ee",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -39,7 +23,7 @@
     },
     "downTube": {
       "finish": "glossy",
-      "baseColor": "#f4f4f1",
+      "baseColor": "#f3f2ee",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -47,82 +31,68 @@
       ],
       "layers": [
         {
-          "letterSpacing": 16,
-          "glyphRotation": 0,
-          "id": "decal-tpl3p",
-          "name": "Wordmark",
+          "id": "decal-t36w",
+          "name": "ALBA",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "ALBA",
           "font": "Montserrat",
-          "size": 24,
-          "color": "#1a1a1a",
+          "size": 30,
+          "color": "#c9c7c0",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 16,
           "x": 0.25,
-          "y": 0.78,
+          "y": 0.62,
           "rotation": 0,
-          "bold": false,
+          "glyphRotation": 0,
+          "bold": true,
           "italic": false,
           "underline": false,
-          "strikethrough": false
+          "strikethrough": false,
+          "finish": "metallic"
         },
         {
-          "letterSpacing": 16,
-          "glyphRotation": 0,
-          "id": "decal-tpl3q",
-          "name": "Wordmark (L)",
+          "id": "decal-t36x",
+          "name": "ALBA (L)",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "ALBA",
           "font": "Montserrat",
-          "size": 24,
-          "color": "#1a1a1a",
+          "size": 30,
+          "color": "#c9c7c0",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 16,
           "x": 0.75,
-          "y": 0.78,
+          "y": 0.62,
           "rotation": 180,
-          "bold": false,
+          "glyphRotation": 0,
+          "bold": true,
           "italic": false,
           "underline": false,
-          "strikethrough": false
+          "strikethrough": false,
+          "finish": "metallic"
         }
       ]
     },
     "seatTube": {
       "finish": "glossy",
-      "baseColor": "#f4f4f1",
+      "baseColor": "#f3f2ee",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
         "#22d3ee"
       ],
-      "layers": [
-        {
-          "id": "shape-tpl3r",
-          "name": "Fine line",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "rectangle",
-          "color": "#1a1a1a",
-          "x": 0.5,
-          "y": 0.1,
-          "width": 1,
-          "height": 0.008,
-          "rotation": 0
-        }
-      ]
+      "layers": []
     },
     "seatStays": {
       "finish": "glossy",
-      "baseColor": "#f4f4f1",
+      "baseColor": "#f3f2ee",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -132,7 +102,7 @@
     },
     "chainStays": {
       "finish": "glossy",
-      "baseColor": "#f4f4f1",
+      "baseColor": "#f3f2ee",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -142,7 +112,7 @@
     },
     "fork": {
       "finish": "glossy",
-      "baseColor": "#f4f4f1",
+      "baseColor": "#f3f2ee",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -151,8 +121,8 @@
       "layers": []
     },
     "frontRim": {
-      "finish": "matte",
-      "baseColor": "#161616",
+      "finish": "glossy",
+      "baseColor": "#121212",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -160,48 +130,34 @@
       ],
       "layers": [
         {
-          "id": "rimfx-1",
-          "name": "Ring",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "rectangle",
-          "color": "#f4f4f1",
-          "x": 0.5,
-          "y": 0.12,
-          "width": 1,
-          "height": 0.03,
-          "rotation": 0
-        },
-        {
-          "letterSpacing": 14,
-          "glyphRotation": 0,
-          "id": "decal-tpl3y",
-          "name": "Rim 2",
+          "id": "decal-t36z",
+          "name": "ALBA",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "ALBA",
           "font": "Montserrat",
-          "size": 30,
-          "color": "#f4f4f1",
+          "size": 34,
+          "color": "#8a8a88",
           "outlineColor": "#000000",
           "outlineWidth": 0,
-          "x": 0.5,
+          "letterSpacing": 14,
+          "x": 0.25,
           "y": 0.5,
           "rotation": 0,
-          "bold": false,
+          "glyphRotation": 0,
+          "bold": true,
           "italic": false,
           "underline": false,
-          "strikethrough": false
+          "strikethrough": false,
+          "repeat": 2
         }
       ]
     },
     "rearRim": {
-      "finish": "matte",
-      "baseColor": "#161616",
+      "finish": "glossy",
+      "baseColor": "#121212",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -209,44 +165,40 @@
       ],
       "layers": [
         {
-          "id": "rimfx-501",
-          "name": "Ring",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "rectangle",
-          "color": "#f4f4f1",
-          "x": 0.5,
-          "y": 0.12,
-          "width": 1,
-          "height": 0.03,
-          "rotation": 0
-        },
-        {
-          "letterSpacing": 14,
-          "glyphRotation": 0,
-          "id": "decal-tpl42",
-          "name": "Rim 2",
+          "id": "decal-t370",
+          "name": "ALBA",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "ALBA",
           "font": "Montserrat",
-          "size": 30,
-          "color": "#f4f4f1",
+          "size": 34,
+          "color": "#8a8a88",
           "outlineColor": "#000000",
           "outlineWidth": 0,
-          "x": 0.5,
+          "letterSpacing": 14,
+          "x": 0.25,
           "y": 0.5,
           "rotation": 0,
-          "bold": false,
+          "glyphRotation": 0,
+          "bold": true,
           "italic": false,
           "underline": false,
-          "strikethrough": false
+          "strikethrough": false,
+          "repeat": 2
         }
       ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
     }
   },
   "rim": {
@@ -257,11 +209,11 @@
   "dividers": [],
   "variant": {
     "discipline": "gravel",
-    "style": "classic"
+    "style": "aero"
   },
   "palette": [
-    "#f4f4f1",
-    "#1a1a1a",
-    "#7a9a7e"
+    "#f3f2ee",
+    "#c9c7c0",
+    "#8a8a88"
   ]
 }

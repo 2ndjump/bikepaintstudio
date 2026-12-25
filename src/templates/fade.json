@@ -2,8 +2,8 @@
   "activeZone": "topTube",
   "zones": {
     "headTube": {
-      "finish": "glossy",
-      "baseColor": "#2b1055",
+      "finish": "metallic",
+      "baseColor": "#1238a8",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -12,65 +12,8 @@
       "layers": []
     },
     "topTube": {
-      "finish": "glossy",
-      "baseColor": "#2b1055",
-      "chameleonColors": [
-        "#3b82f6",
-        "#c026d3",
-        "#22d3ee"
-      ],
-      "layers": [
-        {
-          "letterSpacing": 12,
-          "glyphRotation": 0,
-          "id": "decal-tpl19",
-          "name": "Wordmark",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "decal",
-          "text": "HORIZON",
-          "font": "Josefin Sans",
-          "size": 34,
-          "color": "#ffffff",
-          "outlineColor": "#000000",
-          "outlineWidth": 0,
-          "x": 0.25,
-          "y": 0.5,
-          "rotation": 0,
-          "bold": true,
-          "italic": false,
-          "underline": false,
-          "strikethrough": false
-        },
-        {
-          "letterSpacing": 12,
-          "glyphRotation": 0,
-          "id": "decal-tpl1a",
-          "name": "Wordmark (L)",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "decal",
-          "text": "HORIZON",
-          "font": "Josefin Sans",
-          "size": 34,
-          "color": "#ffffff",
-          "outlineColor": "#000000",
-          "outlineWidth": 0,
-          "x": 0.75,
-          "y": 0.5,
-          "rotation": 180,
-          "bold": true,
-          "italic": false,
-          "underline": false,
-          "strikethrough": false
-        }
-      ]
-    },
-    "downTube": {
-      "finish": "glossy",
-      "baseColor": "#2b1055",
+      "finish": "metallic",
+      "baseColor": "#1238a8",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -78,9 +21,68 @@
       ],
       "layers": []
     },
+    "downTube": {
+      "finish": "metallic",
+      "baseColor": "#1238a8",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t357",
+          "name": "HORIZONT",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "HORIZONT",
+          "font": "Montserrat",
+          "size": 34,
+          "color": "#ffffff",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 4,
+          "x": 0.25,
+          "y": 0.42,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "finish": "glossy"
+        },
+        {
+          "id": "decal-t358",
+          "name": "HORIZONT (L)",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "HORIZONT",
+          "font": "Montserrat",
+          "size": 34,
+          "color": "#ffffff",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 4,
+          "x": 0.75,
+          "y": 0.42,
+          "rotation": 180,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "finish": "glossy"
+        }
+      ]
+    },
     "seatTube": {
-      "finish": "glossy",
-      "baseColor": "#2b1055",
+      "finish": "metallic",
+      "baseColor": "#1238a8",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -89,8 +91,8 @@
       "layers": []
     },
     "seatStays": {
-      "finish": "glossy",
-      "baseColor": "#2b1055",
+      "finish": "metallic",
+      "baseColor": "#1238a8",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -99,8 +101,8 @@
       "layers": []
     },
     "chainStays": {
-      "finish": "glossy",
-      "baseColor": "#2b1055",
+      "finish": "metallic",
+      "baseColor": "#1238a8",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -109,8 +111,8 @@
       "layers": []
     },
     "fork": {
-      "finish": "glossy",
-      "baseColor": "#2b1055",
+      "finish": "metallic",
+      "baseColor": "#1238a8",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -119,8 +121,8 @@
       "layers": []
     },
     "frontRim": {
-      "finish": "satin",
-      "baseColor": "#1a1a1a",
+      "finish": "glossy",
+      "baseColor": "#121212",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -128,23 +130,23 @@
       ],
       "layers": [
         {
-          "letterSpacing": 10,
-          "glyphRotation": 0,
-          "id": "decal-tpl1h",
-          "name": "Rim 1",
+          "id": "decal-t35a",
+          "name": "HORIZONT",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
-          "text": "HORIZON",
-          "font": "Josefin Sans",
-          "size": 40,
-          "color": "#ff8a00",
+          "text": "HORIZONT",
+          "font": "Montserrat",
+          "size": 38,
+          "color": "#f3c6d6",
           "outlineColor": "#000000",
           "outlineWidth": 0,
-          "x": 0,
+          "letterSpacing": 5,
+          "x": 0.25,
           "y": 0.5,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": true,
           "italic": false,
           "underline": false,
@@ -154,8 +156,8 @@
       ]
     },
     "rearRim": {
-      "finish": "satin",
-      "baseColor": "#1a1a1a",
+      "finish": "glossy",
+      "baseColor": "#121212",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -163,23 +165,23 @@
       ],
       "layers": [
         {
-          "letterSpacing": 10,
-          "glyphRotation": 0,
-          "id": "decal-tpl1l",
-          "name": "Rim 1",
+          "id": "decal-t35b",
+          "name": "HORIZONT",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
-          "text": "HORIZON",
-          "font": "Josefin Sans",
-          "size": 40,
-          "color": "#ff8a00",
+          "text": "HORIZONT",
+          "font": "Montserrat",
+          "size": 38,
+          "color": "#f3c6d6",
           "outlineColor": "#000000",
           "outlineWidth": 0,
-          "x": 0,
+          "letterSpacing": 5,
+          "x": 0.25,
           "y": 0.5,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": true,
           "italic": false,
           "underline": false,
@@ -187,42 +189,87 @@
           "repeat": 2
         }
       ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
     }
   },
   "rim": {
-    "depth": 40,
+    "depth": 50,
     "width": 25,
     "spokeCount": 20
   },
   "dividers": [
     {
-      "id": "div-tpl1b",
-      "color": "#d7267b",
-      "ax": -0.6,
-      "ay": 0.44,
-      "bx": 0.8,
-      "by": 0.34,
+      "id": "div-t351",
+      "color": "#3963c0",
+      "ax": -0.25,
+      "ay": -0.3,
+      "bx": 0.45,
+      "by": 0.7,
       "softness": 1
     },
     {
-      "id": "div-tpl1c",
-      "color": "#ff8a00",
-      "ax": -0.6,
-      "ay": 0.2,
-      "bx": 0.8,
-      "by": 0.1,
+      "id": "div-t352",
+      "color": "#638cd8",
+      "ax": -0.18,
+      "ay": -0.3,
+      "bx": 0.52,
+      "by": 0.7,
+      "softness": 1
+    },
+    {
+      "id": "div-t353",
+      "color": "#8fb4ee",
+      "ax": -0.11,
+      "ay": -0.3,
+      "bx": 0.59,
+      "by": 0.7,
+      "softness": 1
+    },
+    {
+      "id": "div-t354",
+      "color": "#c3bee3",
+      "ax": -0.04,
+      "ay": -0.3,
+      "bx": 0.66,
+      "by": 0.7,
+      "softness": 1
+    },
+    {
+      "id": "div-t355",
+      "color": "#f3c6d6",
+      "ax": 0.07,
+      "ay": -0.3,
+      "bx": 0.77,
+      "by": 0.7,
+      "softness": 1
+    },
+    {
+      "id": "div-t356",
+      "color": "#f7e9ee",
+      "ax": 0.17,
+      "ay": -0.3,
+      "bx": 0.87,
+      "by": 0.7,
       "softness": 1
     }
   ],
   "variant": {
-    "discipline": "gravel",
-    "style": "aero"
+    "discipline": "road",
+    "style": "classic"
   },
   "palette": [
-    "#2b1055",
-    "#d7267b",
-    "#ff8a00",
-    "#ffb347",
-    "#1a1a1a"
+    "#1238a8",
+    "#8fb4ee",
+    "#f3c6d6",
+    "#f7e9ee"
   ]
 }

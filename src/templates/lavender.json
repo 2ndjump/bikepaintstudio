@@ -1,0 +1,270 @@
+{
+  "activeZone": "topTube",
+  "zones": {
+    "headTube": {
+      "finish": "metallic",
+      "baseColor": "#a893c9",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "topTube": {
+      "finish": "metallic",
+      "baseColor": "#a893c9",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "downTube": {
+      "finish": "metallic",
+      "baseColor": "#a893c9",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t37o",
+          "name": "lavande",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "lavande",
+          "font": "Poppins",
+          "size": 38,
+          "color": "#efe8fa",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 4,
+          "x": 0.25,
+          "y": 0.55,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "finish": "glossy"
+        },
+        {
+          "id": "decal-t37p",
+          "name": "lavande (L)",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "lavande",
+          "font": "Poppins",
+          "size": 38,
+          "color": "#efe8fa",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 4,
+          "x": 0.75,
+          "y": 0.55,
+          "rotation": 180,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "finish": "glossy"
+        }
+      ]
+    },
+    "seatTube": {
+      "finish": "metallic",
+      "baseColor": "#a893c9",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "seatStays": {
+      "finish": "metallic",
+      "baseColor": "#a893c9",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t37s",
+          "name": "Tip",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#5c4a80",
+          "x": 0.5,
+          "y": 0.1,
+          "width": 1,
+          "height": 0.2,
+          "rotation": 0,
+          "finish": "metallic"
+        }
+      ]
+    },
+    "chainStays": {
+      "finish": "metallic",
+      "baseColor": "#a893c9",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t37r",
+          "name": "Tip",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#5c4a80",
+          "x": 0.5,
+          "y": 0.12,
+          "width": 1,
+          "height": 0.24,
+          "rotation": 0,
+          "finish": "metallic"
+        }
+      ]
+    },
+    "fork": {
+      "finish": "metallic",
+      "baseColor": "#a893c9",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t37q",
+          "name": "Tip",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#5c4a80",
+          "x": 0.5,
+          "y": 0.93,
+          "width": 1,
+          "height": 0.14,
+          "rotation": 0,
+          "finish": "metallic"
+        }
+      ]
+    },
+    "frontRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t37u",
+          "name": "lavande",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "lavande",
+          "font": "Poppins",
+          "size": 40,
+          "color": "#a893c9",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 5,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "rearRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t37v",
+          "name": "lavande",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "lavande",
+          "font": "Poppins",
+          "size": 40,
+          "color": "#a893c9",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 5,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    }
+  },
+  "rim": {
+    "depth": 35,
+    "width": 25,
+    "spokeCount": 20
+  },
+  "dividers": [],
+  "variant": {
+    "discipline": "gravel",
+    "style": "classic"
+  },
+  "palette": [
+    "#a893c9",
+    "#efe8fa",
+    "#5c4a80"
+  ]
+}
