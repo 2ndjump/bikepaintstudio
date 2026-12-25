@@ -54,6 +54,7 @@ export function useZoneTexture(zoneId: ZoneId): ZoneTextures {
   const layers = useDesignStore((s) => s.zones[zoneId]?.layers ?? EMPTY_LAYERS);
   const baseColor = useDesignStore((s) => s.zones[zoneId]?.baseColor ?? '#888888');
   const finish = useDesignStore((s) => s.zones[zoneId]?.finish ?? 'matte');
+  const repeat = useDesignStore((s) => s.zones[zoneId]?.repeat ?? 1);
   // A variant switch changes the measured zone aspect (zoneMetrics) the decals
   // are drawn with, so it re-composites too.
   const variant = useDesignStore((s) => s.variant);
@@ -62,7 +63,7 @@ export function useZoneTexture(zoneId: ZoneId): ZoneTextures {
   useEffect(() => {
     const compositor = getCompositor(zoneId);
     let cancelled = false;
-    compositor.render(layers, baseColor, finish).then(() => {
+    compositor.render(layers, baseColor, finish, repeat).then(() => {
       if (cancelled) return;
       textures.map.needsUpdate = true;
       textures.coverage.needsUpdate = true;
@@ -71,7 +72,7 @@ export function useZoneTexture(zoneId: ZoneId): ZoneTextures {
     return () => {
       cancelled = true;
     };
-  }, [layers, baseColor, finish, variant, zoneId, textures]);
+  }, [layers, baseColor, finish, repeat, variant, zoneId, textures]);
 
   return textures;
 }

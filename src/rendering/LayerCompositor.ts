@@ -190,13 +190,14 @@ export class ZoneCompositor {
     this.finishCanvases = [makeCanvas(dims), makeCanvas(dims), makeCanvas(dims)];
   }
 
-  render(layers: Layer[], baseColor: string, finish: FinishType): Promise<HTMLCanvasElement> {
-    const run = this.queue.catch(() => {}).then(() => this.renderNow(layers, baseColor, finish));
+  /** @param repeat — copies of every placed layer around the wheel (rims only) */
+  render(layers: Layer[], baseColor: string, finish: FinishType, repeat = 1): Promise<HTMLCanvasElement> {
+    const run = this.queue.catch(() => {}).then(() => this.renderNow(layers, baseColor, finish, repeat));
     this.queue = run;
     return run;
   }
 
-  private async renderNow(layers: Layer[], baseColor: string, finish: FinishType): Promise<HTMLCanvasElement> {
+  private async renderNow(layers: Layer[], baseColor: string, finish: FinishType, repeat: number): Promise<HTMLCanvasElement> {
     const ctx = this.ctx;
     const w = this.canvas.width;
     const h = this.canvas.height;
@@ -286,7 +287,7 @@ export class ZoneCompositor {
 
       // `repeat`: copies evenly around the rim (the wrapped drawing above is
       // periodic, so each shifted copy is drawn at s and s − one width).
-      const n = placed && isRimZone(this.zoneId) ? Math.max(1, Math.round(layer.repeat ?? 1)) : 1;
+      const n = placed && isRimZone(this.zoneId) ? repeat : 1;
       if (n > 1) {
         const snap = this.snapshot(off.canvas);
         offCtx.setTransform(1, 0, 0, 1, 0, 0);

@@ -98,9 +98,6 @@ export interface LayerBase {
   finish?: FinishType;
   /** Grouped with the layer directly below: moved, scaled and rotated with it. */
   group?: boolean;
-  /** Rims only: the layer repeats this many times evenly around the rim
-   *  (2 = on the half, … 5 = on the fifth). Absent/1 = once. */
-  repeat?: number;
   /** A pattern drawn inside the layer's own outline (text, shape, image). */
   fill?: LayerFill;
   /** Sit UNDER the global colour dividers: the divider colour paints over this
@@ -251,6 +248,9 @@ export interface ZoneState {
   baseColor: string;
   layers: Layer[];
   chameleonColors: [string, string, string];
+  /** Rims only: every placed layer (text, shape, image) repeats this many times
+   *  evenly around the wheel (2 = on the half, … 5 = on the fifth). Absent = once. */
+  repeat?: number;
 }
 
 export interface RimParams {
@@ -259,9 +259,17 @@ export interface RimParams {
   spokeCount: number;
 }
 
-/** Tyre sidewall colours on offer besides a free choice: plain rubber, and tan like Pirelli's "Classic". */
+/** Classic tyre sidewall colours on offer besides a free choice. */
 export const SIDEWALL_BLACK = '#353536';
-export const SIDEWALL_CLASSIC = '#a98460';
+export const SIDEWALL_BROWN = '#966543';
+export const SIDEWALL_YELLOW = '#d9b45c';
+
+/** Tyres of both wheels: sidewall colour and the two lettered labels on it,
+ *  opposite each other (null = no lettering). */
+export interface TireParams {
+  sidewall: string;
+  tireLabel: [string, string] | null;
+}
 
 /**
  * A global colour divider: a world-space line (in the scene's XY side profile,
@@ -307,8 +315,8 @@ export const DEFAULT_VARIANT: BikeVariant = { discipline: 'gravel', style: 'clas
 export interface DesignState {
   activeZone: ZoneId;
   zones: Record<ZoneId, ZoneState>;
-  /** Both wheels: rim geometry and the tyres' sidewall colour. */
-  rim: RimParams & { sidewall: string };
+  /** Both wheels: rim geometry and tyres. */
+  rim: RimParams & TireParams;
   /** Global colour dividers (world-space), applied over every zone's paint. */
   dividers: Divider[];
   /** Frame model; absent in older saved designs (→ DEFAULT_VARIANT). */

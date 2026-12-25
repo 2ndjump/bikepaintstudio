@@ -74,8 +74,9 @@ reordering, and duplicate (with horizontal/vertical mirror):
   **Shift‑drag or right‑drag** to rotate it — on the frame and the rims.
 
 ### Wheels
-- Adjustable rim geometry: depth, width, and spoke count; tyre sidewalls in any
-  colour (black and tan presets).
+- Adjustable rim geometry: depth, width, and spoke count; tyre sidewalls in
+  classic black, brown or yellow or any other colour, with classic lettering.
+- Repeat: all texts, shapes and images of a wheel once to five times around it.
 
 ### Project & palette
 - A session colour palette of favourites, shown in every colour picker.

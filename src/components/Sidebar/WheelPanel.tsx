@@ -5,7 +5,7 @@ import { useT } from '../../i18n/useT';
 /** A rim's paint without the (random) layer ids, to compare the two wheels. */
 function paintKey(z: ZoneState): string {
   const layers = z.layers.map((l: Layer) => ({ ...l, id: '' }));
-  return JSON.stringify([z.finish, z.baseColor, z.chameleonColors, layers]);
+  return JSON.stringify([z.finish, z.baseColor, z.chameleonColors, z.repeat ?? 1, layers]);
 }
 
 /**

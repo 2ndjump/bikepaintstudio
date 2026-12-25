@@ -288,10 +288,10 @@
           "bold": false,
           "italic": false,
           "underline": false,
-          "strikethrough": false,
-          "repeat": 2
+          "strikethrough": false
         }
-      ]
+      ],
+      "repeat": 2
     },
     "rearRim": {
       "finish": "glossy",
@@ -323,10 +323,10 @@
           "bold": false,
           "italic": false,
           "underline": false,
-          "strikethrough": false,
-          "repeat": 2
+          "strikethrough": false
         }
-      ]
+      ],
+      "repeat": 2
     },
     "barTape": {
       "finish": "matte",

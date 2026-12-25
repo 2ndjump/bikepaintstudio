@@ -125,7 +125,7 @@ function LayerChip({ layer, icon: Icon }: { layer: Layer; icon: () => React.Reac
   );
 }
 
-/** Rim repeat choices: once, or evenly on the half, third, quarter, fifth. */
+/** Wheel repeat choices: once, or evenly on the half, third, quarter, fifth. */
 const REPEATS = [
   { n: 1, label: '1' },
   { n: 2, label: '½' },
@@ -155,6 +155,8 @@ const BLEND_MODES: BlendMode[] = [
 export function LayerStack() {
   const activeZone = useDesignStore((s) => s.activeZone);
   const layers = useDesignStore((s) => s.zones[s.activeZone]?.layers ?? EMPTY_LAYERS);
+  const repeat = useDesignStore((s) => s.zones[s.activeZone]?.repeat ?? 1);
+  const setRimRepeat = useDesignStore((s) => s.setRimRepeat);
   const updateLayer = useDesignStore((s) => s.updateLayer);
   const addLayer = useDesignStore((s) => s.addLayer);
   const removeLayer = useDesignStore((s) => s.removeLayer);
@@ -312,6 +314,25 @@ export function LayerStack() {
         ))}
       </div>
 
+      {isRimZone(activeZone) && (
+        <div className="space-y-1" title={t('layerRepeatHint')}>
+          <div className="m3-label">{t('layerRepeat')}</div>
+          <div className="m3-segmented w-full" role="group">
+            {REPEATS.map(({ n, label }) => (
+              <button
+                key={n}
+                type="button"
+                className={`m3-seg flex-1 ${repeat === n ? 'm3-seg-active' : ''}`}
+                aria-pressed={repeat === n}
+                onClick={() => setRimRepeat(activeZone, n)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div>
         {[...layers].reverse().map((layer, ri, rev) => {
           // A layer can group with the one below it unless it's the bottom layer.
@@ -333,25 +354,6 @@ export function LayerStack() {
                       {t('width')} {(layer.width * 100).toFixed(1)} % · {t('height')} {(layer.height * 100).toFixed(1)} %
                     </div>
                   )}
-                </div>
-              )}
-
-              {isRimZone(activeZone) && placeable && (
-                <div className="space-y-1">
-                  <div className="m3-label">{t('layerRepeat')}</div>
-                  <div className="m3-segmented w-full" role="group">
-                    {REPEATS.map(({ n, label }) => (
-                      <button
-                        key={n}
-                        type="button"
-                        className={`m3-seg flex-1 ${(layer.repeat ?? 1) === n ? 'm3-seg-active' : ''}`}
-                        title={n === 1 ? t('repeatOnce') : `${t('layerRepeat')}: ${n}×`}
-                        onClick={() => updateLayer(activeZone, layer.id, { repeat: n === 1 ? undefined : n })}
-                      >
-                        {label}
-                      </button>
-                    ))}
-                  </div>
                 </div>
               )}
 
