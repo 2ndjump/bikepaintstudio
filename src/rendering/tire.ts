@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { TIRE_ARC } from '../geometry/tire';
+import { ensureFontLoaded } from '../fonts/fontLoader';
+import { TIRE_ARC, TREAD_HALF } from '../geometry/tire';
 
 /**
  * Procedural rubber relief for the tyres (geometry/tire.ts): u runs along the
@@ -83,18 +84,83 @@ function build(kind: TireKind): TireMaps {
   return { normalMap: tex(nCanvas), roughnessMap: tex(rCanvas) };
 }
 
-/** Tyre material hook: vertex colours on the tread, the material's own colour on the sidewalls, with a crisp edge. */
-export function tireShader(shader: THREE.WebGLProgramParametersWithUniforms): void {
+/** The lettering texture covers the sidewall this far, in units of TREAD_HALF. */
+const LABEL_SPAN = 1.5;
+const LABEL_W = 8192; // once around the wheel
+const LABEL_H = 128;
+const LABEL_FONT = 'Michroma';
+
+function makeLabel(): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = LABEL_W;
+  canvas.height = LABEL_H;
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.anisotropy = 8;
+  return tex;
+}
+const labels: Partial<Record<TireKind, THREE.CanvasTexture>> = {};
+const getLabel = (kind: TireKind) => (labels[kind] ??= makeLabel());
+
+/**
+ * Letter the sidewalls (both wheels share the texture): the first text at the
+ * top of the wheel, the second opposite, each between two fine lines.
+ */
+export async function drawTireLabel(kind: TireKind, wheelRadius: number, texts: [string, string] | null, isStale: () => boolean) {
+  if (texts) await ensureFontLoaded(LABEL_FONT);
+  if (isStale()) return;
+  const tex = getLabel(kind);
+  const ctx = (tex.image as HTMLCanvasElement).getContext('2d')!;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, LABEL_W, LABEL_H);
+  tex.needsUpdate = true;
+  if (!texts) return;
+  const size = kind === 'road' ? 115 : 145; // font size, 0.1 mm
+  const circ = 2 * Math.PI * (wheelRadius - 0.013) * 1e4;
+  ctx.fillStyle = '#fff';
+  ctx.font = `italic bold ${size}px "${LABEL_FONT}"`;
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = size * 0.07;
+  ctx.lineJoin = 'round';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  // The second text sits on the seam: drawn at both ends.
+  for (const [text, at] of [[texts[0], 0.5], [texts[1], 0], [texts[1], 1]] as const) {
+    if (!text.trim()) continue;
+    // Units: 0.1 mm on the tyre, origin at the text's centre.
+    ctx.setTransform(LABEL_W / circ, 0, 0, LABEL_H / (TREAD_HALF[kind] * LABEL_SPAN * 1e4), at * LABEL_W, 0);
+    ctx.translate(0, kind === 'road' ? 85 : 100);
+    const max = circ * 0.35;
+    const half = Math.min(ctx.measureText(text).width, max) / 2;
+    ctx.fillText(text, 0, 0, max);
+    ctx.strokeText(text, 0, 0, max); // heavier than the font's only weight
+    ctx.fillRect(-half - size * 0.6 - 350, -size * 0.05, 350, size * 0.1);
+    ctx.fillRect(half + size * 0.6, -size * 0.05, 350, size * 0.1);
+  }
+}
+
+/** Tyre material hook: vertex colours on the tread, the material's own colour on
+ *  the sidewalls with a crisp edge, and the lettering dark or light on top. */
+const shaderFor = (kind: TireKind) => (shader: THREE.WebGLProgramParametersWithUniforms) => {
+  shader.uniforms.tireLabel = { value: getLabel(kind) };
   shader.vertexShader = shader.vertexShader
-    .replace('#include <common>', '#include <common>\nattribute float wall;\nvarying float vWall;')
-    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWall = wall;');
+    .replace('#include <common>', '#include <common>\nattribute float wall;\nvarying vec2 vWall;')
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWall = vec2(uv.x, wall);');
   shader.fragmentShader = shader.fragmentShader
-    .replace('#include <common>', '#include <common>\nvarying float vWall;')
+    .replace('#include <common>', '#include <common>\nvarying vec2 vWall;\nuniform sampler2D tireLabel;')
     .replace(
       '#include <color_fragment>',
-      'float wallEdge = fwidth(vWall);\ndiffuseColor.rgb = mix(vColor.rgb, diffuse, smoothstep(1.0 - wallEdge, 1.0 + wallEdge, vWall));',
+      `float across = abs(vWall.y);
+      float wallEdge = fwidth(across);
+      float onWall = smoothstep(1.0 - wallEdge, 1.0 + wallEdge, across);
+      // Seen from either side the text runs left to right, its top at the tread.
+      vec2 labelUv = vec2(vWall.y > 0.0 ? -vWall.x : vWall.x, 1.0 - (across - 1.0) / ${LABEL_SPAN.toFixed(1)});
+      float label = texture2D(tireLabel, labelUv).a;
+      vec3 ink = dot(diffuse, vec3(0.2126, 0.7152, 0.0722)) > 0.1 ? vec3(0.015) : vec3(0.65);
+      diffuseColor.rgb = mix(vColor.rgb, mix(diffuse, ink, label), onWall);`,
     );
-}
+};
+export const tireShader = { road: shaderFor('road'), gravel: shaderFor('gravel') };
 
 const cache: Partial<Record<TireKind, TireMaps>> = {};
 

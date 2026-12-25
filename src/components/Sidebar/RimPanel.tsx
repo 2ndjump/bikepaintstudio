@@ -1,18 +1,30 @@
+import { useState } from 'react';
 import { useDesignStore } from '../../state/designStore';
-import { SIDEWALL_BLACK, SIDEWALL_CLASSIC } from '../../state/types';
+import { SIDEWALL_BLACK, SIDEWALL_BROWN, SIDEWALL_YELLOW } from '../../state/types';
 import { useT } from '../../i18n/useT';
 import { ColorPicker } from '../ui/ColorPicker';
 import { Slider } from '../ui/Slider';
 
 const SIDEWALLS = [
   { color: SIDEWALL_BLACK, label: 'sidewallBlack' },
-  { color: SIDEWALL_CLASSIC, label: 'sidewallClassic' },
+  { color: SIDEWALL_BROWN, label: 'sidewallBrown' },
+  { color: SIDEWALL_YELLOW, label: 'sidewallYellow' },
 ] as const;
+
+const CLASSIC_LABEL: [string, string] = ['P ZERO', 'PIRELLI'];
 
 export function RimPanel() {
   const rim = useDesignStore((s) => s.rim);
   const setRim = useDesignStore((s) => s.setRim);
   const t = useT();
+  const isCustom = !SIDEWALLS.some((s) => s.color === rim.sidewall);
+  /** The free colour to come back to after trying a classic one. */
+  const [custom, setCustom] = useState(isCustom ? rim.sidewall : '#c62828');
+  const pickCustom = (color: string) => {
+    setCustom(color);
+    setRim({ sidewall: color });
+  };
+  const label = rim.tireLabel;
 
   return (
     <div className="space-y-2.5">
@@ -53,6 +65,7 @@ export function RimPanel() {
           <button
             key={color}
             type="button"
+            title={`${t('classic')} ${t(label).toLowerCase()}`}
             onClick={() => setRim({ sidewall: color })}
             aria-pressed={rim.sidewall === color}
             className={`m3-seg flex-1 ${rim.sidewall === color ? 'm3-seg-active' : ''}`}
@@ -60,8 +73,52 @@ export function RimPanel() {
             {t(label)}
           </button>
         ))}
+        <button
+          type="button"
+          title={t('sidewallCustomHint')}
+          onClick={() => pickCustom(custom)}
+          aria-pressed={isCustom}
+          className={`m3-seg flex-1 ${isCustom ? 'm3-seg-active' : ''}`}
+        >
+          {t('sidewallCustom')}
+        </button>
       </div>
-      <ColorPicker value={rim.sidewall} onChange={(c) => setRim({ sidewall: c })} />
+      {isCustom && <ColorPicker value={rim.sidewall} onChange={pickCustom} />}
+      <div className="m3-label">{t('tireLabel')}</div>
+      <div className="m3-segmented w-full" role="group">
+        {([null, CLASSIC_LABEL] as const).map((value) => {
+          const active = !value === !label;
+          return (
+            <button
+              key={value ? 'classic' : 'none'}
+              type="button"
+              onClick={() => !active && setRim({ tireLabel: value })}
+              aria-pressed={active}
+              className={`m3-seg flex-1 ${active ? 'm3-seg-active' : ''}`}
+            >
+              {t(value ? 'classic' : 'tireLabelNone')}
+            </button>
+          );
+        })}
+      </div>
+      {label && (
+        <div className="grid grid-cols-2 gap-1.5">
+          <input
+            className="m3-field"
+            aria-label={t('tireLabelTop')}
+            title={t('tireLabelTop')}
+            value={label[0]}
+            onChange={(e) => setRim({ tireLabel: [e.target.value, label[1]] })}
+          />
+          <input
+            className="m3-field"
+            aria-label={t('tireLabelBottom')}
+            title={t('tireLabelBottom')}
+            value={label[1]}
+            onChange={(e) => setRim({ tireLabel: [label[0], e.target.value] })}
+          />
+        </div>
+      )}
     </div>
   );
 }

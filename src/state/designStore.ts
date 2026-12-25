@@ -87,6 +87,31 @@ function clipsToFills(layers: Layer[]): Layer[] {
   return out;
 }
 
+/** Older saves repeated each rim layer on its own; now the whole wheel does.
+ *  Where the layers differ, the copies become layers of their own. */
+function repeatToWheel(layers: Layer[]): { layers: Layer[]; repeat?: number } {
+  const count = (l: Layer) => Math.max(1, Math.round((l as { repeat?: number }).repeat ?? 1));
+  if (!layers.some((l) => 'repeat' in l)) return { layers };
+  const strip = (l: Layer): Layer => {
+    const copy = { ...l };
+    delete (copy as { repeat?: number }).repeat;
+    return copy;
+  };
+  const counts = new Set(layers.filter((l) => 'x' in l).map(count));
+  if (counts.size === 1) return { layers: layers.map(strip), repeat: [...counts][0] };
+  return {
+    layers: layers.flatMap((l) =>
+      'x' in l
+        ? Array.from({ length: count(l) }, (_, k) => ({
+            ...strip(l),
+            id: k ? newLayerId(l.type) : l.id,
+            x: (l.x + k / count(l)) % 1,
+          }) as Layer)
+        : [strip(l)],
+    ),
+  };
+}
+
 function migrateZone(zone: Partial<ZoneState> | undefined, fallbackColor: string): ZoneState {
   const base = makeDefaultZoneState(fallbackColor);
   if (!zone) return base;
@@ -106,6 +131,7 @@ function migrateZone(zone: Partial<ZoneState> | undefined, fallbackColor: string
     layers = layers.slice(1);
   }
   layers = clipsToFills(layers);
+  const wheel = repeatToWheel(layers);
 
   return {
     finish: zone.finish ?? base.finish,
@@ -114,7 +140,8 @@ function migrateZone(zone: Partial<ZoneState> | undefined, fallbackColor: string
       zone.chameleonColors && zone.chameleonColors.length === 3
         ? ([...zone.chameleonColors] as [string, string, string])
         : ([...DEFAULT_CHAMELEON_COLORS] as [string, string, string]),
-    layers,
+    layers: wheel.layers,
+    repeat: zone.repeat ?? wheel.repeat,
   };
 }
 
@@ -137,6 +164,7 @@ function migrateDesign(state: DesignState): DesignState {
       width: state.rim?.width ?? 25,
       spokeCount: state.rim?.spokeCount ?? 20,
       sidewall: state.rim?.sidewall ?? SIDEWALL_BLACK,
+      tireLabel: state.rim?.tireLabel ?? null,
     },
     dividers: Array.isArray(state.dividers) ? state.dividers : [],
     variant: {
@@ -178,7 +206,7 @@ const DEFAULT_ZONE_COLORS: Record<ZoneId, string> = {
   barTape: '#1a1a1a',
 };
 
-const DEFAULT_RIM: DesignState['rim'] = { depth: 50, width: 25, spokeCount: 20, sidewall: SIDEWALL_BLACK };
+const DEFAULT_RIM: DesignState['rim'] = { depth: 50, width: 25, spokeCount: 20, sidewall: SIDEWALL_BLACK, tireLabel: null };
 
 function buildInitialZones(): Record<ZoneId, ZoneState> {
   return Object.fromEntries(
@@ -202,6 +230,8 @@ interface DesignActions {
   reorderLayer(zone: ZoneId, layerId: string, direction: -1 | 1): void;
   duplicateLayer(zone: ZoneId, layerId: string): void;
   setRim(patch: Partial<DesignState['rim']>): void;
+  /** Repeat all placed layers of a rim this many times around the wheel. */
+  setRimRepeat(zone: ZoneId, repeat: number): void;
   /** Copy one rim's whole paint (finish, colours, layers) onto the other. */
   copyRimDesign(from: ZoneId, to: ZoneId): void;
   setVariant(patch: Partial<BikeVariant>): void;
@@ -376,6 +406,11 @@ export const useDesignStore = create<Store>((set, get) => {
     setRim: (patch) => {
       const history = recordHistory();
       set((s) => ({ history, rim: { ...s.rim, ...patch } }));
+    },
+
+    setRimRepeat: (zone, repeat) => {
+      const history = recordHistory();
+      set((s) => ({ history, zones: { ...s.zones, [zone]: { ...s.zones[zone], repeat } } }));
     },
 
     copyRimDesign: (from, to) => {

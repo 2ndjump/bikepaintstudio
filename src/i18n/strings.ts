@@ -70,7 +70,6 @@ export type I18nKey =
   | 'layerFinish'
   | 'finishInherit'
   | 'layerRepeat'
-  | 'repeatOnce'
   | 'layerFill'
   | 'layerBelowDivider'
   | 'layerOptions'
@@ -82,7 +81,16 @@ export type I18nKey =
   | 'spokes'
   | 'sidewalls'
   | 'sidewallBlack'
-  | 'sidewallClassic'
+  | 'layerRepeatHint'
+  | 'classic'
+  | 'sidewallBrown'
+  | 'sidewallYellow'
+  | 'sidewallCustom'
+  | 'sidewallCustomHint'
+  | 'tireLabel'
+  | 'tireLabelNone'
+  | 'tireLabelTop'
+  | 'tireLabelBottom'
   | 'pattern'
   | 'patternHexagons'
   | 'patternStripes'
@@ -322,7 +330,7 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   layerFinish: { de: 'Finish', en: 'Finish' },
   finishInherit: { de: 'Wie Lack', en: 'As paint' },
   layerRepeat: { de: 'Wiederholen', en: 'Repeat' },
-  repeatOnce: { de: 'Einmal', en: 'Once' },
+  layerRepeatHint: { de: 'Wiederholt alle Texte, Formen und Bilder gleichmäßig um das ganze Rad', en: 'Repeats all texts, shapes and images evenly around the whole wheel' },
   layerFill: { de: 'Muster in der Ebene', en: 'Pattern inside' },
   layerBelowDivider: { de: 'Unter dem Divider', en: 'Below divider' },
   layerOptions: { de: 'Optionen', en: 'Options' },
@@ -334,7 +342,15 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   spokes: { de: 'Speichen', en: 'Spokes' },
   sidewalls: { de: 'Reifenflanken', en: 'Tyre sidewalls' },
   sidewallBlack: { de: 'Schwarz', en: 'Black' },
-  sidewallClassic: { de: 'Classic (braun)', en: 'Classic (tan)' },
+  sidewallBrown: { de: 'Braun', en: 'Brown' },
+  sidewallYellow: { de: 'Gelb', en: 'Yellow' },
+  sidewallCustom: { de: 'Eigene', en: 'Custom' },
+  sidewallCustomHint: { de: 'Eigene Farbe', en: 'Custom colour' },
+  classic: { de: 'Klassisch', en: 'Classic' },
+  tireLabel: { de: 'Beschriftung', en: 'Lettering' },
+  tireLabelNone: { de: 'Ohne', en: 'None' },
+  tireLabelTop: { de: 'Schriftzug oben', en: 'Text at the top' },
+  tireLabelBottom: { de: 'Schriftzug gegenüber', en: 'Text opposite' },
   pattern: { de: 'Muster', en: 'Pattern' },
   patternHexagons: { de: 'Hexagons', en: 'Hexagons' },
   patternStripes: { de: 'Streifen', en: 'Stripes' },

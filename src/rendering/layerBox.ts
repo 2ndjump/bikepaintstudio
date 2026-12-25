@@ -128,15 +128,14 @@ export function layerBox(zone: ZoneId, layer: Layer): LayerBox | null {
 }
 
 /** Is canvas point (x, y) inside the box? Also tries the u-wrapped copies and,
- *  on rims, the layer's `repeat` copies around the wheel. */
+ *  on rims, its `repeat` copies around the wheel. */
 export function boxContains(zone: ZoneId, box: LayerBox, x: number, y: number, repeat = 1): boolean {
   const { w } = ZONE_CANVAS_DIMS[zone];
   const [axx, axy] = box.ax;
   const [ayx, ayy] = box.ay;
   const det = axx * ayy - ayx * axy;
   if (Math.abs(det) < 1e-9) return false;
-  const n = Math.max(1, Math.round(repeat));
-  const offs = Array.from({ length: n }, (_, k) => [0, w, -w].map((o) => o - (k * w) / n)).flat();
+  const offs = Array.from({ length: repeat }, (_, k) => [0, w, -w].map((o) => o - (k * w) / repeat)).flat();
   for (const off of offs) {
     const dx = x + off - box.c[0];
     const dy = y - box.c[1];
@@ -148,12 +147,12 @@ export function boxContains(zone: ZoneId, box: LayerBox, x: number, y: number, r
 }
 
 /** Topmost visible, placeable layer of the zone under canvas point (x, y). */
-export function pickLayer(zone: ZoneId, layers: Layer[], x: number, y: number): Layer | null {
+export function pickLayer(zone: ZoneId, layers: Layer[], x: number, y: number, repeat = 1): Layer | null {
   for (let i = layers.length - 1; i >= 0; i--) {
     const l = layers[i];
     if (!l.visible) continue;
     const box = layerBox(zone, l);
-    if (box && boxContains(zone, box, x, y, l.repeat)) return l;
+    if (box && boxContains(zone, box, x, y, repeat)) return l;
   }
   return null;
 }

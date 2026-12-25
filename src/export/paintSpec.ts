@@ -28,7 +28,7 @@ export const finishName = (f: FinishType, t: T) => t(FINISHES.find((x) => x.valu
 const patternName = (p: PatternKind, t: T) => t(PATTERNS.find((x) => x.value === p)?.labelKey ?? 'pattern');
 const percent = (v: number) => `${Math.round(v * 100)} %`;
 
-function layerLine(layer: Layer, partFinish: FinishType, t: T): SpecLine {
+function layerLine(layer: Layer, partFinish: FinishType, repeat: number, t: T): SpecLine {
   const label = layerLabel(layer, t);
   const kind = t(layer.type === 'decal' ? 'text' : layer.type === 'solid' ? 'color' : layer.type);
   const text = [layer.type === 'decal' ? `${kind} „${label.replace(/\s+/g, ' ')}“ (${layer.font})` : `${kind} ${label}`];
@@ -43,7 +43,7 @@ function layerLine(layer: Layer, partFinish: FinishType, t: T): SpecLine {
     text.push(`${t('pattern')} ${patternName(layer.fill.pattern, t)}`);
     colors.push(layer.fill.color);
   }
-  if ((layer.repeat ?? 1) > 1) text.push(`${layer.repeat}×`);
+  if (repeat > 1 && 'x' in layer) text.push(`${repeat}×`);
   if (layer.opacity < 1) text.push(`${t('opacity')} ${percent(layer.opacity)}`);
   const finish = layerFinish(layer.finish, partFinish);
   if (finish !== partFinish) text.push(finishName(finish, t));
@@ -75,7 +75,7 @@ export function paintSpec(design: DesignState, scope: SheetScope, t: T): PaintSp
   const zones = ZONES_PARAMETRIC.filter((z) => (scope === 'frame' ? isFrameZone(z) : scope === 'wheels' ? isRimZone(z) : true));
 
   const parts = zones.map((z) => {
-    const { finish, baseColor, chameleonColors, layers } = design.zones[z];
+    const { finish, baseColor, chameleonColors, layers, repeat = 1 } = design.zones[z];
     finishes.add(finish);
     const lines: SpecLine[] = [{ text: t('baseColor'), colors: [baseColor] }];
     const flip = { text: t('sheetFlip'), colors: [...chameleonColors] };
@@ -92,7 +92,7 @@ export function paintSpec(design: DesignState, scope: SheetScope, t: T): PaintSp
       if (!l.visible || l.opacity === 0) continue;
       const own = layerFinish(l.finish, finish);
       finishes.add(own);
-      lines.push(layerLine(l, finish, t));
+      lines.push(layerLine(l, finish, repeat, t));
       // Shown right after the layer that flips on a part that doesn't.
       if (own === 'chameleon' && finish !== 'chameleon') lines.push(flip);
     }

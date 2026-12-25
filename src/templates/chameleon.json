@@ -168,10 +168,10 @@
           "italic": true,
           "underline": false,
           "strikethrough": false,
-          "repeat": 2,
           "finish": "chameleon"
         }
-      ]
+      ],
+      "repeat": 2
     },
     "rearRim": {
       "finish": "glossy",
@@ -204,10 +204,10 @@
           "italic": true,
           "underline": false,
           "strikethrough": false,
-          "repeat": 2,
           "finish": "chameleon"
         }
-      ]
+      ],
+      "repeat": 2
     },
     "barTape": {
       "finish": "matte",
