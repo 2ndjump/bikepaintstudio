@@ -1,7 +1,7 @@
-// Renders the start page's background video (public/assets/intro.mp4) and its
-// poster (intro.webp) in the running app: camera moves around the complete bikes
-// of a few templates, dissolving into each other, looping, with a
-// light blur baked in.
+// Renders the start page's background video (public/assets/intro.mp4), its
+// upright crop for phones (intro-phone.mp4) and the poster (intro.webp) in the
+// running app: camera moves around the complete bikes of a few templates,
+// dissolving into each other, looping, with a light blur baked in.
 //
 //   npm run dev        (then, in a second terminal)
 //   node scripts/render-intro-video.mjs [dev-server-url]
@@ -21,10 +21,12 @@ const OUT = path.resolve(import.meta.dirname, '../public/assets');
 const PORT = 9340;
 const W = 2560;
 const H = 1440;
-const FPS = 30;
+const PHONE_W = 720;
+const PHONE_H = 1280;
+const FPS = 24;
 const BLUR = 1.5; // px at W
-const SHOT = 126; // frames, including the dissolve into the next shot
-const DISSOLVE = 24;
+const SHOT = Math.round(4.2 * FPS); // frames, including the dissolve into the next shot
+const DISSOLVE = Math.round(0.8 * FPS);
 
 // Camera moves, each value [from, to]: the turntable's angle, the point on the
 // bike to look at (x forward, y up from the floor), distance (m) and elevation (rad).
@@ -189,9 +191,14 @@ f.constant_rate_factor, f.ffmpeg_preset, f.gopsize = "VERYLOW", "BEST", 120
 r.use_file_extension = False
 r.filepath = ${JSON.stringify(path.join(OUT, 'intro.mp4'))}
 bpy.ops.render.render(animation=True)
+# Phones held upright only show the middle of the picture: just that part, smaller.
+r.resolution_x, r.resolution_y = ${PHONE_W}, ${PHONE_H}
+st.transform.scale_x = st.transform.scale_y = ${PHONE_H / H}
+r.filepath = ${JSON.stringify(path.join(OUT, 'intro-phone.mp4'))}
+bpy.ops.render.render(animation=True)
 `;
 fs.writeFileSync(path.join(tmp, 'encode.py'), py);
 const enc = spawnSync(BLENDER, ['-b', '--factory-startup', '--python-exit-code', '1', '-P', path.join(tmp, 'encode.py')], { encoding: 'utf8' });
 if (enc.status !== 0) throw new Error(enc.stdout.slice(-2000) + enc.stderr);
 fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 });
-for (const f of ['intro.mp4', 'intro.webp']) console.log(`${f}  ${(fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0)} KB`);
+for (const f of ['intro.mp4', 'intro-phone.mp4', 'intro.webp']) console.log(`${f}  ${(fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0)} KB`);

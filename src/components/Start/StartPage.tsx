@@ -18,6 +18,8 @@ export function StartPage({ children }: { children: ReactNode }) {
   const t = useT();
   const done = intro === 'studio';
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Phones held upright get a small file with just the part of the picture they show.
+  const phone = window.matchMedia('(pointer: coarse) and (orientation: portrait) and (max-width: 600px)').matches;
   return (
     <>
       <div className="h-full w-full" data-intro={done ? undefined : intro} inert={!done}>
@@ -25,7 +27,7 @@ export function StartPage({ children }: { children: ReactNode }) {
       </div>
       {!done && (
         <div className={`start-page ${intro === 'flight' ? 'start-page-leaving' : ''}`}>
-          <video src={`${ASSETS}intro.mp4`} poster={`${ASSETS}intro.webp`} autoPlay={!still} muted loop playsInline aria-hidden="true" />
+          <video src={`${ASSETS}${phone ? 'intro-phone' : 'intro'}.mp4`} poster={`${ASSETS}intro.webp`} autoPlay={!still} muted loop playsInline aria-hidden="true" />
           <div className="start-float">
             <main className="glass start-card">
               <h1>
