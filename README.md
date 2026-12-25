@@ -44,14 +44,15 @@ colour zones, and drag decals straight onto the model.
 Stack any number of layers, each with its own blend mode, opacity, visibility,
 reordering, and duplicate (with horizontal/vertical mirror):
 - **Patterns** — hexagons, stripes, carbon, smoke, thread, splashes,
-  topographic, marble, voronoi, camo, digital camo, circuit, mesh (procedural
-  or texture source).
+  topographic, marble, voronoi, camo, digital camo, circuit, mesh, forged
+  carbon, dots, checkerboard, light dashes, doodles, confetti, blobs, zebra,
+  contour lines, speed lines.
 - **Images** — upload your own, with brightness / contrast / saturation / hue,
   dodge & burn, and levels adjustments.
 - **Text** — upload fonts or use system fonts; size, colour, outline, letter
   spacing, per‑letter rotation, and **bold / italic / underline / strikethrough**.
-- **Shapes** — 13 shapes (rectangle, triangle, circle, diamond, pentagon,
-  hexagon, star, heart, ring, cross, arrow, lightning, chevron).
+- **Shapes** — 15 shapes (rectangle, triangle, circle, diamond, pentagon,
+  hexagon, star, heart, ring, cross, arrow, lightning, chevron, wave, blob).
 - **Per‑layer effects** — Gaussian, directional, and motion blur.
 - **Clipping masks** — link a layer to the one below so a pattern only shows
   inside a shape.

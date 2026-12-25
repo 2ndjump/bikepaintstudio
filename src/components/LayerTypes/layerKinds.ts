@@ -15,6 +15,8 @@ export const SHAPES: { value: ShapeKind; labelKey: I18nKey }[] = [
   { value: 'arrow', labelKey: 'shapeArrow' },
   { value: 'lightning', labelKey: 'shapeLightning' },
   { value: 'chevron', labelKey: 'shapeChevron' },
+  { value: 'wave', labelKey: 'shapeWave' },
+  { value: 'blob', labelKey: 'shapeBlob' },
 ];
 
 export const PATTERNS: { value: PatternKind; labelKey: I18nKey }[] = [
@@ -32,6 +34,15 @@ export const PATTERNS: { value: PatternKind; labelKey: I18nKey }[] = [
   { value: 'circuit', labelKey: 'patternCircuit' },
   { value: 'mesh', labelKey: 'patternMesh' },
   { value: 'forged', labelKey: 'patternForged' },
+  { value: 'dots', labelKey: 'patternDots' },
+  { value: 'checker', labelKey: 'patternChecker' },
+  { value: 'dashes', labelKey: 'patternDashes' },
+  { value: 'doodles', labelKey: 'patternDoodles' },
+  { value: 'confetti', labelKey: 'patternConfetti' },
+  { value: 'blobs', labelKey: 'patternBlobs' },
+  { value: 'zebra', labelKey: 'patternZebra' },
+  { value: 'contours', labelKey: 'patternContours' },
+  { value: 'speedlines', labelKey: 'patternSpeedlines' },
 ];
 
 /** What a layer is called in the UI: its text, shape or pattern; images and

@@ -128,7 +128,16 @@ export type PatternKind =
   | 'digicamo'
   | 'circuit'
   | 'mesh'
-  | 'forged';
+  | 'forged'
+  | 'dots'
+  | 'checker'
+  | 'dashes'
+  | 'doodles'
+  | 'confetti'
+  | 'blobs'
+  | 'zebra'
+  | 'contours'
+  | 'speedlines';
 
 /** A pattern filling a layer's outline (see LayerBase.fill). */
 export interface LayerFill {
@@ -211,7 +220,9 @@ export type ShapeKind =
   | 'cross'
   | 'arrow'
   | 'lightning'
-  | 'chevron';
+  | 'chevron'
+  | 'wave'
+  | 'blob';
 
 export interface ShapeLayer extends LayerBase {
   type: 'shape';

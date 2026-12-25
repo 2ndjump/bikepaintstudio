@@ -54,6 +54,8 @@ export type I18nKey =
   | 'shapeArrow'
   | 'shapeLightning'
   | 'shapeChevron'
+  | 'shapeWave'
+  | 'shapeBlob'
   | 'height'
   | 'tooltipVisibility'
   | 'tooltipExpand'
@@ -133,6 +135,15 @@ export type I18nKey =
   | 'patternCircuit'
   | 'patternMesh'
   | 'patternForged'
+  | 'patternDots'
+  | 'patternChecker'
+  | 'patternDashes'
+  | 'patternDoodles'
+  | 'patternConfetti'
+  | 'patternBlobs'
+  | 'patternZebra'
+  | 'patternContours'
+  | 'patternSpeedlines'
   | 'patternSource'
   | 'patternProcedural'
   | 'patternTexture'
@@ -292,6 +303,8 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   shapeArrow: { de: 'Pfeil', en: 'Arrow' },
   shapeLightning: { de: 'Blitz', en: 'Lightning' },
   shapeChevron: { de: 'Chevron', en: 'Chevron' },
+  shapeWave: { de: 'Welle', en: 'Wave' },
+  shapeBlob: { de: 'Klecks', en: 'Blob' },
   height: { de: 'Höhe', en: 'Height' },
   tooltipVisibility: { de: 'Sichtbarkeit', en: 'Visibility' },
   tooltipExpand: { de: 'Aufklappen', en: 'Expand' },
@@ -371,6 +384,15 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   patternCircuit: { de: 'Circuit', en: 'Circuit' },
   patternMesh: { de: 'Gitter', en: 'Mesh' },
   patternForged: { de: 'Forged Carbon', en: 'Forged Carbon' },
+  patternDots: { de: 'Punkte', en: 'Dots' },
+  patternChecker: { de: 'Schachbrett', en: 'Checkerboard' },
+  patternDashes: { de: 'Lichtstriche', en: 'Light dashes' },
+  patternDoodles: { de: 'Kritzeleien', en: 'Doodles' },
+  patternConfetti: { de: 'Konfetti', en: 'Confetti' },
+  patternBlobs: { de: 'Kleckse', en: 'Blobs' },
+  patternZebra: { de: 'Zebra', en: 'Zebra' },
+  patternContours: { de: 'Konturlinien', en: 'Contour lines' },
+  patternSpeedlines: { de: 'Speedlines', en: 'Speed lines' },
   patternSource: { de: 'Quelle', en: 'Source' },
   patternProcedural: { de: 'Procedural', en: 'Procedural' },
   patternTexture: { de: 'Textur', en: 'Texture' },
