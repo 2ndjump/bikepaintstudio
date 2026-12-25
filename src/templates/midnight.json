@@ -36,7 +36,7 @@
           "blendMode": "normal",
           "id": "decal-chamv",
           "type": "decal",
-          "name": "MITTERNACHT",
+          "name": "MIDNIGHT",
           "font": "Michroma",
           "size": 26,
           "color": "#b8b8c8",
@@ -51,7 +51,7 @@
           "italic": false,
           "underline": false,
           "strikethrough": false,
-          "text": "MITTERNACHT",
+          "text": "MIDNIGHT",
           "finish": "satin"
         },
         {
@@ -60,7 +60,7 @@
           "blendMode": "normal",
           "id": "decal-chamw",
           "type": "decal",
-          "name": "MITTERNACHT (L)",
+          "name": "MIDNIGHT (L)",
           "font": "Michroma",
           "size": 26,
           "color": "#b8b8c8",
@@ -75,7 +75,7 @@
           "italic": false,
           "underline": false,
           "strikethrough": false,
-          "text": "MITTERNACHT",
+          "text": "MIDNIGHT",
           "finish": "satin"
         }
       ]

@@ -1,0 +1,284 @@
+{
+  "activeZone": "topTube",
+  "zones": {
+    "headTube": {
+      "finish": "matte",
+      "baseColor": "#b79473",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "topTube": {
+      "finish": "matte",
+      "baseColor": "#b79473",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "downTube": {
+      "finish": "matte",
+      "baseColor": "#b79473",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t36y",
+          "name": "CONTOUR",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "CONTOUR",
+          "font": "Archivo Black",
+          "size": 35,
+          "color": "#8a6848",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 4,
+          "x": 0.25,
+          "y": 0.54,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "finish": "satin"
+        },
+        {
+          "id": "decal-t36z",
+          "name": "CONTOUR (L)",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "CONTOUR",
+          "font": "Archivo Black",
+          "size": 35,
+          "color": "#8a6848",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 4,
+          "x": 0.75,
+          "y": 0.54,
+          "rotation": 180,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "finish": "satin"
+        }
+      ]
+    },
+    "seatTube": {
+      "finish": "matte",
+      "baseColor": "#b79473",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t370",
+          "name": "Contours",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#a27f5e",
+          "x": 0.5,
+          "y": 0.52,
+          "width": 1,
+          "height": 0.4,
+          "rotation": 0,
+          "finish": "satin",
+          "fill": {
+            "pattern": "contours",
+            "color": "#efdcc4",
+            "scale": 32,
+            "rotation": 0,
+            "intensity": 1
+          }
+        }
+      ]
+    },
+    "seatStays": {
+      "finish": "matte",
+      "baseColor": "#b79473",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "chainStays": {
+      "finish": "matte",
+      "baseColor": "#b79473",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "fork": {
+      "finish": "matte",
+      "baseColor": "#b79473",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t371",
+          "name": "Contours",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#a27f5e",
+          "x": 0.5,
+          "y": 0.18,
+          "width": 1,
+          "height": 0.36,
+          "rotation": 0,
+          "finish": "satin",
+          "fill": {
+            "pattern": "contours",
+            "color": "#efdcc4",
+            "scale": 32,
+            "rotation": 0,
+            "intensity": 1
+          }
+        },
+        {
+          "id": "shape-t372",
+          "name": "Carbon",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#17181a",
+          "x": 0.5,
+          "y": 0.7,
+          "width": 1,
+          "height": 0.68,
+          "rotation": 0,
+          "finish": "satin"
+        }
+      ]
+    },
+    "frontRim": {
+      "finish": "satin",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t374",
+          "name": "CONTOUR",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "CONTOUR",
+          "font": "Archivo Black",
+          "size": 36,
+          "color": "#5a5553",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 5,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "rearRim": {
+      "finish": "satin",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t375",
+          "name": "CONTOUR",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "CONTOUR",
+          "font": "Archivo Black",
+          "size": 36,
+          "color": "#5a5553",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 5,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    }
+  },
+  "rim": {
+    "depth": 40,
+    "width": 25,
+    "spokeCount": 20
+  },
+  "dividers": [],
+  "variant": {
+    "discipline": "gravel",
+    "style": "classic"
+  },
+  "palette": [
+    "#b79473",
+    "#8a6848",
+    "#efdcc4",
+    "#17181a"
+  ]
+}

@@ -1,5 +1,5 @@
 /**
- * Metal-flake glitter for the metallic and chameleon paints, injected into a
+ * Metal-flake glitter for the chameleon paint, injected into a
  * MeshPhysicalMaterial: the surface is cut into small cells (in the mesh's own
  * space, so the flakes stick to the paint), each holding one round flake with
  * a random tilt. A flake flashes when its tilted normal mirrors one of the
@@ -77,28 +77,26 @@ if (${weight} > 0.004) {
 `;
 }
 
-// Screen-space size of the flake grid, taken outside the per-kind branches
+// Screen-space size of the flake grid, taken outside the weight branch
 // (derivatives are undefined under non-uniform control flow).
 const FLAKE_DW = /* glsl */ `
 float flakeDw = max(fwidth(vFlakePos.x), max(fwidth(vFlakePos.y), fwidth(vFlakePos.z)));
 `;
 
 /**
- * Both flake kinds, each scaled by a GLSL weight expression (0…1 per fragment:
- * where the paint is metallic resp. chameleon). The chameleon flakes take
- * the flip colour of their own tilt (chamRamp, declared by the caller's shader). Per kind:
- * colour, gain, power, smallest cell (metres, seen up close) and about how
- * many pixels a cell covers when zoomed out.
+ * The flakes, scaled by a GLSL weight expression (0…1 per fragment: where the
+ * paint is chameleon). They take the flip colour of their own tilt (chamRamp,
+ * declared by the caller's shader). Arguments of fragBody: colour, gain, power,
+ * smallest cell (metres, seen up close) and about how many pixels a cell covers
+ * when zoomed out.
  */
-export function injectFlakes(shader: CompileShader, metallic: string, chameleon: string): void {
+export function injectFlakes(shader: CompileShader, chameleon: string): void {
   shader.vertexShader = shader.vertexShader
     .replace('#include <common>', '#include <common>\nvarying vec3 vFlakePos;')
     .replace('#include <begin_vertex>', '#include <begin_vertex>\nvFlakePos = position;');
-  // Metallic: silver flakes tinted by the paint under them.
-  const metal = fragBody('mix(diffuseColor.rgb, vec3(1.0), 0.25 + 0.35 * r)', 2.6, 90, 0.00016, 1.0, metallic);
-  // Chameleon: a fine, dense glitter; tilted flakes flash in a shifted hue.
+  // A fine, dense glitter; tilted flakes flash in a shifted hue.
   const cham = fragBody('mix(chamRamp(ndv), vec3(1.0), 0.08 * r)', 5.0, 70, 0.0001, 0.75, chameleon);
   shader.fragmentShader = shader.fragmentShader
     .replace('#include <common>', '#include <common>' + FRAG_HEAD)
-    .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>' + FLAKE_DW + metal + cham);
+    .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>' + FLAKE_DW + cham);
 }

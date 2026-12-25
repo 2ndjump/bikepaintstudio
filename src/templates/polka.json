@@ -1,0 +1,357 @@
+{
+  "activeZone": "topTube",
+  "zones": {
+    "headTube": {
+      "finish": "glossy",
+      "baseColor": "#faf9f6",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t3c",
+          "name": "Dots",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "dots",
+          "color": "#e2131f",
+          "scale": 42.667,
+          "scaleX": 1,
+          "scaleY": 1.033,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "topTube": {
+      "finish": "glossy",
+      "baseColor": "#faf9f6",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t3d",
+          "name": "Dots",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "dots",
+          "color": "#e2131f",
+          "scale": 16,
+          "scaleX": 1,
+          "scaleY": 0.626,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "downTube": {
+      "finish": "glossy",
+      "baseColor": "#faf9f6",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t3i",
+          "name": "Dots",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "dots",
+          "color": "#e2131f",
+          "scale": 13.333,
+          "scaleX": 1,
+          "scaleY": 0.905,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "shape-t3j",
+          "name": "Clear",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#faf9f6",
+          "x": 0.5,
+          "y": 0.519,
+          "width": 1,
+          "height": 0.471,
+          "rotation": 0
+        },
+        {
+          "id": "decal-t3k",
+          "name": "GRIMPEUR",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "GRIMPEUR",
+          "font": "Barlow Condensed",
+          "size": 46,
+          "color": "#15171a",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 3,
+          "x": 0.25,
+          "y": 0.51,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": true,
+          "underline": false,
+          "strikethrough": false
+        },
+        {
+          "id": "decal-t3l",
+          "name": "GRIMPEUR (L)",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "GRIMPEUR",
+          "font": "Barlow Condensed",
+          "size": 46,
+          "color": "#15171a",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 3,
+          "x": 0.75,
+          "y": 0.51,
+          "rotation": 180,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": true,
+          "underline": false,
+          "strikethrough": false
+        }
+      ]
+    },
+    "seatTube": {
+      "finish": "glossy",
+      "baseColor": "#faf9f6",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t3e",
+          "name": "Dots",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "dots",
+          "color": "#e2131f",
+          "scale": 16,
+          "scaleX": 1,
+          "scaleY": 0.852,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "seatStays": {
+      "finish": "glossy",
+      "baseColor": "#faf9f6",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t3f",
+          "name": "Dots",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "dots",
+          "color": "#e2131f",
+          "scale": 20,
+          "scaleX": 1,
+          "scaleY": 0.816,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "chainStays": {
+      "finish": "glossy",
+      "baseColor": "#faf9f6",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t3g",
+          "name": "Dots",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "dots",
+          "color": "#e2131f",
+          "scale": 14,
+          "scaleX": 1,
+          "scaleY": 0.805,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "fork": {
+      "finish": "glossy",
+      "baseColor": "#faf9f6",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t3h",
+          "name": "Dots",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "dots",
+          "color": "#e2131f",
+          "scale": 16,
+          "scaleX": 1,
+          "scaleY": 1.081,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "frontRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t3n",
+          "name": "GRIMPEUR",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "GRIMPEUR",
+          "font": "Barlow Condensed",
+          "size": 50,
+          "color": "#faf9f6",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 4,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": true,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "rearRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t3o",
+          "name": "GRIMPEUR",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "GRIMPEUR",
+          "font": "Barlow Condensed",
+          "size": 50,
+          "color": "#faf9f6",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 4,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": true,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    }
+  },
+  "rim": {
+    "depth": 50,
+    "width": 25,
+    "spokeCount": 20
+  },
+  "dividers": [],
+  "variant": {
+    "discipline": "road",
+    "style": "aero"
+  },
+  "palette": [
+    "#faf9f6",
+    "#e2131f",
+    "#15171a"
+  ]
+}

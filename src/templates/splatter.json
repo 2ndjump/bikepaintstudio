@@ -3,52 +3,7 @@
   "zones": {
     "headTube": {
       "finish": "glossy",
-      "baseColor": "#f7f7f2",
-      "chameleonColors": [
-        "#3b82f6",
-        "#c026d3",
-        "#22d3ee"
-      ],
-      "layers": [
-        {
-          "rotationX": 0,
-          "rotationY": 0,
-          "scaleX": 1,
-          "scaleY": 1,
-          "id": "pattern-t24f",
-          "name": "Splash cyan",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "pattern",
-          "pattern": "splashes",
-          "color": "#00b4d8",
-          "scale": 70,
-          "rotation": 40,
-          "intensity": 1
-        },
-        {
-          "rotationX": 0,
-          "rotationY": 0,
-          "scaleX": 1,
-          "scaleY": 1,
-          "id": "pattern-t24g",
-          "name": "Splash pink",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "pattern",
-          "pattern": "splashes",
-          "color": "#ff3d7f",
-          "scale": 55,
-          "rotation": 110,
-          "intensity": 1
-        }
-      ]
-    },
-    "topTube": {
-      "finish": "glossy",
-      "baseColor": "#f7f7f2",
+      "baseColor": "#0b0d0f",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -56,9 +11,9 @@
       ],
       "layers": []
     },
-    "downTube": {
+    "topTube": {
       "finish": "glossy",
-      "baseColor": "#f7f7f2",
+      "baseColor": "#0b0d0f",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -66,54 +21,163 @@
       ],
       "layers": [
         {
-          "rotationX": 0,
-          "rotationY": 0,
-          "scaleX": 1,
-          "scaleY": 1,
-          "id": "pattern-t24f",
-          "name": "Splash cyan",
+          "id": "pattern-t3x",
+          "name": "Spray teal",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "pattern",
           "pattern": "splashes",
-          "color": "#00b4d8",
-          "scale": 70,
-          "rotation": 40,
+          "color": "#17c3b2",
+          "scale": 32,
+          "scaleX": 1,
+          "scaleY": 0.626,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
           "intensity": 1
         },
         {
-          "rotationX": 0,
-          "rotationY": 0,
-          "scaleX": 1,
-          "scaleY": 1,
-          "id": "pattern-t24g",
-          "name": "Splash pink",
+          "id": "pattern-t3y",
+          "name": "Spray black",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "pattern",
           "pattern": "splashes",
-          "color": "#ff3d7f",
-          "scale": 55,
-          "rotation": 110,
+          "color": "#0b0d0f",
+          "scale": 16,
+          "scaleX": 1,
+          "scaleY": 0.626,
+          "rotation": 180,
+          "rotationX": 0,
+          "rotationY": 0,
           "intensity": 1
+        }
+      ]
+    },
+    "downTube": {
+      "finish": "glossy",
+      "baseColor": "#0b0d0f",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t3t",
+          "name": "Spray teal",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "splashes",
+          "color": "#17c3b2",
+          "scale": 20,
+          "scaleX": 1,
+          "scaleY": 0.905,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "pattern-t3u",
+          "name": "Spray black",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "splashes",
+          "color": "#0b0d0f",
+          "scale": 13.333,
+          "scaleX": 1,
+          "scaleY": 0.905,
+          "rotation": 180,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "decal-t3v",
+          "name": "KRAKEN",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "KRAKEN",
+          "font": "Anton",
+          "size": 35,
+          "color": "#f4f4f4",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 5,
+          "x": 0.25,
+          "y": 0.45,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false
+        },
+        {
+          "id": "decal-t3w",
+          "name": "KRAKEN (L)",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "KRAKEN",
+          "font": "Anton",
+          "size": 35,
+          "color": "#f4f4f4",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 5,
+          "x": 0.75,
+          "y": 0.45,
+          "rotation": 180,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false
         }
       ]
     },
     "seatTube": {
       "finish": "glossy",
-      "baseColor": "#f7f7f2",
+      "baseColor": "#0b0d0f",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
         "#22d3ee"
       ],
-      "layers": []
+      "layers": [
+        {
+          "id": "pattern-t3z",
+          "name": "Spray teal",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "splashes",
+          "color": "#17c3b2",
+          "scale": 16,
+          "scaleX": 1,
+          "scaleY": 0.852,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
     },
     "seatStays": {
       "finish": "glossy",
-      "baseColor": "#f7f7f2",
+      "baseColor": "#0b0d0f",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -123,7 +187,7 @@
     },
     "chainStays": {
       "finish": "glossy",
-      "baseColor": "#f7f7f2",
+      "baseColor": "#0b0d0f",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -133,52 +197,17 @@
     },
     "fork": {
       "finish": "glossy",
-      "baseColor": "#f7f7f2",
+      "baseColor": "#0b0d0f",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
         "#22d3ee"
       ],
-      "layers": [
-        {
-          "rotationX": 0,
-          "rotationY": 0,
-          "scaleX": 1,
-          "scaleY": 1,
-          "id": "pattern-t24f",
-          "name": "Splash cyan",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "pattern",
-          "pattern": "splashes",
-          "color": "#00b4d8",
-          "scale": 70,
-          "rotation": 40,
-          "intensity": 1
-        },
-        {
-          "rotationX": 0,
-          "rotationY": 0,
-          "scaleX": 1,
-          "scaleY": 1,
-          "id": "pattern-t24g",
-          "name": "Splash pink",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "pattern",
-          "pattern": "splashes",
-          "color": "#ff3d7f",
-          "scale": 55,
-          "rotation": 110,
-          "intensity": 1
-        }
-      ]
+      "layers": []
     },
     "frontRim": {
       "finish": "glossy",
-      "baseColor": "#1a1a1a",
+      "baseColor": "#121212",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -186,23 +215,23 @@
       ],
       "layers": [
         {
-          "letterSpacing": 0,
-          "glyphRotation": 0,
-          "id": "decal-t24n",
-          "name": "Rim 1",
+          "id": "decal-t311",
+          "name": "KRAKEN",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
-          "text": "SPLATT",
-          "font": "Permanent Marker",
-          "size": 64,
-          "color": "#ff3d7f",
+          "text": "KRAKEN",
+          "font": "Anton",
+          "size": 46,
+          "color": "#17c3b2",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 6,
           "x": 0.25,
           "y": 0.5,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": false,
           "italic": false,
           "underline": false,
@@ -213,7 +242,7 @@
     },
     "rearRim": {
       "finish": "glossy",
-      "baseColor": "#1a1a1a",
+      "baseColor": "#121212",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -221,23 +250,23 @@
       ],
       "layers": [
         {
-          "letterSpacing": 0,
-          "glyphRotation": 0,
-          "id": "decal-t24r",
-          "name": "Rim 1",
+          "id": "decal-t312",
+          "name": "KRAKEN",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
-          "text": "SPLATT",
-          "font": "Permanent Marker",
-          "size": 64,
-          "color": "#ff3d7f",
+          "text": "KRAKEN",
+          "font": "Anton",
+          "size": 46,
+          "color": "#17c3b2",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 6,
           "x": 0.25,
           "y": 0.5,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": false,
           "italic": false,
           "underline": false,
@@ -245,6 +274,16 @@
           "repeat": 2
         }
       ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
     }
   },
   "rim": {
@@ -252,15 +291,51 @@
     "width": 25,
     "spokeCount": 20
   },
-  "dividers": [],
+  "dividers": [
+    {
+      "id": "div-t3p",
+      "color": "#183432",
+      "ax": -0.14,
+      "ay": -0.3,
+      "bx": 0.36,
+      "by": 0.7,
+      "softness": 1
+    },
+    {
+      "id": "div-t3q",
+      "color": "#20605a",
+      "ax": -0.087,
+      "ay": -0.3,
+      "bx": 0.413,
+      "by": 0.7,
+      "softness": 1
+    },
+    {
+      "id": "div-t3r",
+      "color": "#219084",
+      "ax": -0.033,
+      "ay": -0.3,
+      "bx": 0.467,
+      "by": 0.7,
+      "softness": 1
+    },
+    {
+      "id": "div-t3s",
+      "color": "#17c3b2",
+      "ax": 0.02,
+      "ay": -0.3,
+      "bx": 0.52,
+      "by": 0.7,
+      "softness": 1
+    }
+  ],
   "variant": {
     "discipline": "gravel",
     "style": "classic"
   },
   "palette": [
-    "#f7f7f2",
-    "#1a1a1a",
-    "#ff3d7f",
-    "#00b4d8"
+    "#0b0d0f",
+    "#17c3b2",
+    "#f4f4f4"
   ]
 }

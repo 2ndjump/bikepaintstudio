@@ -1,0 +1,243 @@
+{
+  "activeZone": "topTube",
+  "zones": {
+    "headTube": {
+      "finish": "satin",
+      "baseColor": "#7d8d72",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "topTube": {
+      "finish": "satin",
+      "baseColor": "#7d8d72",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "downTube": {
+      "finish": "satin",
+      "baseColor": "#7d8d72",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t37i",
+          "name": "MOSS",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "MOSS",
+          "font": "Josefin Sans",
+          "size": 40,
+          "color": "#dccfb4",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 14,
+          "x": 0.25,
+          "y": 0.4,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false
+        },
+        {
+          "id": "decal-t37j",
+          "name": "MOSS (L)",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "MOSS",
+          "font": "Josefin Sans",
+          "size": 40,
+          "color": "#dccfb4",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 14,
+          "x": 0.75,
+          "y": 0.4,
+          "rotation": 180,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false
+        }
+      ]
+    },
+    "seatTube": {
+      "finish": "satin",
+      "baseColor": "#7d8d72",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t37k",
+          "name": "Cap",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#dccfb4",
+          "x": 0.5,
+          "y": 0.05,
+          "width": 1,
+          "height": 0.1,
+          "rotation": 0
+        }
+      ]
+    },
+    "seatStays": {
+      "finish": "satin",
+      "baseColor": "#7d8d72",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "chainStays": {
+      "finish": "satin",
+      "baseColor": "#7d8d72",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "fork": {
+      "finish": "satin",
+      "baseColor": "#7d8d72",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "frontRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t37m",
+          "name": "MOSS",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "MOSS",
+          "font": "Josefin Sans",
+          "size": 40,
+          "color": "#dccfb4",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 14,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "rearRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t37n",
+          "name": "MOSS",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "MOSS",
+          "font": "Josefin Sans",
+          "size": 40,
+          "color": "#dccfb4",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 14,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    }
+  },
+  "rim": {
+    "depth": 40,
+    "width": 25,
+    "spokeCount": 20
+  },
+  "dividers": [
+    {
+      "id": "div-t37h",
+      "color": "#dccfb4",
+      "ax": 0.21,
+      "ay": -0.3,
+      "bx": 0.46,
+      "by": 0.7,
+      "softness": 0
+    }
+  ],
+  "variant": {
+    "discipline": "gravel",
+    "style": "aero"
+  },
+  "palette": [
+    "#7d8d72",
+    "#dccfb4",
+    "#4d5946"
+  ]
+}

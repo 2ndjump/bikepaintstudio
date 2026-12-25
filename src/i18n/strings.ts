@@ -54,6 +54,8 @@ export type I18nKey =
   | 'shapeArrow'
   | 'shapeLightning'
   | 'shapeChevron'
+  | 'shapeWave'
+  | 'shapeBlob'
   | 'height'
   | 'tooltipVisibility'
   | 'tooltipExpand'
@@ -133,6 +135,15 @@ export type I18nKey =
   | 'patternCircuit'
   | 'patternMesh'
   | 'patternForged'
+  | 'patternDots'
+  | 'patternChecker'
+  | 'patternDashes'
+  | 'patternDoodles'
+  | 'patternConfetti'
+  | 'patternBlobs'
+  | 'patternZebra'
+  | 'patternContours'
+  | 'patternSpeedlines'
   | 'patternSource'
   | 'patternProcedural'
   | 'patternTexture'
@@ -230,40 +241,13 @@ export type I18nKey =
   | 'more'
   | 'templatesHint'
   | 'templatesWheelHint'
-  | 'tplDiagonal'
-  | 'tplRace'
-  | 'tplFade'
-  | 'tplStealth'
-  | 'tplRetro'
-  | 'tplPop'
-  | 'tplChameleon'
-  | 'tplMinimal'
   | 'catRacy'
   | 'catAggressive'
   | 'catArtistic'
   | 'catHeritage'
   | 'catClean'
   | 'catChameleon'
-  | 'catAll'
-  | 'tplTeamblock'
-  | 'tplTricolore'
-  | 'tplNumber'
-  | 'tplNeontt'
-  | 'tplHazard'
-  | 'tplShards'
-  | 'tplClaws'
-  | 'tplGlitch'
-  | 'tplSplatter'
-  | 'tplMarble'
-  | 'tplBordeaux'
-  | 'tplCeleste'
-  | 'tplBarber'
-  | 'tplAccentline'
-  | 'tplPastel'
-  | 'tplOilslick'
-  | 'tplAurora'
-  | 'tplCopperflip'
-  | 'tplMidnight';
+  | 'catAll';
 
 const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   active: { de: 'Aktiv', en: 'Active' },
@@ -319,6 +303,8 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   shapeArrow: { de: 'Pfeil', en: 'Arrow' },
   shapeLightning: { de: 'Blitz', en: 'Lightning' },
   shapeChevron: { de: 'Chevron', en: 'Chevron' },
+  shapeWave: { de: 'Welle', en: 'Wave' },
+  shapeBlob: { de: 'Klecks', en: 'Blob' },
   height: { de: 'Höhe', en: 'Height' },
   tooltipVisibility: { de: 'Sichtbarkeit', en: 'Visibility' },
   tooltipExpand: { de: 'Aufklappen', en: 'Expand' },
@@ -398,6 +384,15 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   patternCircuit: { de: 'Circuit', en: 'Circuit' },
   patternMesh: { de: 'Gitter', en: 'Mesh' },
   patternForged: { de: 'Forged Carbon', en: 'Forged Carbon' },
+  patternDots: { de: 'Punkte', en: 'Dots' },
+  patternChecker: { de: 'Schachbrett', en: 'Checkerboard' },
+  patternDashes: { de: 'Lichtstriche', en: 'Light dashes' },
+  patternDoodles: { de: 'Kritzeleien', en: 'Doodles' },
+  patternConfetti: { de: 'Konfetti', en: 'Confetti' },
+  patternBlobs: { de: 'Kleckse', en: 'Blobs' },
+  patternZebra: { de: 'Zebra', en: 'Zebra' },
+  patternContours: { de: 'Konturlinien', en: 'Contour lines' },
+  patternSpeedlines: { de: 'Speedlines', en: 'Speed lines' },
   patternSource: { de: 'Quelle', en: 'Source' },
   patternProcedural: { de: 'Procedural', en: 'Procedural' },
   patternTexture: { de: 'Textur', en: 'Texture' },
@@ -495,14 +490,6 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   more: { de: 'Mehr', en: 'More' },
   templatesHint: { de: 'Ersetzt das aktuelle Design (Strg+Z macht es rückgängig).', en: 'Replaces the current design (Ctrl+Z undoes it).' },
   templatesWheelHint: { de: 'Übernimmt nur die Laufräder dieser Vorlage (Strg+Z macht es rückgängig).', en: 'Takes only the wheels of this template (Ctrl+Z undoes it).' },
-  tplDiagonal: { de: 'Diagonale', en: 'Diagonal Split' },
-  tplRace: { de: 'Rennteam', en: 'Race Team' },
-  tplFade: { de: 'Sonnenuntergang', en: 'Sunset Fade' },
-  tplStealth: { de: 'Stealth', en: 'Stealth' },
-  tplRetro: { de: 'Stahl-Klassiker', en: 'Heritage Steel' },
-  tplPop: { de: 'Pop-Art', en: 'Pop Art' },
-  tplChameleon: { de: 'Chamäleon', en: 'Chameleon' },
-  tplMinimal: { de: 'Reinweiß', en: 'Pure White' },
   catRacy: { de: 'Racy', en: 'Racy' },
   catAggressive: { de: 'Aggressiv', en: 'Aggressive' },
   catArtistic: { de: 'Künstlerisch', en: 'Artistic' },
@@ -510,25 +497,6 @@ const STRINGS: Record<I18nKey, Record<Lang, string>> = {
   catClean: { de: 'Clean', en: 'Clean' },
   catChameleon: { de: 'Chamäleon', en: 'Chameleon' },
   catAll: { de: 'Alle', en: 'All' },
-  tplTeamblock: { de: 'Profiteam', en: 'Pro Team' },
-  tplTricolore: { de: 'Trikolore', en: 'Tricolour' },
-  tplNumber: { de: 'Startnummer', en: 'Race Number' },
-  tplNeontt: { de: 'Neon-Zeitfahren', en: 'Neon Time Trial' },
-  tplHazard: { de: 'Warnstreifen', en: 'Hazard' },
-  tplShards: { de: 'Scherben', en: 'Shattered' },
-  tplClaws: { de: 'Krallen', en: 'Claw Marks' },
-  tplGlitch: { de: 'Glitch', en: 'Glitch' },
-  tplSplatter: { de: 'Farbspritzer', en: 'Paint Splatter' },
-  tplMarble: { de: 'Marmor', en: 'Marble' },
-  tplBordeaux: { de: 'Bordeaux', en: 'Bordeaux' },
-  tplCeleste: { de: 'Mint & Marine', en: 'Mint & Navy' },
-  tplBarber: { de: 'Barber Pole', en: 'Barber Pole' },
-  tplAccentline: { de: 'Akzentlinie', en: 'Accent Line' },
-  tplPastel: { de: 'Pastell', en: 'Pastel' },
-  tplOilslick: { de: 'Ölfilm', en: 'Oil Slick' },
-  tplAurora: { de: 'Nordlicht', en: 'Aurora' },
-  tplCopperflip: { de: 'Kupferflip', en: 'Copper Flip' },
-  tplMidnight: { de: 'Mitternacht', en: 'Midnight' },
 };
 
 export function translate(key: I18nKey, lang: Lang): string {

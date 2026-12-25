@@ -1,0 +1,463 @@
+{
+  "activeZone": "topTube",
+  "zones": {
+    "headTube": {
+      "finish": "glossy",
+      "baseColor": "#4b1fa8",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t36n",
+          "name": "Confetti Yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "confetti",
+          "color": "#ffe14a",
+          "scale": 128,
+          "scaleX": 1,
+          "scaleY": 1.137,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "pattern-t36o",
+          "name": "Confetti Turquoise",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "confetti",
+          "color": "#12d6c3",
+          "scale": 128,
+          "scaleX": 1.395,
+          "scaleY": 1,
+          "rotation": 90,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "pattern-t36p",
+          "name": "Confetti White",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "confetti",
+          "color": "#ffffff",
+          "scale": 128,
+          "scaleX": 1,
+          "scaleY": 1.705,
+          "rotation": 180,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "topTube": {
+      "finish": "glossy",
+      "baseColor": "#4b1fa8",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t36h",
+          "name": "Confetti Yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "confetti",
+          "color": "#ffe14a",
+          "scale": 32,
+          "scaleX": 1,
+          "scaleY": 0.689,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "pattern-t36i",
+          "name": "Confetti Turquoise",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "confetti",
+          "color": "#12d6c3",
+          "scale": 32,
+          "scaleX": 0.846,
+          "scaleY": 1,
+          "rotation": 90,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "pattern-t36j",
+          "name": "Confetti White",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "confetti",
+          "color": "#ffffff",
+          "scale": 32,
+          "scaleX": 1,
+          "scaleY": 1.034,
+          "rotation": 180,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "downTube": {
+      "finish": "glossy",
+      "baseColor": "#4b1fa8",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t36t",
+          "name": "RADICAL",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "RADICAL",
+          "font": "Bungee",
+          "size": 37,
+          "color": "#ffe14a",
+          "outlineColor": "#1c0a55",
+          "outlineWidth": 4,
+          "letterSpacing": 7,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false
+        },
+        {
+          "id": "decal-t36u",
+          "name": "RADICAL (L)",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "RADICAL",
+          "font": "Bungee",
+          "size": 37,
+          "color": "#ffe14a",
+          "outlineColor": "#1c0a55",
+          "outlineWidth": 4,
+          "letterSpacing": 7,
+          "x": 0.75,
+          "y": 0.5,
+          "rotation": 180,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false
+        }
+      ]
+    },
+    "seatTube": {
+      "finish": "glossy",
+      "baseColor": "#4b1fa8",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t36k",
+          "name": "Confetti Yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "confetti",
+          "color": "#ffe14a",
+          "scale": 32,
+          "scaleX": 1,
+          "scaleY": 0.937,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "pattern-t36l",
+          "name": "Confetti Turquoise",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "confetti",
+          "color": "#12d6c3",
+          "scale": 32,
+          "scaleX": 1.15,
+          "scaleY": 1,
+          "rotation": 90,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "pattern-t36m",
+          "name": "Confetti White",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "confetti",
+          "color": "#ffffff",
+          "scale": 32,
+          "scaleX": 1,
+          "scaleY": 1.406,
+          "rotation": 180,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "seatStays": {
+      "finish": "glossy",
+      "baseColor": "#4b1fa8",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "chainStays": {
+      "finish": "glossy",
+      "baseColor": "#4b1fa8",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "fork": {
+      "finish": "glossy",
+      "baseColor": "#4b1fa8",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t36q",
+          "name": "Confetti Yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "confetti",
+          "color": "#ffe14a",
+          "scale": 32,
+          "scaleX": 1,
+          "scaleY": 1.189,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "pattern-t36r",
+          "name": "Confetti Turquoise",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "confetti",
+          "color": "#12d6c3",
+          "scale": 32,
+          "scaleX": 1.459,
+          "scaleY": 1,
+          "rotation": 90,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "pattern-t36s",
+          "name": "Confetti White",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "confetti",
+          "color": "#ffffff",
+          "scale": 32,
+          "scaleX": 1,
+          "scaleY": 1.784,
+          "rotation": 180,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "frontRim": {
+      "finish": "metallic",
+      "baseColor": "#c4c7cc",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t36w",
+          "name": "RADICAL",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "RADICAL",
+          "font": "Bungee",
+          "size": 42,
+          "color": "#4b1fa8",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 3,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "rearRim": {
+      "finish": "metallic",
+      "baseColor": "#c4c7cc",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t36x",
+          "name": "RADICAL",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "RADICAL",
+          "font": "Bungee",
+          "size": 42,
+          "color": "#4b1fa8",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 3,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    }
+  },
+  "rim": {
+    "depth": 30,
+    "width": 25,
+    "spokeCount": 20
+  },
+  "dividers": [
+    {
+      "id": "div-t36d",
+      "color": "#7533a7",
+      "ax": -0.07,
+      "ay": -0.3,
+      "bx": 0.33,
+      "by": 0.7,
+      "softness": 1
+    },
+    {
+      "id": "div-t36e",
+      "color": "#a13ea4",
+      "ax": -0.007,
+      "ay": -0.3,
+      "bx": 0.393,
+      "by": 0.7,
+      "softness": 1
+    },
+    {
+      "id": "div-t36f",
+      "color": "#cf41a0",
+      "ax": 0.057,
+      "ay": -0.3,
+      "bx": 0.457,
+      "by": 0.7,
+      "softness": 1
+    },
+    {
+      "id": "div-t36g",
+      "color": "#ff3d9a",
+      "ax": 0.12,
+      "ay": -0.3,
+      "bx": 0.52,
+      "by": 0.7,
+      "softness": 1
+    }
+  ],
+  "variant": {
+    "discipline": "gravel",
+    "style": "classic"
+  },
+  "palette": [
+    "#4b1fa8",
+    "#ff3d9a",
+    "#ffe14a",
+    "#12d6c3"
+  ]
+}

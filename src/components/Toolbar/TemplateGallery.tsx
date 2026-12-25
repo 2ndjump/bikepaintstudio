@@ -195,7 +195,7 @@ export function TemplateGallery({ floating = false }: { floating?: boolean }) {
                     <Spinner size={22} />
                   </span>
                 )}
-                {t(tpl.nameKey)}
+                {tpl.name}
               </button>
             ))}
           </div>

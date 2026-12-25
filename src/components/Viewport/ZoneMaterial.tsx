@@ -142,7 +142,7 @@ clearcoatRadiance *= pf1.g;
 iblIrradiance *= PAINT_IRRADIANCE;
 ${dividers ? SELF_REFLECTION : ''}`,
         );
-      injectFlakes(shader, 'pf2.g', 'pf2.r');
+      injectFlakes(shader, 'pf2.r');
       // After injectFlakes, which declares vFlakePos.
       if (dividers) {
         shader.fragmentShader = shader.fragmentShader.replace(
@@ -152,6 +152,9 @@ ${dividers ? SELF_REFLECTION : ''}`,
       }
     };
     m.onBeforeCompile = compile;
+    // three keys its program cache on the source of onBeforeCompile, the same for
+    // both: without this the bar tape gets the frame's program, dividers and all.
+    m.customProgramCacheKey = () => (dividers ? 'paint-dividers' : 'paint');
     return m;
   }, [tex, side, dividers, uniforms]);
 

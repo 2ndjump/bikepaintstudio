@@ -3,27 +3,7 @@
   "zones": {
     "headTube": {
       "finish": "glossy",
-      "baseColor": "#0c0c10",
-      "chameleonColors": [
-        "#3b82f6",
-        "#c026d3",
-        "#22d3ee"
-      ],
-      "layers": []
-    },
-    "topTube": {
-      "finish": "glossy",
-      "baseColor": "#0c0c10",
-      "chameleonColors": [
-        "#3b82f6",
-        "#c026d3",
-        "#22d3ee"
-      ],
-      "layers": []
-    },
-    "downTube": {
-      "finish": "glossy",
-      "baseColor": "#0c0c10",
+      "baseColor": "#e8321f",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -31,48 +11,173 @@
       ],
       "layers": [
         {
-          "letterSpacing": 4,
-          "glyphRotation": 0,
-          "id": "decal-t23z",
-          "name": "Wordmark",
+          "id": "shape-t313",
+          "name": "Stripes",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#e8321f",
+          "x": 0.5,
+          "y": 0.81,
+          "width": 1,
+          "height": 0.38,
+          "rotation": 0,
+          "fill": {
+            "pattern": "zebra",
+            "color": "#ffffff",
+            "scale": 64,
+            "rotation": 0,
+            "intensity": 1
+          }
+        }
+      ]
+    },
+    "topTube": {
+      "finish": "glossy",
+      "baseColor": "#e8321f",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t314",
+          "name": "Yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffd000",
+          "x": 0.5,
+          "y": 0.06,
+          "width": 1,
+          "height": 0.12,
+          "rotation": 0
+        },
+        {
+          "id": "shape-t315",
+          "name": "Zebra yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffd000",
+          "x": 0.5,
+          "y": 0.21,
+          "width": 1,
+          "height": 0.18,
+          "rotation": 0,
+          "fill": {
+            "pattern": "zebra",
+            "color": "#131313",
+            "scale": 32,
+            "rotation": 0,
+            "intensity": 1
+          }
+        },
+        {
+          "id": "shape-t316",
+          "name": "Zebra red",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#e8321f",
+          "x": 0.5,
+          "y": 0.36,
+          "width": 1,
+          "height": 0.12,
+          "rotation": 0,
+          "fill": {
+            "pattern": "zebra",
+            "color": "#131313",
+            "scale": 32,
+            "rotation": 0,
+            "intensity": 1
+          }
+        }
+      ]
+    },
+    "downTube": {
+      "finish": "glossy",
+      "baseColor": "#131313",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t31d",
+          "name": "Zebra",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#131313",
+          "x": 0.5,
+          "y": 0.895,
+          "width": 1,
+          "height": 0.21,
+          "rotation": 0,
+          "fill": {
+            "pattern": "zebra",
+            "color": "#e8321f",
+            "scale": 40,
+            "rotation": 0,
+            "intensity": 1
+          }
+        },
+        {
+          "id": "decal-t31e",
+          "name": "SYNTAX",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "SYNTAX",
-          "font": "Rubik Glitch",
-          "size": 46,
-          "color": "#f2f2f2",
+          "font": "Archivo Black",
+          "size": 37,
+          "color": "#ffffff",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 2,
           "x": 0.25,
-          "y": 0.5,
+          "y": 0.42,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": false,
-          "italic": false,
+          "italic": true,
           "underline": false,
           "strikethrough": false
         },
         {
-          "letterSpacing": 4,
-          "glyphRotation": 0,
-          "id": "decal-t240",
-          "name": "Wordmark (L)",
+          "id": "decal-t31f",
+          "name": "SYNTAX (L)",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "SYNTAX",
-          "font": "Rubik Glitch",
-          "size": 46,
-          "color": "#f2f2f2",
+          "font": "Archivo Black",
+          "size": 37,
+          "color": "#ffffff",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 2,
           "x": 0.75,
-          "y": 0.5,
+          "y": 0.42,
           "rotation": 180,
+          "glyphRotation": 0,
           "bold": false,
-          "italic": false,
+          "italic": true,
           "underline": false,
           "strikethrough": false
         }
@@ -80,37 +185,158 @@
     },
     "seatTube": {
       "finish": "glossy",
-      "baseColor": "#0c0c10",
+      "baseColor": "#131313",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
         "#22d3ee"
       ],
-      "layers": []
+      "layers": [
+        {
+          "id": "shape-t317",
+          "name": "Yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffd000",
+          "x": 0.5,
+          "y": 0.085,
+          "width": 1,
+          "height": 0.17,
+          "rotation": 0
+        },
+        {
+          "id": "shape-t318",
+          "name": "Zebra yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffd000",
+          "x": 0.5,
+          "y": 0.285,
+          "width": 1,
+          "height": 0.23,
+          "rotation": 0,
+          "fill": {
+            "pattern": "zebra",
+            "color": "#131313",
+            "scale": 32,
+            "rotation": 0,
+            "intensity": 1
+          }
+        },
+        {
+          "id": "shape-t319",
+          "name": "Zebra white",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#131313",
+          "x": 0.5,
+          "y": 0.69,
+          "width": 1,
+          "height": 0.22,
+          "rotation": 0,
+          "fill": {
+            "pattern": "zebra",
+            "color": "#ffffff",
+            "scale": 32,
+            "rotation": 0,
+            "intensity": 1
+          }
+        }
+      ]
     },
     "seatStays": {
       "finish": "glossy",
-      "baseColor": "#0c0c10",
+      "baseColor": "#1f4fe0",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
         "#22d3ee"
       ],
-      "layers": []
+      "layers": [
+        {
+          "id": "shape-t31a",
+          "name": "Zebra",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#1f4fe0",
+          "x": 0.5,
+          "y": 0.72,
+          "width": 1,
+          "height": 0.28,
+          "rotation": 0,
+          "fill": {
+            "pattern": "zebra",
+            "color": "#ffffff",
+            "scale": 20,
+            "rotation": 0,
+            "intensity": 1
+          }
+        },
+        {
+          "id": "shape-t31b",
+          "name": "Joint",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#131313",
+          "x": 0.5,
+          "y": 0.93,
+          "width": 1,
+          "height": 0.14,
+          "rotation": 0
+        }
+      ]
     },
     "chainStays": {
       "finish": "glossy",
-      "baseColor": "#0c0c10",
+      "baseColor": "#1f4fe0",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
         "#22d3ee"
       ],
-      "layers": []
+      "layers": [
+        {
+          "id": "shape-t31c",
+          "name": "Zebra",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#1f4fe0",
+          "x": 0.5,
+          "y": 0.85,
+          "width": 1,
+          "height": 0.3,
+          "rotation": 0,
+          "fill": {
+            "pattern": "zebra",
+            "color": "#131313",
+            "scale": 28,
+            "rotation": 0,
+            "intensity": 1
+          }
+        }
+      ]
     },
     "fork": {
       "finish": "glossy",
-      "baseColor": "#0c0c10",
+      "baseColor": "#f5f5f3",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -120,7 +346,7 @@
     },
     "frontRim": {
       "finish": "glossy",
-      "baseColor": "#0c0c10",
+      "baseColor": "#121212",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -128,41 +354,25 @@
       ],
       "layers": [
         {
-          "id": "rim-glitch-f0",
-          "name": "Rim accent",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "rotation": 0,
-          "shape": "rectangle",
-          "color": "#ff2bd6",
-          "x": 0,
-          "y": 0.5,
-          "width": 0.05,
-          "height": 0.1,
-          "repeat": 2
-        },
-        {
-          "letterSpacing": 4,
-          "glyphRotation": 0,
-          "id": "decal-t249",
-          "name": "Rim 1",
+          "id": "decal-t31h",
+          "name": "SYNTAX",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "SYNTAX",
-          "font": "Rubik Glitch",
-          "size": 52,
-          "color": "#00f0ff",
+          "font": "Archivo Black",
+          "size": 40,
+          "color": "#f5f5f3",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 3,
           "x": 0.25,
           "y": 0.5,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": false,
-          "italic": false,
+          "italic": true,
           "underline": false,
           "strikethrough": false,
           "repeat": 2
@@ -171,7 +381,7 @@
     },
     "rearRim": {
       "finish": "glossy",
-      "baseColor": "#0c0c10",
+      "baseColor": "#121212",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -179,91 +389,57 @@
       ],
       "layers": [
         {
-          "id": "rim-glitch-r0",
-          "name": "Rim accent",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "rotation": 0,
-          "shape": "rectangle",
-          "color": "#ff2bd6",
-          "x": 0,
-          "y": 0.5,
-          "width": 0.05,
-          "height": 0.1,
-          "repeat": 2
-        },
-        {
-          "letterSpacing": 4,
-          "glyphRotation": 0,
-          "id": "decal-t24c",
-          "name": "Rim 1",
+          "id": "decal-t31i",
+          "name": "SYNTAX",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "SYNTAX",
-          "font": "Rubik Glitch",
-          "size": 52,
-          "color": "#00f0ff",
+          "font": "Archivo Black",
+          "size": 40,
+          "color": "#f5f5f3",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 3,
           "x": 0.25,
           "y": 0.5,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": false,
-          "italic": false,
+          "italic": true,
           "underline": false,
           "strikethrough": false,
           "repeat": 2
         }
       ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
     }
   },
   "rim": {
-    "depth": 45,
+    "depth": 50,
     "width": 25,
     "spokeCount": 20
   },
-  "dividers": [
-    {
-      "id": "div-t241",
-      "color": "#0c0c10",
-      "ax": -0.6,
-      "ay": 0.16,
-      "bx": 0.8,
-      "by": 0.16,
-      "softness": 0,
-      "pattern": "digicamo",
-      "patternColor": "#3b1d5c",
-      "patternScale": 14
-    },
-    {
-      "id": "div-t243",
-      "kind": "shape",
-      "color": "#ff00a8",
-      "ax": 0,
-      "ay": 0,
-      "bx": 0,
-      "by": 0,
-      "shape": "rectangle",
-      "cx": 0.05,
-      "cy": 0.43,
-      "w": 1.4,
-      "h": 0.03,
-      "rotation": 0
-    }
-  ],
+  "dividers": [],
   "variant": {
-    "discipline": "gravel",
-    "style": "classic"
+    "discipline": "road",
+    "style": "aero"
   },
   "palette": [
-    "#0c0c10",
-    "#00f0ff",
-    "#ff00a8",
-    "#3b1d5c",
-    "#f2f2f2"
+    "#131313",
+    "#f5f5f3",
+    "#e8321f",
+    "#ffd000",
+    "#1f4fe0"
   ]
 }

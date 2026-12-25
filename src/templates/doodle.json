@@ -1,0 +1,357 @@
+{
+  "activeZone": "topTube",
+  "zones": {
+    "headTube": {
+      "finish": "glossy",
+      "baseColor": "#0d0c10",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t33s",
+          "name": "Doodles",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "doodles",
+          "color": "#ff5fae",
+          "scale": 64,
+          "scaleX": 1,
+          "scaleY": 1.033,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "topTube": {
+      "finish": "glossy",
+      "baseColor": "#0d0c10",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t33t",
+          "name": "Doodles",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "doodles",
+          "color": "#ff5fae",
+          "scale": 32,
+          "scaleX": 1,
+          "scaleY": 0.626,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "downTube": {
+      "finish": "glossy",
+      "baseColor": "#0d0c10",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t33y",
+          "name": "Doodles",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "doodles",
+          "color": "#ff5fae",
+          "scale": 20,
+          "scaleX": 1,
+          "scaleY": 0.905,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        },
+        {
+          "id": "shape-t33z",
+          "name": "Clear",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#0d0c10",
+          "x": 0.5,
+          "y": 0.519,
+          "width": 1,
+          "height": 0.566,
+          "rotation": 0
+        },
+        {
+          "id": "decal-t340",
+          "name": "scribble",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "scribble",
+          "font": "Permanent Marker",
+          "size": 47,
+          "color": "#7df0cf",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 1,
+          "x": 0.25,
+          "y": 0.51,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false
+        },
+        {
+          "id": "decal-t341",
+          "name": "scribble (L)",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "scribble",
+          "font": "Permanent Marker",
+          "size": 47,
+          "color": "#7df0cf",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 1,
+          "x": 0.75,
+          "y": 0.51,
+          "rotation": 180,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false
+        }
+      ]
+    },
+    "seatTube": {
+      "finish": "glossy",
+      "baseColor": "#0d0c10",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t33u",
+          "name": "Doodles",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "doodles",
+          "color": "#ff5fae",
+          "scale": 32,
+          "scaleX": 1,
+          "scaleY": 0.852,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "seatStays": {
+      "finish": "glossy",
+      "baseColor": "#0d0c10",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t33v",
+          "name": "Doodles",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "doodles",
+          "color": "#ff5fae",
+          "scale": 20,
+          "scaleX": 1,
+          "scaleY": 0.816,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "chainStays": {
+      "finish": "glossy",
+      "baseColor": "#0d0c10",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t33w",
+          "name": "Doodles",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "doodles",
+          "color": "#ff5fae",
+          "scale": 28,
+          "scaleX": 1,
+          "scaleY": 0.805,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "fork": {
+      "finish": "glossy",
+      "baseColor": "#0d0c10",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "pattern-t33x",
+          "name": "Doodles",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "pattern",
+          "pattern": "doodles",
+          "color": "#ff5fae",
+          "scale": 32,
+          "scaleX": 1,
+          "scaleY": 1.081,
+          "rotation": 0,
+          "rotationX": 0,
+          "rotationY": 0,
+          "intensity": 1
+        }
+      ]
+    },
+    "frontRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t343",
+          "name": "scribble",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "scribble",
+          "font": "Permanent Marker",
+          "size": 56,
+          "color": "#ff5fae",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 2,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "rearRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t344",
+          "name": "scribble",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "scribble",
+          "font": "Permanent Marker",
+          "size": 56,
+          "color": "#ff5fae",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 2,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    }
+  },
+  "rim": {
+    "depth": 40,
+    "width": 25,
+    "spokeCount": 20
+  },
+  "dividers": [],
+  "variant": {
+    "discipline": "gravel",
+    "style": "classic"
+  },
+  "palette": [
+    "#0d0c10",
+    "#ff5fae",
+    "#7df0cf"
+  ]
+}

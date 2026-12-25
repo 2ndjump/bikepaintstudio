@@ -3,198 +3,225 @@
   "zones": {
     "headTube": {
       "finish": "chameleon",
-      "baseColor": "#8a8a8a",
+      "baseColor": "#7a7a7a",
       "chameleonColors": [
-        "#0d4f52",
-        "#35195e",
-        "#5e4618"
+        "#6b2f9c",
+        "#b8583f",
+        "#12665c"
       ],
       "layers": []
     },
     "topTube": {
       "finish": "chameleon",
-      "baseColor": "#8a8a8a",
+      "baseColor": "#7a7a7a",
       "chameleonColors": [
-        "#0d4f52",
-        "#35195e",
-        "#5e4618"
+        "#6b2f9c",
+        "#b8583f",
+        "#12665c"
       ],
       "layers": []
     },
     "downTube": {
       "finish": "chameleon",
-      "baseColor": "#8a8a8a",
+      "baseColor": "#7a7a7a",
       "chameleonColors": [
-        "#0d4f52",
-        "#35195e",
-        "#5e4618"
+        "#6b2f9c",
+        "#b8583f",
+        "#12665c"
       ],
       "layers": [
         {
+          "id": "decal-t37x",
+          "name": "AMETHYST",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
-          "id": "decal-cham0",
           "type": "decal",
-          "name": "PRISMA",
-          "font": "Orbitron",
-          "size": 38,
-          "color": "#cfcfcf",
+          "text": "AMETHYST",
+          "font": "Exo 2",
+          "size": 36,
+          "color": "#e6dff0",
           "outlineColor": "#000000",
           "outlineWidth": 0,
-          "letterSpacing": 12,
+          "letterSpacing": 5,
           "x": 0.25,
           "y": 0.55,
           "rotation": 0,
           "glyphRotation": 0,
           "bold": true,
-          "italic": false,
+          "italic": true,
           "underline": false,
           "strikethrough": false,
-          "text": "PRISMA",
-          "finish": "metallic"
+          "finish": "satin"
         },
         {
+          "id": "decal-t37y",
+          "name": "AMETHYST (L)",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
-          "id": "decal-cham1",
           "type": "decal",
-          "name": "PRISMA (L)",
-          "font": "Orbitron",
-          "size": 38,
-          "color": "#cfcfcf",
+          "text": "AMETHYST",
+          "font": "Exo 2",
+          "size": 36,
+          "color": "#e6dff0",
           "outlineColor": "#000000",
           "outlineWidth": 0,
-          "letterSpacing": 12,
+          "letterSpacing": 5,
           "x": 0.75,
           "y": 0.55,
           "rotation": 180,
           "glyphRotation": 0,
           "bold": true,
-          "italic": false,
+          "italic": true,
           "underline": false,
           "strikethrough": false,
-          "text": "PRISMA",
-          "finish": "metallic"
+          "finish": "satin"
         }
       ]
     },
     "seatTube": {
-      "finish": "chameleon",
-      "baseColor": "#8a8a8a",
+      "finish": "satin",
+      "baseColor": "#141416",
       "chameleonColors": [
-        "#0d4f52",
-        "#35195e",
-        "#5e4618"
+        "#6b2f9c",
+        "#b8583f",
+        "#12665c"
       ],
       "layers": []
     },
     "seatStays": {
       "finish": "chameleon",
-      "baseColor": "#8a8a8a",
+      "baseColor": "#7a7a7a",
       "chameleonColors": [
-        "#0d4f52",
-        "#35195e",
-        "#5e4618"
+        "#6b2f9c",
+        "#b8583f",
+        "#12665c"
       ],
-      "layers": []
+      "layers": [
+        {
+          "id": "shape-t37w",
+          "name": "Joint",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#141416",
+          "x": 0.5,
+          "y": 0.93,
+          "width": 1,
+          "height": 0.14,
+          "rotation": 0,
+          "finish": "satin"
+        }
+      ]
     },
     "chainStays": {
       "finish": "chameleon",
-      "baseColor": "#8a8a8a",
+      "baseColor": "#7a7a7a",
       "chameleonColors": [
-        "#0d4f52",
-        "#35195e",
-        "#5e4618"
+        "#6b2f9c",
+        "#b8583f",
+        "#12665c"
       ],
       "layers": []
     },
     "fork": {
       "finish": "chameleon",
-      "baseColor": "#8a8a8a",
+      "baseColor": "#7a7a7a",
       "chameleonColors": [
-        "#0d4f52",
-        "#35195e",
-        "#5e4618"
+        "#6b2f9c",
+        "#b8583f",
+        "#12665c"
       ],
       "layers": []
     },
     "frontRim": {
-      "finish": "matte",
-      "baseColor": "#161616",
+      "finish": "glossy",
+      "baseColor": "#121212",
       "chameleonColors": [
-        "#0d4f52",
-        "#35195e",
-        "#5e4618"
+        "#6b2f9c",
+        "#b8583f",
+        "#12665c"
       ],
       "layers": [
         {
+          "id": "decal-t380",
+          "name": "AMETHYST",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
-          "id": "decal-cham3",
           "type": "decal",
-          "name": "PRISMA",
-          "font": "Orbitron",
-          "size": 40,
-          "color": "#9a9a9a",
+          "text": "AMETHYST",
+          "font": "Exo 2",
+          "size": 38,
+          "color": "#8d8d92",
           "outlineColor": "#000000",
           "outlineWidth": 0,
-          "letterSpacing": 10,
+          "letterSpacing": 6,
           "x": 0.25,
           "y": 0.5,
           "rotation": 0,
           "glyphRotation": 0,
           "bold": true,
-          "italic": false,
+          "italic": true,
           "underline": false,
           "strikethrough": false,
-          "text": "PRISMA",
-          "finish": "chameleon",
-          "repeat": 2
+          "repeat": 2,
+          "finish": "chameleon"
         }
       ]
     },
     "rearRim": {
-      "finish": "matte",
-      "baseColor": "#161616",
+      "finish": "glossy",
+      "baseColor": "#121212",
       "chameleonColors": [
-        "#0d4f52",
-        "#35195e",
-        "#5e4618"
+        "#6b2f9c",
+        "#b8583f",
+        "#12665c"
       ],
       "layers": [
         {
+          "id": "decal-t381",
+          "name": "AMETHYST",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
-          "id": "decal-cham5",
           "type": "decal",
-          "name": "PRISMA",
-          "font": "Orbitron",
-          "size": 40,
-          "color": "#9a9a9a",
+          "text": "AMETHYST",
+          "font": "Exo 2",
+          "size": 38,
+          "color": "#8d8d92",
           "outlineColor": "#000000",
           "outlineWidth": 0,
-          "letterSpacing": 10,
+          "letterSpacing": 6,
           "x": 0.25,
           "y": 0.5,
           "rotation": 0,
           "glyphRotation": 0,
           "bold": true,
-          "italic": false,
+          "italic": true,
           "underline": false,
           "strikethrough": false,
-          "text": "PRISMA",
-          "finish": "chameleon",
-          "repeat": 2
+          "repeat": 2,
+          "finish": "chameleon"
         }
       ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#6b2f9c",
+        "#b8583f",
+        "#12665c"
+      ],
+      "layers": []
     }
   },
   "rim": {
-    "depth": 65,
+    "depth": 60,
     "width": 25,
     "spokeCount": 20
   },
@@ -204,10 +231,9 @@
     "style": "aero"
   },
   "palette": [
-    "#0d4f52",
-    "#35195e",
-    "#5e4618",
-    "#cfcfcf",
-    "#161616"
+    "#6b2f9c",
+    "#b8583f",
+    "#12665c",
+    "#141416"
   ]
 }

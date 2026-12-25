@@ -3,7 +3,7 @@
   "zones": {
     "headTube": {
       "finish": "glossy",
-      "baseColor": "#f1e6c8",
+      "baseColor": "#0c3b2a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -11,96 +11,68 @@
       ],
       "layers": [
         {
-          "id": "shape-tpl2k",
-          "name": "Badge",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "star",
-          "color": "#c9a227",
-          "x": 0.5,
-          "y": 0.45,
-          "width": 0.14,
-          "height": 0.22,
-          "rotation": 0
-        },
-        {
-          "id": "shape-tpl2l",
+          "id": "shape-t35x",
           "name": "Pinstripe top",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "shape",
           "shape": "rectangle",
-          "color": "#c9a227",
+          "color": "#c9a24a",
           "x": 0.5,
-          "y": 0.2,
+          "y": 0.12,
           "width": 1,
-          "height": 0.02,
-          "rotation": 0
+          "height": 0.025,
+          "rotation": 0,
+          "finish": "metallic"
         },
         {
-          "id": "shape-tpl2m",
+          "id": "shape-t35y",
           "name": "Pinstripe bottom",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "shape",
           "shape": "rectangle",
-          "color": "#c9a227",
+          "color": "#c9a24a",
           "x": 0.5,
-          "y": 0.8,
+          "y": 0.88,
           "width": 1,
-          "height": 0.02,
-          "rotation": 0
+          "height": 0.025,
+          "rotation": 0,
+          "finish": "metallic"
+        },
+        {
+          "id": "shape-t35z",
+          "name": "Badge",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "diamond",
+          "color": "#c9a24a",
+          "x": 0.5,
+          "y": 0.48,
+          "width": 0.13,
+          "height": 0.3,
+          "rotation": 0,
+          "finish": "metallic"
         }
       ]
     },
     "topTube": {
       "finish": "glossy",
-      "baseColor": "#0f5c4d",
+      "baseColor": "#0c3b2a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
         "#22d3ee"
       ],
-      "layers": [
-        {
-          "id": "shape-tpl2f",
-          "name": "Lug",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "rectangle",
-          "color": "#f1e6c8",
-          "x": 0.5,
-          "y": 0.96,
-          "width": 1,
-          "height": 0.08,
-          "rotation": 0
-        },
-        {
-          "id": "shape-tpl2g",
-          "name": "Lug pinstripe",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "rectangle",
-          "color": "#c9a227",
-          "x": 0.5,
-          "y": 0.914,
-          "width": 1,
-          "height": 0.012,
-          "rotation": 0
-        }
-      ]
+      "layers": []
     },
     "downTube": {
       "finish": "glossy",
-      "baseColor": "#0f5c4d",
+      "baseColor": "#0c3b2a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -108,121 +80,46 @@
       ],
       "layers": [
         {
-          "id": "shape-tpl28",
-          "name": "Panel",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "rectangle",
-          "color": "#f1e6c8",
-          "x": 0.5,
-          "y": 0.5,
-          "width": 1,
-          "height": 0.46,
-          "rotation": 0
-        },
-        {
-          "id": "shape-tpl29",
-          "name": "Pinstripe low",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "rectangle",
-          "color": "#c9a227",
-          "x": 0.5,
-          "y": 0.265,
-          "width": 1,
-          "height": 0.012,
-          "rotation": 0
-        },
-        {
-          "id": "shape-tpl2a",
-          "name": "Pinstripe high",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "rectangle",
-          "color": "#c9a227",
-          "x": 0.5,
-          "y": 0.735,
-          "width": 1,
-          "height": 0.012,
-          "rotation": 0
-        },
-        {
-          "id": "shape-tpl2b",
-          "name": "Lug",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "rectangle",
-          "color": "#f1e6c8",
-          "x": 0.5,
-          "y": 0.96,
-          "width": 1,
-          "height": 0.08,
-          "rotation": 0
-        },
-        {
-          "id": "shape-tpl2c",
-          "name": "Lug pinstripe",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "shape": "rectangle",
-          "color": "#c9a227",
-          "x": 0.5,
-          "y": 0.914,
-          "width": 1,
-          "height": 0.012,
-          "rotation": 0
-        },
-        {
-          "letterSpacing": 2,
-          "glyphRotation": 0,
-          "id": "decal-tpl2d",
-          "name": "Wordmark",
+          "id": "decal-t35v",
+          "name": "Arvenne",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "Arvenne",
           "font": "Playfair Display",
-          "size": 28,
-          "color": "#0f5c4d",
+          "size": 42,
+          "color": "#e9d9a6",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 2,
           "x": 0.25,
-          "y": 0.5,
+          "y": 0.54,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": true,
           "italic": true,
           "underline": false,
           "strikethrough": false
         },
         {
-          "letterSpacing": 2,
-          "glyphRotation": 0,
-          "id": "decal-tpl2e",
-          "name": "Wordmark (L)",
+          "id": "decal-t35w",
+          "name": "Arvenne (L)",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "Arvenne",
           "font": "Playfair Display",
-          "size": 28,
-          "color": "#0f5c4d",
+          "size": 42,
+          "color": "#e9d9a6",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 2,
           "x": 0.75,
-          "y": 0.5,
+          "y": 0.54,
           "rotation": 180,
+          "glyphRotation": 0,
           "bold": true,
           "italic": true,
           "underline": false,
@@ -232,7 +129,7 @@
     },
     "seatTube": {
       "finish": "glossy",
-      "baseColor": "#0f5c4d",
+      "baseColor": "#0c3b2a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -240,55 +137,57 @@
       ],
       "layers": [
         {
-          "id": "shape-tpl2h",
+          "id": "shape-t360",
           "name": "Panel",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "shape",
           "shape": "rectangle",
-          "color": "#f1e6c8",
+          "color": "#efe5c8",
           "x": 0.5,
-          "y": 0.3,
+          "y": 0.34,
           "width": 1,
-          "height": 0.2,
+          "height": 0.11,
           "rotation": 0
         },
         {
-          "id": "shape-tpl2i",
-          "name": "Pinstripe top",
+          "id": "shape-t361",
+          "name": "Pinstripe",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "shape",
           "shape": "rectangle",
-          "color": "#c9a227",
+          "color": "#c9a24a",
           "x": 0.5,
-          "y": 0.198,
+          "y": 0.278,
           "width": 1,
-          "height": 0.012,
-          "rotation": 0
+          "height": 0.007,
+          "rotation": 0,
+          "finish": "metallic"
         },
         {
-          "id": "shape-tpl2j",
-          "name": "Pinstripe bottom",
+          "id": "shape-t362",
+          "name": "Pinstripe",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "shape",
           "shape": "rectangle",
-          "color": "#c9a227",
+          "color": "#c9a24a",
           "x": 0.5,
           "y": 0.402,
           "width": 1,
-          "height": 0.012,
-          "rotation": 0
+          "height": 0.007,
+          "rotation": 0,
+          "finish": "metallic"
         }
       ]
     },
     "seatStays": {
       "finish": "glossy",
-      "baseColor": "#0f5c4d",
+      "baseColor": "#0c3b2a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -298,7 +197,7 @@
     },
     "chainStays": {
       "finish": "glossy",
-      "baseColor": "#0f5c4d",
+      "baseColor": "#0c3b2a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -307,18 +206,8 @@
       "layers": []
     },
     "fork": {
-      "finish": "metallic",
-      "baseColor": "#cfd2d6",
-      "chameleonColors": [
-        "#3b82f6",
-        "#c026d3",
-        "#22d3ee"
-      ],
-      "layers": []
-    },
-    "frontRim": {
-      "finish": "metallic",
-      "baseColor": "#c4c7cc",
+      "finish": "glossy",
+      "baseColor": "#0c3b2a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -326,40 +215,67 @@
       ],
       "layers": [
         {
-          "id": "rim-retro-f0",
-          "name": "Rim accent",
+          "id": "shape-t363",
+          "name": "Panel",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "shape",
-          "rotation": 0,
           "shape": "rectangle",
-          "color": "#0f5c4d",
+          "color": "#efe5c8",
           "x": 0.5,
-          "y": 0.5,
+          "y": 0.93,
           "width": 1,
-          "height": 0.6
+          "height": 0.14,
+          "rotation": 0
         },
         {
-          "letterSpacing": 8,
-          "glyphRotation": 0,
-          "id": "decal-tpl2p",
-          "name": "Rim 1",
+          "id": "shape-t364",
+          "name": "Pinstripe",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#c9a24a",
+          "x": 0.5,
+          "y": 0.85,
+          "width": 1,
+          "height": 0.01,
+          "rotation": 0,
+          "finish": "metallic"
+        }
+      ]
+    },
+    "frontRim": {
+      "finish": "glossy",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t366",
+          "name": "Arvenne",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
-          "text": "ARVENNE",
+          "text": "Arvenne",
           "font": "Playfair Display",
-          "size": 46,
-          "color": "#efe6cf",
+          "size": 44,
+          "color": "#e9d9a6",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 4,
           "x": 0.25,
           "y": 0.5,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": true,
-          "italic": false,
+          "italic": true,
           "underline": false,
           "strikethrough": false,
           "repeat": 2
@@ -367,8 +283,8 @@
       ]
     },
     "rearRim": {
-      "finish": "metallic",
-      "baseColor": "#c4c7cc",
+      "finish": "glossy",
+      "baseColor": "#1a1a1a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -376,49 +292,44 @@
       ],
       "layers": [
         {
-          "id": "rim-retro-r0",
-          "name": "Rim accent",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "rotation": 0,
-          "shape": "rectangle",
-          "color": "#0f5c4d",
-          "x": 0.5,
-          "y": 0.5,
-          "width": 1,
-          "height": 0.6
-        },
-        {
-          "letterSpacing": 8,
-          "glyphRotation": 0,
-          "id": "decal-tpl2r",
-          "name": "Rim 1",
+          "id": "decal-t367",
+          "name": "Arvenne",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
-          "text": "ARVENNE",
+          "text": "Arvenne",
           "font": "Playfair Display",
-          "size": 46,
-          "color": "#efe6cf",
+          "size": 44,
+          "color": "#e9d9a6",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 4,
           "x": 0.25,
           "y": 0.5,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": true,
-          "italic": false,
+          "italic": true,
           "underline": false,
           "strikethrough": false,
           "repeat": 2
         }
       ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#8a5a33",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
     }
   },
   "rim": {
-    "depth": 30,
+    "depth": 35,
     "width": 25,
     "spokeCount": 20
   },
@@ -428,9 +339,9 @@
     "style": "classic"
   },
   "palette": [
-    "#0f5c4d",
-    "#f1e6c8",
-    "#c9a227",
-    "#cfd2d6"
+    "#0c3b2a",
+    "#e9d9a6",
+    "#c9a24a",
+    "#efe5c8"
   ]
 }

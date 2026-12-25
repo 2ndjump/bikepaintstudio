@@ -3,7 +3,7 @@
   "zones": {
     "headTube": {
       "finish": "glossy",
-      "baseColor": "#0d0d0d",
+      "baseColor": "#0d3a2a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -13,7 +13,7 @@
     },
     "topTube": {
       "finish": "glossy",
-      "baseColor": "#0d0d0d",
+      "baseColor": "#0d3a2a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -23,7 +23,7 @@
     },
     "downTube": {
       "finish": "glossy",
-      "baseColor": "#0d0d0d",
+      "baseColor": "#0d3a2a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -31,46 +31,46 @@
       ],
       "layers": [
         {
-          "letterSpacing": 2,
-          "glyphRotation": 0,
-          "id": "decal-t21a",
-          "name": "Wordmark",
+          "id": "decal-t30",
+          "name": "RALLY",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
-          "text": "FULMINE",
-          "font": "Racing Sans One",
-          "size": 44,
-          "color": "#d4ff00",
+          "text": "RALLY",
+          "font": "Archivo Black",
+          "size": 33,
+          "color": "#ffffff",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 2,
           "x": 0.25,
-          "y": 0.66,
+          "y": 0.56,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": false,
           "italic": false,
           "underline": false,
           "strikethrough": false
         },
         {
-          "letterSpacing": 2,
-          "glyphRotation": 0,
-          "id": "decal-t21b",
-          "name": "Wordmark (L)",
+          "id": "decal-t31",
+          "name": "RALLY (L)",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
-          "text": "FULMINE",
-          "font": "Racing Sans One",
-          "size": 44,
-          "color": "#d4ff00",
+          "text": "RALLY",
+          "font": "Archivo Black",
+          "size": 33,
+          "color": "#ffffff",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 2,
           "x": 0.75,
-          "y": 0.66,
+          "y": 0.56,
           "rotation": 180,
+          "glyphRotation": 0,
           "bold": false,
           "italic": false,
           "underline": false,
@@ -80,7 +80,7 @@
     },
     "seatTube": {
       "finish": "glossy",
-      "baseColor": "#0d0d0d",
+      "baseColor": "#0d3a2a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -88,62 +88,77 @@
       ],
       "layers": [
         {
-          "id": "shape-t21c",
-          "name": "Number panel",
+          "id": "shape-t35",
+          "name": "Roundel",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "shape",
-          "shape": "rectangle",
+          "shape": "circle",
           "color": "#ffffff",
-          "x": 0.5,
-          "y": 0.3,
-          "width": 1,
-          "height": 0.17,
+          "x": 0.25,
+          "y": 0.52,
+          "width": 0.4,
+          "height": 0.08518518518518518,
           "rotation": 0
         },
         {
-          "letterSpacing": 0,
-          "glyphRotation": 0,
-          "id": "decal-t21d",
-          "name": "Race number",
+          "id": "shape-t36",
+          "name": "Roundel (L)",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "circle",
+          "color": "#ffffff",
+          "x": 0.75,
+          "y": 0.52,
+          "width": 0.4,
+          "height": 0.08518518518518518,
+          "rotation": 0
+        },
+        {
+          "id": "decal-t37",
+          "name": "7",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
-          "text": "27",
-          "font": "Oswald",
-          "size": 40,
-          "color": "#0d0d0d",
+          "text": "7",
+          "font": "Archivo Black",
+          "size": 34,
+          "color": "#0b0b0b",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 2,
           "x": 0.25,
-          "y": 0.3,
+          "y": 0.52,
           "rotation": -90,
-          "bold": true,
+          "glyphRotation": 0,
+          "bold": false,
           "italic": false,
           "underline": false,
           "strikethrough": false
         },
         {
-          "letterSpacing": 0,
-          "glyphRotation": 0,
-          "id": "decal-t21e",
-          "name": "Race number (L)",
+          "id": "decal-t38",
+          "name": "7 (L)",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
-          "text": "27",
-          "font": "Oswald",
-          "size": 40,
-          "color": "#0d0d0d",
+          "text": "7",
+          "font": "Archivo Black",
+          "size": 34,
+          "color": "#0b0b0b",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 2,
           "x": 0.75,
-          "y": 0.3,
-          "rotation": 90,
-          "bold": true,
+          "y": 0.52,
+          "rotation": -90,
+          "glyphRotation": 0,
+          "bold": false,
           "italic": false,
           "underline": false,
           "strikethrough": false
@@ -152,7 +167,7 @@
     },
     "seatStays": {
       "finish": "glossy",
-      "baseColor": "#0d0d0d",
+      "baseColor": "#0d3a2a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -162,27 +177,7 @@
     },
     "chainStays": {
       "finish": "glossy",
-      "baseColor": "#0d0d0d",
-      "chameleonColors": [
-        "#3b82f6",
-        "#c026d3",
-        "#22d3ee"
-      ],
-      "layers": []
-    },
-    "fork": {
-      "finish": "glossy",
-      "baseColor": "#0d0d0d",
-      "chameleonColors": [
-        "#3b82f6",
-        "#c026d3",
-        "#22d3ee"
-      ],
-      "layers": []
-    },
-    "frontRim": {
-      "finish": "glossy",
-      "baseColor": "#0d0d0d",
+      "baseColor": "#0d3a2a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -190,23 +185,97 @@
       ],
       "layers": [
         {
-          "letterSpacing": 2,
-          "glyphRotation": 0,
-          "id": "decal-t21j",
-          "name": "Rim 1",
+          "id": "shape-t34",
+          "name": "Block",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#f2e200",
+          "x": 0.5,
+          "y": 0.36,
+          "width": 1,
+          "height": 0.3,
+          "rotation": 0
+        }
+      ]
+    },
+    "fork": {
+      "finish": "glossy",
+      "baseColor": "#0d3a2a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t32",
+          "name": "Block",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#f2e200",
+          "x": 0.5,
+          "y": 0.66,
+          "width": 1,
+          "height": 0.22,
+          "rotation": 0
+        },
+        {
+          "id": "shape-t33",
+          "name": "Checker",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#f2e200",
+          "x": 0.5,
+          "y": 0.625,
+          "width": 1,
+          "height": 0.083,
+          "rotation": 0,
+          "fill": {
+            "pattern": "checker",
+            "color": "#0b0b0b",
+            "scale": 10.67,
+            "rotation": 0,
+            "intensity": 1
+          }
+        }
+      ]
+    },
+    "frontRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t3a",
+          "name": "RALLY",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
-          "text": "FULMINE",
-          "font": "Racing Sans One",
-          "size": 54,
-          "color": "#d4ff00",
+          "text": "RALLY",
+          "font": "Archivo Black",
+          "size": 38,
+          "color": "#ffffff",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 3,
           "x": 0.25,
           "y": 0.5,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": false,
           "italic": false,
           "underline": false,
@@ -217,7 +286,7 @@
     },
     "rearRim": {
       "finish": "glossy",
-      "baseColor": "#0d0d0d",
+      "baseColor": "#121212",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -225,23 +294,23 @@
       ],
       "layers": [
         {
-          "letterSpacing": 2,
-          "glyphRotation": 0,
-          "id": "decal-t21m",
-          "name": "Rim 1",
+          "id": "decal-t3b",
+          "name": "RALLY",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
-          "text": "FULMINE",
-          "font": "Racing Sans One",
-          "size": 54,
-          "color": "#d4ff00",
+          "text": "RALLY",
+          "font": "Archivo Black",
+          "size": 38,
+          "color": "#ffffff",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 3,
           "x": 0.25,
           "y": 0.5,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": false,
           "italic": false,
           "underline": false,
@@ -249,31 +318,32 @@
           "repeat": 2
         }
       ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
     }
   },
   "rim": {
-    "depth": 80,
+    "depth": 40,
     "width": 25,
     "spokeCount": 20
   },
-  "dividers": [
-    {
-      "id": "div-t21f",
-      "color": "#d4ff00",
-      "ax": -0.6,
-      "ay": 0.5,
-      "bx": 0.8,
-      "by": -0.05,
-      "softness": 1
-    }
-  ],
+  "dividers": [],
   "variant": {
     "discipline": "road",
     "style": "aero"
   },
   "palette": [
-    "#0d0d0d",
-    "#d4ff00",
-    "#ffffff"
+    "#0d3a2a",
+    "#f2e200",
+    "#ffffff",
+    "#0b0b0b"
   ]
 }

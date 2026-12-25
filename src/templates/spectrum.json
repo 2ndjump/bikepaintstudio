@@ -1,0 +1,739 @@
+{
+  "activeZone": "topTube",
+  "zones": {
+    "headTube": {
+      "finish": "glossy",
+      "baseColor": "#f3f4f6",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t35h",
+          "name": "Cyan",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#00e0ff",
+          "x": 0.5,
+          "y": 0.82,
+          "width": 1,
+          "height": 0.36,
+          "rotation": 0
+        },
+        {
+          "id": "shape-t35i",
+          "name": "Blue",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#3d3bff",
+          "x": 0.5,
+          "y": 0.856,
+          "width": 1,
+          "height": 0.288,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 34,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35j",
+          "name": "Magenta",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff1fa8",
+          "x": 0.5,
+          "y": 0.892,
+          "width": 1,
+          "height": 0.216,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 34,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35k",
+          "name": "Orange",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff7a00",
+          "x": 0.5,
+          "y": 0.928,
+          "width": 1,
+          "height": 0.144,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 34,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35l",
+          "name": "Yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffe600",
+          "x": 0.5,
+          "y": 0.964,
+          "width": 1,
+          "height": 0.072,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 34,
+            "angle": 0
+          }
+        }
+      ]
+    },
+    "topTube": {
+      "finish": "glossy",
+      "baseColor": "#f3f4f6",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t35m",
+          "name": "Cyan",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#00e0ff",
+          "x": 0.5,
+          "y": 0.125,
+          "width": 1,
+          "height": 0.25,
+          "rotation": 0
+        },
+        {
+          "id": "shape-t35n",
+          "name": "Blue",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#3d3bff",
+          "x": 0.5,
+          "y": 0.15,
+          "width": 1,
+          "height": 0.2,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 23,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35o",
+          "name": "Magenta",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff1fa8",
+          "x": 0.5,
+          "y": 0.175,
+          "width": 1,
+          "height": 0.15,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 23,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35p",
+          "name": "Orange",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff7a00",
+          "x": 0.5,
+          "y": 0.2,
+          "width": 1,
+          "height": 0.1,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 23,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35q",
+          "name": "Yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffe600",
+          "x": 0.5,
+          "y": 0.225,
+          "width": 1,
+          "height": 0.05,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 23,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35r",
+          "name": "Speed lines",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#f3f4f6",
+          "x": 0.5,
+          "y": 0.375,
+          "width": 1,
+          "height": 0.25,
+          "rotation": 0,
+          "fill": {
+            "pattern": "speedlines",
+            "color": "#0c0c0e",
+            "scale": 32,
+            "rotation": 180,
+            "intensity": 1
+          }
+        }
+      ]
+    },
+    "downTube": {
+      "finish": "glossy",
+      "baseColor": "#f3f4f6",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t35s",
+          "name": "Speed lines",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#f3f4f6",
+          "x": 0.5,
+          "y": 0.098,
+          "width": 1,
+          "height": 0.195,
+          "rotation": 0,
+          "fill": {
+            "pattern": "speedlines",
+            "color": "#0c0c0e",
+            "scale": 25,
+            "rotation": 180,
+            "intensity": 1
+          }
+        },
+        {
+          "id": "shape-t35t",
+          "name": "Cyan",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#00e0ff",
+          "x": 0.5,
+          "y": 0.88,
+          "width": 1,
+          "height": 0.24,
+          "rotation": 0
+        },
+        {
+          "id": "shape-t35u",
+          "name": "Blue",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#3d3bff",
+          "x": 0.5,
+          "y": 0.904,
+          "width": 1,
+          "height": 0.192,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 22,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35v",
+          "name": "Magenta",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff1fa8",
+          "x": 0.5,
+          "y": 0.928,
+          "width": 1,
+          "height": 0.144,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 22,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35w",
+          "name": "Orange",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff7a00",
+          "x": 0.5,
+          "y": 0.952,
+          "width": 1,
+          "height": 0.096,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 22,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t35x",
+          "name": "Yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffe600",
+          "x": 0.5,
+          "y": 0.976,
+          "width": 1,
+          "height": 0.048,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 22,
+            "angle": 0
+          }
+        },
+        {
+          "id": "decal-t35y",
+          "name": "KINETIC",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "KINETIC",
+          "font": "Syncopate",
+          "size": 30,
+          "color": "#0c0c0e",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 2,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false
+        },
+        {
+          "id": "decal-t35z",
+          "name": "KINETIC (L)",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "KINETIC",
+          "font": "Syncopate",
+          "size": 30,
+          "color": "#0c0c0e",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 2,
+          "x": 0.75,
+          "y": 0.5,
+          "rotation": 180,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false
+        }
+      ]
+    },
+    "seatTube": {
+      "finish": "glossy",
+      "baseColor": "#f3f4f6",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t360",
+          "name": "Speed lines",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#f3f4f6",
+          "x": 0.5,
+          "y": 0.293,
+          "width": 1,
+          "height": 0.195,
+          "rotation": 0,
+          "fill": {
+            "pattern": "speedlines",
+            "color": "#0c0c0e",
+            "scale": 25,
+            "rotation": 0,
+            "intensity": 1
+          }
+        },
+        {
+          "id": "shape-t361",
+          "name": "Black",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#0c0c0e",
+          "x": 0.5,
+          "y": 0.695,
+          "width": 1,
+          "height": 0.609,
+          "rotation": 0
+        }
+      ]
+    },
+    "seatStays": {
+      "finish": "glossy",
+      "baseColor": "#f3f4f6",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t362",
+          "name": "Cyan",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#00e0ff",
+          "x": 0.5,
+          "y": 0.43,
+          "width": 1,
+          "height": 0.86,
+          "rotation": 0
+        },
+        {
+          "id": "shape-t363",
+          "name": "Blue",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#3d3bff",
+          "x": 0.5,
+          "y": 0.516,
+          "width": 1,
+          "height": 0.688,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 40,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t364",
+          "name": "Magenta",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff1fa8",
+          "x": 0.5,
+          "y": 0.602,
+          "width": 1,
+          "height": 0.516,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 40,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t365",
+          "name": "Orange",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff7a00",
+          "x": 0.5,
+          "y": 0.688,
+          "width": 1,
+          "height": 0.344,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 40,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t366",
+          "name": "Yellow",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffe600",
+          "x": 0.5,
+          "y": 0.774,
+          "width": 1,
+          "height": 0.172,
+          "rotation": 0,
+          "effect": {
+            "kind": "gaussian",
+            "amount": 40,
+            "angle": 0
+          }
+        },
+        {
+          "id": "shape-t367",
+          "name": "Joint",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#0c0c0e",
+          "x": 0.5,
+          "y": 0.93,
+          "width": 1,
+          "height": 0.14,
+          "rotation": 0
+        }
+      ]
+    },
+    "chainStays": {
+      "finish": "glossy",
+      "baseColor": "#0c0c0e",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "fork": {
+      "finish": "glossy",
+      "baseColor": "#f3f4f6",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t368",
+          "name": "Speed lines",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#f3f4f6",
+          "x": 0.5,
+          "y": 0.498,
+          "width": 1,
+          "height": 0.332,
+          "rotation": 0,
+          "fill": {
+            "pattern": "speedlines",
+            "color": "#0c0c0e",
+            "scale": 42.5,
+            "rotation": 0,
+            "intensity": 1
+          }
+        },
+        {
+          "id": "shape-t369",
+          "name": "Black",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#0c0c0e",
+          "x": 0.5,
+          "y": 0.832,
+          "width": 1,
+          "height": 0.336,
+          "rotation": 0
+        }
+      ]
+    },
+    "frontRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t36b",
+          "name": "KINETIC",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "KINETIC",
+          "font": "Syncopate",
+          "size": 34,
+          "color": "#f3f4f6",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 4,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "rearRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t36c",
+          "name": "KINETIC",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "KINETIC",
+          "font": "Syncopate",
+          "size": 34,
+          "color": "#f3f4f6",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 4,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    }
+  },
+  "rim": {
+    "depth": 60,
+    "width": 25,
+    "spokeCount": 20
+  },
+  "dividers": [],
+  "variant": {
+    "discipline": "road",
+    "style": "aero"
+  },
+  "palette": [
+    "#f3f4f6",
+    "#0c0c0e",
+    "#00e0ff",
+    "#3d3bff",
+    "#ff1fa8",
+    "#ff7a00",
+    "#ffe600"
+  ]
+}

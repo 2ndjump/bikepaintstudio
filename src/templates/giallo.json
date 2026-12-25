@@ -1,0 +1,311 @@
+{
+  "activeZone": "topTube",
+  "zones": {
+    "headTube": {
+      "finish": "glossy",
+      "baseColor": "#ffd500",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "topTube": {
+      "finish": "glossy",
+      "baseColor": "#ffd500",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "downTube": {
+      "finish": "glossy",
+      "baseColor": "#ffd500",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t311",
+          "name": "MAGLIA",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "MAGLIA",
+          "font": "Montserrat",
+          "size": 38,
+          "color": "#111111",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 3,
+          "x": 0.25,
+          "y": 0.55,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": true,
+          "underline": false,
+          "strikethrough": false
+        },
+        {
+          "id": "decal-t312",
+          "name": "MAGLIA (L)",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "MAGLIA",
+          "font": "Montserrat",
+          "size": 38,
+          "color": "#111111",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 3,
+          "x": 0.75,
+          "y": 0.55,
+          "rotation": 180,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": true,
+          "underline": false,
+          "strikethrough": false
+        }
+      ]
+    },
+    "seatTube": {
+      "finish": "glossy",
+      "baseColor": "#ffd500",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t316",
+          "name": "Tick",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#e4002b",
+          "x": 0.5,
+          "y": 0.17,
+          "width": 1,
+          "height": 0.015,
+          "rotation": 0
+        },
+        {
+          "id": "shape-t317",
+          "name": "Tick",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffffff",
+          "x": 0.5,
+          "y": 0.195,
+          "width": 1,
+          "height": 0.015,
+          "rotation": 0
+        },
+        {
+          "id": "shape-t318",
+          "name": "Tick",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#009a55",
+          "x": 0.5,
+          "y": 0.22,
+          "width": 1,
+          "height": 0.015,
+          "rotation": 0
+        }
+      ]
+    },
+    "seatStays": {
+      "finish": "glossy",
+      "baseColor": "#ffd500",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "chainStays": {
+      "finish": "glossy",
+      "baseColor": "#ffd500",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    },
+    "fork": {
+      "finish": "glossy",
+      "baseColor": "#ffd500",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "shape-t313",
+          "name": "Tick",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#e4002b",
+          "x": 0.5,
+          "y": 0.7,
+          "width": 1,
+          "height": 0.022,
+          "rotation": 0
+        },
+        {
+          "id": "shape-t314",
+          "name": "Tick",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ffffff",
+          "x": 0.5,
+          "y": 0.735,
+          "width": 1,
+          "height": 0.022,
+          "rotation": 0
+        },
+        {
+          "id": "shape-t315",
+          "name": "Tick",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#009a55",
+          "x": 0.5,
+          "y": 0.77,
+          "width": 1,
+          "height": 0.022,
+          "rotation": 0
+        }
+      ]
+    },
+    "frontRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t31a",
+          "name": "MAGLIA",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "MAGLIA",
+          "font": "Montserrat",
+          "size": 42,
+          "color": "#ffd500",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 4,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": true,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "rearRim": {
+      "finish": "glossy",
+      "baseColor": "#121212",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": [
+        {
+          "id": "decal-t31b",
+          "name": "MAGLIA",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "decal",
+          "text": "MAGLIA",
+          "font": "Montserrat",
+          "size": 42,
+          "color": "#ffd500",
+          "outlineColor": "#000000",
+          "outlineWidth": 0,
+          "letterSpacing": 4,
+          "x": 0.25,
+          "y": 0.5,
+          "rotation": 0,
+          "glyphRotation": 0,
+          "bold": true,
+          "italic": true,
+          "underline": false,
+          "strikethrough": false,
+          "repeat": 2
+        }
+      ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
+    }
+  },
+  "rim": {
+    "depth": 60,
+    "width": 25,
+    "spokeCount": 20
+  },
+  "dividers": [],
+  "variant": {
+    "discipline": "road",
+    "style": "aero"
+  },
+  "palette": [
+    "#ffd500",
+    "#111111",
+    "#e4002b",
+    "#ffffff",
+    "#009a55"
+  ]
+}

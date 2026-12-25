@@ -2,8 +2,8 @@
   "activeZone": "topTube",
   "zones": {
     "headTube": {
-      "finish": "metallic",
-      "baseColor": "#3a3d42",
+      "finish": "satin",
+      "baseColor": "#17181a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -12,36 +12,18 @@
       "layers": []
     },
     "topTube": {
-      "finish": "matte",
-      "baseColor": "#141414",
+      "finish": "satin",
+      "baseColor": "#17181a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
         "#22d3ee"
       ],
-      "layers": [
-        {
-          "rotationX": 0,
-          "rotationY": 0,
-          "scaleX": 1,
-          "scaleY": 1,
-          "id": "pattern-tpl1s",
-          "name": "Forged",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "pattern",
-          "pattern": "forged",
-          "color": "#2e2e2e",
-          "scale": 14,
-          "rotation": 0,
-          "intensity": 1
-        }
-      ]
+      "layers": []
     },
     "downTube": {
-      "finish": "matte",
-      "baseColor": "#141414",
+      "finish": "satin",
+      "baseColor": "#17181a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -49,56 +31,58 @@
       ],
       "layers": [
         {
-          "letterSpacing": 10,
-          "glyphRotation": 0,
-          "id": "decal-tpl1p",
-          "name": "Wordmark",
+          "id": "decal-t320",
+          "name": "NOCTURNE",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "NOCTURNE",
-          "font": "Orbitron",
-          "size": 36,
-          "color": "#333333",
+          "font": "Michroma",
+          "size": 27,
+          "color": "#050505",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 5,
           "x": 0.25,
-          "y": 0.52,
+          "y": 0.54,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": true,
           "italic": false,
           "underline": false,
-          "strikethrough": false
+          "strikethrough": false,
+          "finish": "glossy"
         },
         {
-          "letterSpacing": 10,
-          "glyphRotation": 0,
-          "id": "decal-tpl1q",
-          "name": "Wordmark (L)",
+          "id": "decal-t321",
+          "name": "NOCTURNE (L)",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "NOCTURNE",
-          "font": "Orbitron",
-          "size": 36,
-          "color": "#333333",
+          "font": "Michroma",
+          "size": 27,
+          "color": "#050505",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 5,
           "x": 0.75,
-          "y": 0.52,
+          "y": 0.54,
           "rotation": 180,
+          "glyphRotation": 0,
           "bold": true,
           "italic": false,
           "underline": false,
-          "strikethrough": false
+          "strikethrough": false,
+          "finish": "glossy"
         }
       ]
     },
     "seatTube": {
-      "finish": "matte",
-      "baseColor": "#141414",
+      "finish": "satin",
+      "baseColor": "#17181a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -106,7 +90,7 @@
       ],
       "layers": [
         {
-          "id": "shape-tpl1r",
+          "id": "shape-t323",
           "name": "Accent",
           "visible": true,
           "opacity": 1,
@@ -115,16 +99,16 @@
           "shape": "rectangle",
           "color": "#ff5a1f",
           "x": 0.5,
-          "y": 0.08,
+          "y": 0.2,
           "width": 1,
-          "height": 0.012,
+          "height": 0.008,
           "rotation": 0
         }
       ]
     },
     "seatStays": {
-      "finish": "matte",
-      "baseColor": "#141414",
+      "finish": "satin",
+      "baseColor": "#17181a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -133,8 +117,8 @@
       "layers": []
     },
     "chainStays": {
-      "finish": "matte",
-      "baseColor": "#141414",
+      "finish": "satin",
+      "baseColor": "#17181a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
@@ -143,14 +127,30 @@
       "layers": []
     },
     "fork": {
-      "finish": "glossy",
-      "baseColor": "#141414",
+      "finish": "satin",
+      "baseColor": "#17181a",
       "chameleonColors": [
         "#3b82f6",
         "#c026d3",
         "#22d3ee"
       ],
-      "layers": []
+      "layers": [
+        {
+          "id": "shape-t322",
+          "name": "Accent",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "normal",
+          "type": "shape",
+          "shape": "rectangle",
+          "color": "#ff5a1f",
+          "x": 0.5,
+          "y": 0.93,
+          "width": 1,
+          "height": 0.012,
+          "rotation": 0
+        }
+      ]
     },
     "frontRim": {
       "finish": "satin",
@@ -162,39 +162,23 @@
       ],
       "layers": [
         {
-          "id": "rim-stealth-f0",
-          "name": "Rim accent",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "rotation": 0,
-          "shape": "rectangle",
-          "color": "#ff5a1f",
-          "x": 0,
-          "y": 0.5,
-          "width": 0.05,
-          "height": 0.08,
-          "repeat": 2
-        },
-        {
-          "letterSpacing": 10,
-          "glyphRotation": 0,
-          "id": "decal-tpl1z",
-          "name": "Rim 1",
+          "id": "decal-t325",
+          "name": "NOCTURNE",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "NOCTURNE",
-          "font": "Orbitron",
-          "size": 40,
-          "color": "#5a5d63",
+          "font": "Michroma",
+          "size": 32,
+          "color": "#3a3a3d",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 6,
           "x": 0.25,
           "y": 0.5,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": true,
           "italic": false,
           "underline": false,
@@ -213,39 +197,23 @@
       ],
       "layers": [
         {
-          "id": "rim-stealth-r0",
-          "name": "Rim accent",
-          "visible": true,
-          "opacity": 1,
-          "blendMode": "normal",
-          "type": "shape",
-          "rotation": 0,
-          "shape": "rectangle",
-          "color": "#ff5a1f",
-          "x": 0,
-          "y": 0.5,
-          "width": 0.05,
-          "height": 0.08,
-          "repeat": 2
-        },
-        {
-          "letterSpacing": 10,
-          "glyphRotation": 0,
-          "id": "decal-tpl24",
-          "name": "Rim 1",
+          "id": "decal-t326",
+          "name": "NOCTURNE",
           "visible": true,
           "opacity": 1,
           "blendMode": "normal",
           "type": "decal",
           "text": "NOCTURNE",
-          "font": "Orbitron",
-          "size": 40,
-          "color": "#5a5d63",
+          "font": "Michroma",
+          "size": 32,
+          "color": "#3a3a3d",
           "outlineColor": "#000000",
           "outlineWidth": 0,
+          "letterSpacing": 6,
           "x": 0.25,
           "y": 0.5,
           "rotation": 0,
+          "glyphRotation": 0,
           "bold": true,
           "italic": false,
           "underline": false,
@@ -253,10 +221,20 @@
           "repeat": 2
         }
       ]
+    },
+    "barTape": {
+      "finish": "matte",
+      "baseColor": "#1a1a1a",
+      "chameleonColors": [
+        "#3b82f6",
+        "#c026d3",
+        "#22d3ee"
+      ],
+      "layers": []
     }
   },
   "rim": {
-    "depth": 60,
+    "depth": 50,
     "width": 25,
     "spokeCount": 20
   },
@@ -266,9 +244,9 @@
     "style": "aero"
   },
   "palette": [
-    "#141414",
-    "#2c2c2c",
-    "#3a3d42",
-    "#ff5a1f"
+    "#17181a",
+    "#050505",
+    "#ff5a1f",
+    "#3a3a3d"
   ]
 }
