@@ -152,6 +152,9 @@ ${dividers ? SELF_REFLECTION : ''}`,
       }
     };
     m.onBeforeCompile = compile;
+    // three keys its program cache on the source of onBeforeCompile, the same for
+    // both: without this the bar tape gets the frame's program, dividers and all.
+    m.customProgramCacheKey = () => (dividers ? 'paint-dividers' : 'paint');
     return m;
   }, [tex, side, dividers, uniforms]);
 
